@@ -22,7 +22,10 @@ import {
   SimpleVelocityField,
   SimpleVoltageField,
 } from '~/components/forms';
-import { updateUAVVoltageThreshold } from '~/features/settings/actions';
+import {
+  updateUAVVoltageThreshold,
+  updateWindSpeedThreshold,
+} from '~/features/settings/actions';
 import {
   getAltitudeWarningThresholdInMeters,
   getDesiredPlacementAccuracyInMeters,
@@ -454,11 +457,7 @@ export default connect(
       const value = Number.parseFloat(event.target.value);
 
       if (value > 0 && Number.isFinite(value)) {
-        dispatch(
-          updateAppSettings('uavs', {
-            [event.target.name]: value,
-          } as Partial<SettingsState['uavs']>)
-        );
+        dispatch(updateWindSpeedThreshold(event.target.name, value));
       }
     },
 

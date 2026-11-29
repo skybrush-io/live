@@ -10,6 +10,7 @@ import {
   UAVOperationConfirmationStyle,
 } from '~/model/settings';
 import { UAVSortKey } from '~/model/sorting';
+import type { WindSpeedThresholds } from '~/model/wind';
 import type { RootState } from '~/store/reducers';
 import {
   UAVListLayout,
@@ -153,7 +154,7 @@ export const getMinimumOutdoorTakeoffSpacing = (state: RootState): number =>
 export const getWindSpeedThresholds = createSelector(
   (state: RootState) => state.settings.uavs.windSpeedWarningThreshold,
   (state: RootState) => state.settings.uavs.windSpeedErrorThreshold,
-  (warning = 8, error = 12) => ({ warning, error })
+  (warning = 8, error = 12): WindSpeedThresholds => ({ warning, error })
 );
 
 /**

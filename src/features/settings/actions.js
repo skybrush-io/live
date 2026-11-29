@@ -1,7 +1,7 @@
 import isNil from 'lodash-es/isNil';
 import { UAVFilter } from '~/model/filtering';
 
-import { getUAVListSortPreference } from './selectors';
+import { getUAVListSortPreference, getWindSpeedThresholds } from './selectors';
 import { updateAppSettings } from './slice';
 
 import { actions as dialogActions } from './dialog';
@@ -111,6 +111,36 @@ export function updateUAVVoltageThreshold(name, value) {
         fullChargeVoltage,
         lowVoltageThreshold,
         criticalVoltageThreshold,
+      })
+    );
+  };
+}
+
+export function updateWindSpeedThreshold(name, value) {
+  return (dispatch, getState) => {
+    let { warning, error } = getWindSpeedThresholds(getState());
+
+    switch (name) {
+      case 'windSpeedWarningThreshold': {
+        warning = value;
+        error = Math.max(warning, error);
+
+        break;
+      }
+
+      case 'windSpeedErrorThreshold': {
+        error = value;
+        warning = Math.min(warning, error);
+
+        break;
+      }
+      // No default
+    }
+
+    dispatch(
+      updateAppSettings('uavs', {
+        windSpeedWarningThreshold: warning,
+        windSpeedErrorThreshold: error,
       })
     );
   };

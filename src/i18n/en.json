@@ -440,11 +440,11 @@
     "distanceSummary": "Maximum and minimum distance from home position",
     "velocitySummary": "Maximum horizontal and vertical velocity",
     "windSummary": {
-      "average": "Average wind speed",
+      "average": "Average wind speed: {{speed}}",
       "direction": "Wind from {{direction}}° ({{compass}})",
       "estimatedBy_one": "Estimated by {{count}} drone",
       "estimatedBy_other": "Estimated by {{count}} drones",
-      "max": "Maximum wind speed",
+      "max": "Maximum wind speed: {{speed}}",
       "noEstimate": "No drone reports a wind estimate"
     }
   },

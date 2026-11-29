@@ -11,3 +11,12 @@ export type WindEstimate = {
    */
   direction: number;
 };
+
+/**
+ * Wind speed thresholds, in m/s, above which the wind summary shows a warning
+ * or an error.
+ */
+export type WindSpeedThresholds = {
+  warning: number;
+  error: number;
+};

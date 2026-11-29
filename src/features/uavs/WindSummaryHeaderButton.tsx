@@ -13,14 +13,12 @@ import {
 import { isConnected } from '~/features/servers/selectors';
 import { getWindSpeedThresholds } from '~/features/settings/selectors';
 import { usePeriodicSelector } from '~/hooks/usePeriodicSelector';
+import type { WindSpeedThresholds } from '~/model/wind';
 import { getMapViewRotationAngle } from '~/selectors/map';
 import type { RootState } from '~/store/reducers';
 import { formatSpeed } from '~/utils/formatting';
-import {
-  getCompassDirection,
-  summarizeWindEstimates,
-  type WindSummary,
-} from '~/utils/wind';
+import { getCompassDirection, summarizeWindEstimates } from '~/utils/wind';
+import type { WindSummary } from '~/utils/wind';
 
 import { getActiveAndAwakeUAVIds, getUAVById } from './selectors';
 
@@ -32,15 +30,6 @@ const buttonStyle: CSSProperties = {
   width: 95,
 };
 
-/**
- * Values that can be shown in the two lines of the widget. To change what the
- * widget shows, change `PRIMARY_VALUE` and `SECONDARY_VALUE` below.
- */
-type SummaryValue = 'meanSpeed' | 'maxSpeed';
-
-const PRIMARY_VALUE: SummaryValue = 'meanSpeed';
-const SECONDARY_VALUE: SummaryValue = 'maxSpeed';
-
 const findWindSummary = (state: RootState): WindSummary =>
   summarizeWindEstimates(
     // Exclude sleeping UAVs because they most likely do not report a current estimate.
@@ -50,10 +39,40 @@ const findWindSummary = (state: RootState): WindSummary =>
     })
   );
 
+type WindSummaryTooltipProps = {
+  summary: WindSummary;
+};
+
+const WindSummaryTooltip = ({ summary }: WindSummaryTooltipProps) => {
+  const { t } = useTranslation();
+
+  return (
+    <>
+      <div>
+        {t('header.windSummary.average', {
+          speed: formatSpeed(summary.meanSpeed, 1),
+        })}
+      </div>
+      <div>
+        {t('header.windSummary.max', {
+          speed: formatSpeed(summary.maxSpeed, 1),
+        })}
+      </div>
+      <div>
+        {t('header.windSummary.direction', {
+          direction: Math.round(summary.meanDirection) % 360,
+          compass: getCompassDirection(summary.meanDirection),
+        })}
+      </div>
+      <div>{t('header.windSummary.estimatedBy', { count: summary.count })}</div>
+    </>
+  );
+};
+
 type WindSummaryHeaderButtonProps = {
   isConnected: boolean;
   mapRotationAngle: number;
-  thresholds: { warning: number; error: number };
+  thresholds: WindSpeedThresholds;
 };
 
 const WindSummaryHeaderButton = ({
@@ -62,11 +81,12 @@ const WindSummaryHeaderButton = ({
   thresholds,
 }: WindSummaryHeaderButtonProps) => {
   const { t } = useTranslation();
-  const summary = usePeriodicSelector(findWindSummary, 1000);
+  const summary = usePeriodicSelector(
+    findWindSummary,
+    isConnected ? 1000 : null
+  );
 
   const hasEstimate = isConnected && summary.count > 0;
-  const formatValue = (value: SummaryValue) =>
-    hasEstimate ? formatSpeed(summary[value], 1) : '—';
 
   const badgeStatus =
     summary.maxSpeed >= thresholds.error
@@ -83,33 +103,20 @@ const WindSummaryHeaderButton = ({
     ? summary.meanDirection + 180 - mapRotationAngle
     : 0;
 
-  const direction = Math.round(summary.meanDirection) % 360;
-  const tooltip = hasEstimate ? (
-    <>
-      <div>
-        {t('header.windSummary.average')}: {formatSpeed(summary.meanSpeed, 1)}
-      </div>
-      <div>
-        {t('header.windSummary.max')}: {formatSpeed(summary.maxSpeed, 1)}
-      </div>
-      <div>
-        {t('header.windSummary.direction', {
-          direction,
-          compass: getCompassDirection(summary.meanDirection),
-        })}
-      </div>
-      <div>{t('header.windSummary.estimatedBy', { count: summary.count })}</div>
-    </>
-  ) : (
-    t('header.windSummary.noEstimate')
-  );
-
   return (
-    <Tooltip content={tooltip}>
+    <Tooltip
+      content={
+        hasEstimate ? (
+          <WindSummaryTooltip summary={summary} />
+        ) : (
+          t('header.windSummary.noEstimate')
+        )
+      }
+    >
       <GenericHeaderButton
         disabled={!isConnected}
-        label={formatValue(PRIMARY_VALUE)}
-        secondaryLabel={formatValue(SECONDARY_VALUE)}
+        label={hasEstimate ? formatSpeed(summary.meanSpeed, 1) : '—'}
+        secondaryLabel={hasEstimate ? formatSpeed(summary.maxSpeed, 1) : '—'}
         style={buttonStyle}
       >
         <Navigation
