@@ -11,13 +11,26 @@ export type WindSummary = {
 
   /**
    * Direction the average wind vector blows from, in degrees in [0, 360).
-   * Meaningless if `meanSpeed` is zero.
+   * Meaningless if `meanSpeed` is close to zero, see `hasMeaningfulDirection()`.
    */
   meanDirection: number;
 
   /** Highest individual wind speed, in m/s */
   maxSpeed: number;
 };
+
+/**
+ * Speed of the average wind vector, in m/s, below which the direction is not
+ * shown because the individual estimates mostly cancel each other out.
+ */
+const MIN_SPEED_FOR_DIRECTION = 0.5;
+
+/**
+ * Returns whether the mean direction of the given wind summary is worth
+ * showing to the user.
+ */
+export const hasMeaningfulDirection = (summary: WindSummary): boolean =>
+  summary.count > 0 && summary.meanSpeed >= MIN_SPEED_FOR_DIRECTION;
 
 /**
  * Summarizes wind estimates of multiple UAVs. Estimates with zero speed are

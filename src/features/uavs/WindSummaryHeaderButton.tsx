@@ -17,7 +17,11 @@ import type { WindSpeedThresholds } from '~/model/wind';
 import { getMapViewRotationAngle } from '~/selectors/map';
 import type { RootState } from '~/store/reducers';
 import { formatSpeed } from '~/utils/formatting';
-import { getCompassDirection, summarizeWindEstimates } from '~/utils/wind';
+import {
+  getCompassDirection,
+  hasMeaningfulDirection,
+  summarizeWindEstimates,
+} from '~/utils/wind';
 import type { WindSummary } from '~/utils/wind';
 
 import { getActiveAndAwakeUAVIds, getUAVById } from './selectors';
@@ -58,12 +62,14 @@ const WindSummaryTooltip = ({ summary }: WindSummaryTooltipProps) => {
           speed: formatSpeed(summary.maxSpeed, 1),
         })}
       </div>
-      <div>
-        {t('header.windSummary.direction', {
-          direction: Math.round(summary.meanDirection) % 360,
-          compass: getCompassDirection(summary.meanDirection),
-        })}
-      </div>
+      {hasMeaningfulDirection(summary) && (
+        <div>
+          {t('header.windSummary.direction', {
+            direction: Math.round(summary.meanDirection) % 360,
+            compass: getCompassDirection(summary.meanDirection),
+          })}
+        </div>
+      )}
       <div>{t('header.windSummary.estimatedBy', { count: summary.count })}</div>
     </>
   );
@@ -87,6 +93,7 @@ const WindSummaryHeaderButton = ({
   );
 
   const hasEstimate = isConnected && summary.count > 0;
+  const hasDirection = hasEstimate && hasMeaningfulDirection(summary);
 
   const badgeStatus =
     summary.maxSpeed >= thresholds.error
@@ -99,7 +106,7 @@ const WindSummaryHeaderButton = ({
   // The icon points north when not rotated and the direction of the estimate
   // is where the wind blows _from_, so the arrow needs to be flipped. The map
   // rotation is subtracted to keep the arrow consistent with the map.
-  const iconRotation = hasEstimate
+  const iconRotation = hasDirection
     ? summary.meanDirection + 180 - mapRotationAngle
     : 0;
 
@@ -121,7 +128,7 @@ const WindSummaryHeaderButton = ({
       >
         <Navigation
           style={{
-            opacity: hasEstimate ? 1 : 0.4,
+            opacity: hasDirection ? 1 : 0.4,
             transform: `rotate(${iconRotation}deg)`,
           }}
         />
