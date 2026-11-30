@@ -115,8 +115,8 @@ const WindSummaryHeaderButton = ({
     >
       <GenericHeaderButton
         disabled={!isConnected}
-        label={hasEstimate ? formatSpeed(summary.meanSpeed, 1) : '—'}
-        secondaryLabel={hasEstimate ? formatSpeed(summary.maxSpeed, 1) : '—'}
+        label={hasEstimate ? formatSpeed(summary.maxSpeed, 1) : '—'}
+        secondaryLabel={hasEstimate ? formatSpeed(summary.meanSpeed, 1) : '—'}
         style={buttonStyle}
       >
         <Navigation

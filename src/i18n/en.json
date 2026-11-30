@@ -458,7 +458,7 @@
         "WNW": "WNW",
         "WSW": "WSW"
       },
-      "description": "Showing average and maximum wind speed",
+      "description": "Showing maximum and average wind speed",
       "direction": "Wind direction: {{direction}}° ({{compass}})",
       "estimatedBy_one": "Estimated by {{count}} drone",
       "estimatedBy_other": "Estimated by {{count}} drones",
