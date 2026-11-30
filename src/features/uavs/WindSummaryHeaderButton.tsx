@@ -52,16 +52,7 @@ const WindSummaryTooltip = ({ summary }: WindSummaryTooltipProps) => {
 
   return (
     <>
-      <div>
-        {t('header.windSummary.average', {
-          speed: formatSpeed(summary.meanSpeed, 1),
-        })}
-      </div>
-      <div>
-        {t('header.windSummary.max', {
-          speed: formatSpeed(summary.maxSpeed, 1),
-        })}
-      </div>
+      <div>{t('header.windSummary.description')}</div>
       {hasMeaningfulDirection(summary) && (
         <div>
           {t('header.windSummary.direction', {
