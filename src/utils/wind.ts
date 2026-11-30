@@ -86,11 +86,13 @@ const COMPASS_DIRECTIONS = [
   'NNW',
 ] as const;
 
+export type CompassDirection = (typeof COMPASS_DIRECTIONS)[number];
+
 /**
  * Returns the 16-point compass direction (N, NNE, NE, ...) that corresponds
  * to the given direction in degrees.
  */
-export const getCompassDirection = (degrees: number): string => {
+export const getCompassDirection = (degrees: number): CompassDirection => {
   const sector = Math.round((((degrees % 360) + 360) % 360) / 22.5) % 16;
   return COMPASS_DIRECTIONS[sector];
 };

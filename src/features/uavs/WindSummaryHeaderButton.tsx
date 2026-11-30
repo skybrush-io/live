@@ -66,7 +66,9 @@ const WindSummaryTooltip = ({ summary }: WindSummaryTooltipProps) => {
         <div>
           {t('header.windSummary.direction', {
             direction: Math.round(summary.meanDirection) % 360,
-            compass: getCompassDirection(summary.meanDirection),
+            compass: t(
+              `header.windSummary.compass.${getCompassDirection(summary.meanDirection)}`
+            ),
           })}
         </div>
       )}
