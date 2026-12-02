@@ -34,6 +34,7 @@ enum UAVErrorCode {
   DISARMED = 73,
   REBOOT_REQUIRED = 74,
   DRIFT_FROM_DESIRED_POSITION = 75,
+  VIBRATION_WARNING = 76,
 
   // Errors
   AUTOPILOT_COMM_TIMEOUT = 128,
@@ -104,6 +105,7 @@ const abbreviations: Record<UAVErrorCode, string> = {
   [UAVErrorCode.DISARMED]: 'disarm',
   [UAVErrorCode.REBOOT_REQUIRED]: 'reboot',
   [UAVErrorCode.DRIFT_FROM_DESIRED_POSITION]: 'drift',
+  [UAVErrorCode.VIBRATION_WARNING]: 'vibration',
   [UAVErrorCode.AUTOPILOT_COMM_TIMEOUT]: 'comm t/o',
   [UAVErrorCode.AUTOPILOT_ACK_TIMEOUT]: 'ack t/o',
   [UAVErrorCode.AUTOPILOT_PROTOCOL_ERROR]: 'proto',
@@ -175,6 +177,7 @@ const descriptions: Record<UAVErrorCode, string> = {
   [UAVErrorCode.REBOOT_REQUIRED]: 'Drone requires a reboot',
   [UAVErrorCode.DRIFT_FROM_DESIRED_POSITION]:
     'Drift from desired position is large',
+  [UAVErrorCode.VIBRATION_WARNING]: 'Vibration levels are high',
   [UAVErrorCode.AUTOPILOT_COMM_TIMEOUT]: 'Autopilot communication timeout',
   [UAVErrorCode.AUTOPILOT_ACK_TIMEOUT]: 'Autopilot acknowledgment timeout',
   [UAVErrorCode.AUTOPILOT_PROTOCOL_ERROR]:

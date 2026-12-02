@@ -21,6 +21,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Prevent a crash that happened in developer mode when the 3D view was maximized.
 
+- The vibration warning code is now handled properly when the server sends it,
+  instead of simply displaying "E76".
+
 ## [2.16.1] - 2026-11-09
 
 ### Fixed
