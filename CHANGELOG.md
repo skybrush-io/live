@@ -12,6 +12,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added support for Traditional Chinese (zh-Hant) language, thanks to our translator
   community!
 
+- Added a header widget that shows the average and maximum wind speed and the
+  average wind direction estimated by the drones. Warning and error thresholds
+  for the wind speed can be configured in the UAVs tab of the settings dialog.
+
 ### Changed
 
 - Collective RTH is not an experimental feature any more so it appears on the UI

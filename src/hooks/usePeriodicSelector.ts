@@ -5,7 +5,7 @@ import type { RootState } from '~/store/reducers';
 
 export const usePeriodicSelector = <T>(
   selector: (state: RootState) => T,
-  interval: number
+  interval: number | null
 ): T => {
   const store = useStore<RootState>();
   const [value, setValue] = useState(() => selector(store.getState()));
