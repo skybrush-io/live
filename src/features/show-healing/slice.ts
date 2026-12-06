@@ -8,6 +8,19 @@ import type { Identifier } from '~/utils/collections';
 import type { ShowHealingField } from './types';
 
 /**
+ * Calculated result of a single healed drone.
+ */
+export type ShowHealingDroneResult = Readonly<{
+  /** Index of the healed drone in the show */
+  missionIndex: MissionIndex;
+  /** ID of the replacement drone that takes over the show slot */
+  uavId: Identifier;
+  /** Takeoff time of the replacement drone, in seconds of show time */
+  startTime: number;
+  spec: DroneSpecification;
+}>;
+
+/**
  * State of the show healing calculation started from the dialog.
  */
 export type ShowHealingResult =
@@ -16,10 +29,7 @@ export type ShowHealingResult =
   | Readonly<{ status: 'error'; error: string }>
   | Readonly<{
       status: 'ready';
-      missionIndex: MissionIndex;
-      uavId: Identifier;
-      startTime: number;
-      spec: DroneSpecification;
+      droneResults: ShowHealingDroneResult[];
     }>;
 
 type ShowHealingDialogSliceState = {

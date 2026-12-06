@@ -24,8 +24,10 @@ import {
   openUploadDialogForJob,
   putUavsInWaitingQueue,
 } from '~/features/upload/slice';
+import type { ShowHealDroneConfig } from '~/flockwave/types';
 import i18n from '~/i18n';
 import messageHub from '~/message-hub';
+import type { GPSPosition } from '~/model/geography';
 import type { AppThunk, RootState } from '~/store/reducers';
 import { toScaledJSONFromLonLat } from '~/utils/geography';
 import workers from '~/workers';
@@ -33,11 +35,15 @@ import workers from '~/workers';
 import { SHOW_HEALING_START_TIME_OFFSET } from './constants';
 import {
   canRequestShowHealing,
+  getShowHealingDronePairs,
   getShowHealingResult,
-  getShowHealingTargets,
   shouldAutoConfirmShowHealing,
 } from './selectors';
-import { _setShowHealingResult, closeShowHealingDialog } from './slice';
+import {
+  _setShowHealingResult,
+  closeShowHealingDialog,
+  type ShowHealingDroneResult,
+} from './slice';
 
 /**
  * Returns the current show time in seconds, or `null` if it is not known.
@@ -66,9 +72,17 @@ const isCalculationPending = (state: RootState): boolean =>
   getShowHealingResult(state).status === 'loading';
 
 /**
- * Assigns the replacement drone of the calculated show healing result to the
- * healed show slot, and opens the upload dialog with the replacement drone in
- * the queue. The upload is also started if auto-confirmation is enabled.
+ * Returns whether the given position has an AMSL altitude.
+ */
+const hasAMSLAltitude = (
+  position: GPSPosition | undefined
+): position is GPSPosition & { amsl: number } =>
+  typeof position?.amsl === 'number';
+
+/**
+ * Assigns the replacement drones of the calculated show healing result to the
+ * healed show slots, and opens the upload dialog with the replacement drones
+ * in the queue. The upload is also started if auto-confirmation is enabled.
  */
 export const confirmShowHealing = (): AppThunk => (dispatch, getState) => {
   const state = getState();
@@ -77,20 +91,22 @@ export const confirmShowHealing = (): AppThunk => (dispatch, getState) => {
     return;
   }
 
-  const { missionIndex, spec, uavId } = result;
+  const { droneResults } = result;
   const mapping = getMissionMapping(state);
-  if (mapping.includes(uavId)) {
+  if (droneResults.some(({ uavId }) => mapping.includes(uavId))) {
     showError(i18n.t('showHealingDialog.problem.replacementInShow'));
     return;
   }
 
   const newMapping = [...mapping];
-  newMapping[missionIndex] = uavId;
+  for (const { missionIndex, spec, uavId } of droneResults) {
+    newMapping[missionIndex] = uavId;
+    dispatch(setHealedDroneSpec({ index: missionIndex, spec }));
+  }
 
-  dispatch(setHealedDroneSpec({ index: missionIndex, spec }));
   dispatch(updateMapping(newMapping));
   dispatch(openUploadDialogForJob({ job: SHOW_UPLOAD_JOB }));
-  dispatch(putUavsInWaitingQueue([uavId]));
+  dispatch(putUavsInWaitingQueue(droneResults.map(({ uavId }) => uavId)));
   if (shouldAutoConfirmShowHealing(state)) {
     dispatch(startUploadJobFromUploadDialog());
   }
@@ -100,9 +116,9 @@ export const confirmShowHealing = (): AppThunk => (dispatch, getState) => {
 };
 
 /**
- * Asks the server to calculate a trajectory for the replacement drone in the
- * dialog that takes over the show slot in the dialog, and extracts the
- * specification of the healing drone from the resulting single-drone show.
+ * Asks the server to calculate trajectories for the replacement drones in the
+ * dialog that take over the show slots in the dialog, and extracts the
+ * specifications of the healing drones from the resulting reduced show.
  */
 export const requestShowHealing =
   (): AppThunk => async (dispatch, getState) => {
@@ -111,22 +127,22 @@ export const requestShowHealing =
       return;
     }
 
-    const { missionIndex, uavId } = getShowHealingTargets(state);
+    const dronePairs = getShowHealingDronePairs(state);
     const show = getBase64ShowBlob(state);
     const origin = getOutdoorShowOrigin(state);
     const amslReference =
       getMeanSeaLevelReferenceOfShowCoordinatesOrNull(state);
-    const position =
-      uavId === null ? undefined : getCurrentGPSPositionByUavId(state, uavId);
+    const startPositions = dronePairs.map(({ uavId }) =>
+      getCurrentGPSPositionByUavId(state, uavId)
+    );
     const showTime = getCurrentShowTime(state);
 
     if (
-      missionIndex === null ||
-      uavId === null ||
+      dronePairs.length === 0 ||
       show === undefined ||
       origin === undefined ||
       amslReference === null ||
-      position?.amsl === undefined ||
+      !startPositions.every(hasAMSLAltitude) ||
       showTime === null
     ) {
       dispatch(
@@ -142,18 +158,27 @@ export const requestShowHealing =
       showTime + SHOW_HEALING_START_TIME_OFFSET
     );
 
+    const droneConfigs: ShowHealDroneConfig[] = dronePairs.map(
+      ({ missionIndex }, pairIndex) => {
+        const startPosition = startPositions[pairIndex];
+        return {
+          drone_index: missionIndex,
+          start_position: [
+            ...toScaledJSONFromLonLat([startPosition.lon, startPosition.lat]),
+            Math.round(startPosition.amsl * 1000),
+          ],
+        };
+      }
+    );
+
     dispatch(_setShowHealingResult({ status: 'loading' }));
 
     try {
       const response = await messageHub.execute.healShow(
         show,
         {
-          drone_index: missionIndex,
+          drones: droneConfigs,
           start_time: requestedStartTime,
-          start_position: [
-            ...toScaledJSONFromLonLat([position.lon, position.lat]),
-            Math.round(position.amsl * 1000),
-          ],
         },
         {
           location: {
@@ -166,22 +191,39 @@ export const requestShowHealing =
         }
       );
 
-      // The result is a show file containing only the healing drone; it is
-      // parsed in a worker to keep the UI responsive
+      // The result is a show file containing only the healing drones, in the
+      // order of the request. It is parsed in a worker to keep the UI
+      // responsive.
       const { spec }: { spec: ShowSpecification } = await workers.loadShow(
         Base64.toUint8Array(response.show),
         { returnBlob: false }
       );
-      const drones = spec.swarm?.drones ?? [];
-      const droneSpec = drones[0];
-      if (drones.length !== 1 || !droneSpec) {
+      const healedDroneSpecs = spec.swarm?.drones ?? [];
+      // TODO: support partial healing later. The server rejects the whole
+      // request now if any drone fails. Later it could heal only the drones
+      // that succeed. The response then needs the drone index of each
+      // returned drone and the reason of each failed drone. The drones would
+      // be matched by drone index instead of by order, and the failed drones
+      // would be shown to the user. The count check below would only fail if
+      // no drone was healed.
+      if (healedDroneSpecs.length !== dronePairs.length) {
         throw new Error(
           i18n.t('showHealingDialog.problem.invalidDroneCountInResult')
         );
       }
 
-      const { trajectory } = droneSpec.settings;
-      const startTime = trajectory.takeoffTime ?? trajectory.points[0][0];
+      const droneResults: ShowHealingDroneResult[] = dronePairs.map(
+        ({ missionIndex, uavId }, pairIndex) => {
+          const healedDroneSpec = healedDroneSpecs[pairIndex];
+          const { trajectory } = healedDroneSpec.settings;
+          return {
+            missionIndex,
+            uavId,
+            startTime: trajectory.takeoffTime ?? trajectory.points[0][0],
+            spec: healedDroneSpec,
+          };
+        }
+      );
 
       // The result is obsolete if the dialog was closed or the drones were
       // changed in the meantime
@@ -192,10 +234,7 @@ export const requestShowHealing =
       dispatch(
         _setShowHealingResult({
           status: 'ready',
-          missionIndex,
-          uavId,
-          startTime,
-          spec: droneSpec,
+          droneResults,
         })
       );
 

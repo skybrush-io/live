@@ -28,6 +28,13 @@ type ShowHealingTargets = Readonly<{
   uavId: Identifier | null;
 }>;
 
+export type ShowHealingDronePair = Readonly<{
+  /** Index of the drone in the show to be replaced */
+  missionIndex: MissionIndex;
+  /** ID of the replacement drone that is not part of the show yet */
+  uavId: Identifier;
+}>;
+
 export const isShowHealingDialogOpen: AppSelector<boolean> = (state) =>
   state.dialogs.showHealing.open;
 
@@ -73,6 +80,18 @@ export const getShowHealingTargets: AppSelector<ShowHealingTargets> =
       };
     }
   );
+
+/**
+ * Returns the show slots to be healed, each with its replacement drone.
+ *
+ * TODO: the dialog has a single pair of drone fields yet, so the list
+ * contains at most one pair. Extend the dialog to select several pairs.
+ */
+export const getShowHealingDronePairs: AppSelector<
+  readonly ShowHealingDronePair[]
+> = createSelector(getShowHealingTargets, ({ missionIndex, uavId }) =>
+  missionIndex !== null && uavId !== null ? [{ missionIndex, uavId }] : []
+);
 
 /**
  * Returns whether the given position is valid and has an AMSL altitude.

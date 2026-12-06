@@ -5,15 +5,26 @@
 export type ScaledGeodeticPosition = [number, number, number];
 
 /**
+ * Configuration of a single drone of a show healing request.
+ */
+export type ShowHealDroneConfig = {
+  /** 0-based index of the drone in the show to be replaced */
+  drone_index: number;
+  /** Current position of the replacement drone */
+  start_position: ScaledGeodeticPosition;
+};
+
+/**
  * Required configuration of a show healing request.
  */
 export type ShowHealConfig = {
-  /** 0-based index of the drone in the show to be replaced */
-  drone_index: number;
-  /** Proposed start time of the healing drone, in seconds of show time */
+  /**
+   * The drones to heal. They are planned together, avoiding the other drones
+   * and each other.
+   */
+  drones: ShowHealDroneConfig[];
+  /** Proposed common start time of the healing drones, in seconds of show time */
   start_time: number;
-  /** Current position of the replacement drone */
-  start_position: ScaledGeodeticPosition;
 };
 
 /**

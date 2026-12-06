@@ -48,11 +48,17 @@ const ShowHealingStatus = ({ problemKey, result }: ShowHealingStatusProps) => {
     case 'ready':
       return (
         <Alert severity='success' variant='outlined'>
-          {t('showHealingDialog.review', {
-            showId: formatMissionId(result.missionIndex),
-            uavId: result.uavId,
-            startTime: result.startTime,
-          })}
+          {/* TODO: the review text of each healed drone repeats the confirm
+              hint. Show it only once when the dialog supports several drones. */}
+          {result.droneResults.map((droneResult) => (
+            <div key={droneResult.missionIndex}>
+              {t('showHealingDialog.review', {
+                showId: formatMissionId(droneResult.missionIndex),
+                uavId: droneResult.uavId,
+                startTime: droneResult.startTime,
+              })}
+            </div>
+          ))}
         </Alert>
       );
 

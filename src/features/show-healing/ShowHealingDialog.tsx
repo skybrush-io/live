@@ -6,6 +6,7 @@ import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import Stack from '@mui/material/Stack';
+import Typography from '@mui/material/Typography';
 import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { connect } from 'react-redux';
@@ -86,6 +87,8 @@ const ShowHealingDialog = ({
       onClose={onClose}
     >
       <DialogContent>
+        {/* TODO: allow selecting several drones to heal at once. The request
+            and the result handling support several drones already. */}
         <Stack direction='row' spacing={1} alignItems='center'>
           <SwapDroneField
             autoFocus
@@ -122,6 +125,10 @@ const ShowHealingDialog = ({
             }}
           />
         </Stack>
+
+        <Typography variant='caption' color='text.secondary'>
+          {t('showHealingDialog.singleDroneOnly')}
+        </Typography>
 
         <Box sx={{ pt: 2, minHeight: 80 }}>
           <ShowHealingStatus problemKey={problemKey} result={result} />
