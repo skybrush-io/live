@@ -32,9 +32,17 @@ const ShowHealingStatus = ({ problemKey, result }: ShowHealingStatusProps) => {
       return (
         <>
           <Typography variant='body2' color='text.secondary' sx={{ pb: 1 }}>
-            {t('showHealingDialog.calculating')}
+            {result.progress?.message ?? t('showHealingDialog.calculating')}
           </Typography>
-          <LinearProgress />
+          <LinearProgress
+            key={result.progress?.message}
+            variant={
+              result.progress?.percentage === undefined
+                ? 'indeterminate'
+                : 'determinate'
+            }
+            value={result.progress?.percentage}
+          />
         </>
       );
 

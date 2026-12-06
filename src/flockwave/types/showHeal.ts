@@ -41,9 +41,10 @@ export type ShowHealEnvironment = {
   };
 };
 
-export type Response_XSHOWHEAL = {
-  type: 'X-SHOW-HEAL';
+/**
+ * Result of the async show healing operation.
+ */
+export type ShowHealResult = {
+  /** Base64-encoded show file containing only the healing drones */
   show: string;
-  reason?: string;
-  [k: string]: unknown;
 };

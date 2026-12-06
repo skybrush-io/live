@@ -24,6 +24,7 @@ import {
   openUploadDialogForJob,
   putUavsInWaitingQueue,
 } from '~/features/upload/slice';
+import type { ProgressStatus } from '~/flockwave/messages';
 import type { ShowHealDroneConfig } from '~/flockwave/types';
 import i18n from '~/i18n';
 import messageHub from '~/message-hub';
@@ -40,6 +41,7 @@ import {
   shouldAutoConfirmShowHealing,
 } from './selectors';
 import {
+  _setShowHealingProgress,
   _setShowHealingResult,
   closeShowHealingDialog,
   type ShowHealingDroneResult,
@@ -187,6 +189,11 @@ export const requestShowHealing =
               Math.round(amslReference * 1000),
             ],
             orientation: getOutdoorShowOrientation(state),
+          },
+        },
+        {
+          onProgress: ({ progress }: ProgressStatus) => {
+            dispatch(_setShowHealingProgress(progress));
           },
         }
       );

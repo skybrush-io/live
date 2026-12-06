@@ -60,6 +60,7 @@ const SINGLE_OBJECT_ASYNC_OPERATIONS: Record<string, boolean> = {
   'LOG-DATA': true,
   'SHOW-CRTH-PLAN': true,
   'X-SHOW-CRTH-PLAN': true,
+  'X-SHOW-HEAL': true,
 };
 
 /**

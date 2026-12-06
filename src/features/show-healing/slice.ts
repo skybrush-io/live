@@ -2,6 +2,7 @@ import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 
 import type { DroneSpecification } from '@skybrush/show-format';
 
+import type { ProgressInfo } from '~/flockwave/messages';
 import type { MissionIndex } from '~/model/missions';
 import type { Identifier } from '~/utils/collections';
 
@@ -25,7 +26,7 @@ export type ShowHealingDroneResult = Readonly<{
  */
 export type ShowHealingResult =
   | Readonly<{ status: 'idle' }>
-  | Readonly<{ status: 'loading' }>
+  | Readonly<{ status: 'loading'; progress?: ProgressInfo }>
   | Readonly<{ status: 'error'; error: string }>
   | Readonly<{
       status: 'ready';
@@ -66,6 +67,16 @@ const { actions, reducer } = createSlice({
       state.result = action.payload;
     },
 
+    /**
+     * Stores the latest progress of the pending calculation. The progress is
+     * ignored if the calculation is not pending any more.
+     */
+    _setShowHealingProgress: (state, action: PayloadAction<ProgressInfo>) => {
+      if (state.result.status === 'loading') {
+        state.result.progress = action.payload;
+      }
+    },
+
     closeShowHealingDialog: (state) => {
       state.open = false;
       state.result = IDLE_RESULT;
@@ -99,6 +110,7 @@ const { actions, reducer } = createSlice({
 });
 
 export const {
+  _setShowHealingProgress,
   _setShowHealingResult,
   closeShowHealingDialog,
   setShowHealingAutoConfirm,
