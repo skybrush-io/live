@@ -438,7 +438,40 @@
   },
   "header": {
     "distanceSummary": "Maximum and minimum distance from home position",
-    "velocitySummary": "Maximum horizontal and vertical velocity"
+    "editor": {
+      "add": "Add widget or separator",
+      "customize": "Customize header",
+      "done": "Finish editing",
+      "remove": "Remove",
+      "reset": "Reset to default layout",
+      "separator": "Separator",
+      "visibility": {
+        "indoor": "Visible in indoor context",
+        "outdoor": "Visible in outdoor context"
+      }
+    },
+    "velocitySummary": "Maximum horizontal and vertical velocity",
+    "widgets": {
+      "alertButton": "Alerts",
+      "altitudeSummary": "Altitude summary",
+      "appSettingsButton": "Preferences",
+      "authenticationButton": "Authentication",
+      "batteryStatus": "Battery status",
+      "broadcastButton": "Broadcast mode",
+      "connectionStatus": "Connection status",
+      "distanceSummary": "Distance summary",
+      "fullScreenButton": "Full screen",
+      "helpButton": "Help",
+      "rtkStatus": "RTK status",
+      "safetyButton": "Safety settings",
+      "selectionGroups": "Selection groups",
+      "serverConnectionSettings": "Server connection",
+      "sessionExpiry": "Session expiry",
+      "toolboxButton": "Toolbox",
+      "uavStatusSummary": "UAV status summary",
+      "velocitySummary": "Velocity summary",
+      "weather": "Weather"
+    }
   },
   "help": "Help",
   "indoorEnvironmentEditor": {
@@ -474,7 +507,10 @@
     "allOn": "All on"
   },
   "map": {
-    "resetRotation": "Reset rotation"
+    "lock": "Lock the map",
+    "lockedRemovalWarning": "The map is locked; unlock it to remove the selected features.",
+    "resetRotation": "Reset rotation",
+    "unlock": "Unlock the map"
   },
   "mapCachingDialog": {
     "offlineMaps": "Offline maps"
@@ -634,12 +670,30 @@
     "collectiveRTHPanelNotFound": "The Collective RTH panel was not found. Please try to open it manually from the sidebar.",
     "heal": "Heal",
     "prerequisites": {
-      "collectiveRTHNotTriggered": "Collective RTH has not been triggered yet",
-      "hasAMSLReference": "The show has an AMSL altitude reference",
-      "hasCollectiveRTHPlan": "The show contains a collective RTH plan",
-      "proFeaturesEnabled": "Pro features are enabled on the server",
-      "showAuthorized": "The show is authorized to start",
-      "supportsSuspendResumeCRTH": "The server supports the suspend, resume, and collective RTH operations"
+      "collectiveRTHNotTriggered": {
+        "negative": "Collective RTH has already been triggered",
+        "positive": "Collective RTH has not been triggered yet"
+      },
+      "hasAMSLReference": {
+        "negative": "The show does not have an AMSL altitude reference",
+        "positive": "The show has an AMSL altitude reference"
+      },
+      "hasCollectiveRTHPlan": {
+        "negative": "The show does not contain a collective RTH plan",
+        "positive": "The show contains a collective RTH plan"
+      },
+      "proFeaturesEnabled": {
+        "negative": "Pro features are not enabled on the server",
+        "positive": "Pro features are enabled on the server"
+      },
+      "showAuthorized": {
+        "negative": "The show is not authorized to start",
+        "positive": "The show is authorized to start"
+      },
+      "supportsSuspendResumeCRTH": {
+        "negative": "The server does not support the suspend, resume, and collective RTH operations",
+        "positive": "The server supports the suspend, resume, and collective RTH operations"
+      }
     },
     "resume": "Resume",
     "suspend": "Suspend"
@@ -927,6 +981,7 @@
       "enableExperimentalFeatures": "Enable experimental features (advanced)",
       "experimentalFeaturesWarning": "Experimental features are not tested to the same extent as the rest of the system yet. Use them at your own risk.",
       "flatEarthCoordinateSystem": "Flat Earth coordinate system",
+      "header": "Header",
       "hideInactiveSegmentsOnDarkLCD": "Enhance contrast on dark mode LCD clocks",
       "language": "Language",
       "mapOrigin": "Map origin",
@@ -1063,11 +1118,26 @@
       },
       "noShowData": "Show segment data is missing",
       "prerequisites": {
-        "extension": "The studio extension must be enabled on the server",
-        "loaded": "A show file must be loaded",
-        "origin": "A show origin must be included or set manually",
-        "segments": "The show must be annotated with segment markers",
-        "server": "Connection must be established to the server"
+        "extension": {
+          "negative": "The studio extension is not enabled on the server",
+          "positive": "The studio extension must be enabled on the server"
+        },
+        "loaded": {
+          "negative": "No show file is loaded",
+          "positive": "A show file must be loaded"
+        },
+        "origin": {
+          "negative": "No show origin is included or set manually",
+          "positive": "A show origin must be included or set manually"
+        },
+        "segments": {
+          "negative": "The show is not annotated with segment markers",
+          "positive": "The show must be annotated with segment markers"
+        },
+        "server": {
+          "negative": "There is no connection to the server",
+          "positive": "Connection must be established to the server"
+        }
       },
       "tooltip": {
         "adaptShow": "Adapt show to venue",

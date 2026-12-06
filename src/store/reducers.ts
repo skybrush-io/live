@@ -48,6 +48,7 @@ import detachablePanelsReducer from '~/features/detachable-panels/slice';
 import docksReducer from '~/features/docks/slice';
 import fieldNotesReducer from '~/features/field-notes/slice';
 import firmwareUpdateReducer from '~/features/firmware-update/slice';
+import headerReducer from '~/features/header/slice';
 import hotkeysReducer from '~/features/hotkeys/slice';
 import lcdClockReducer from '~/features/lcd-clock/slice';
 import licenseInfoReducer from '~/features/license-info/slice';
@@ -127,6 +128,7 @@ const reducer = combineReducers({
   features: featuresReducer,
   fieldNotes: fieldNotesReducer,
   firmwareUpdate: firmwareUpdateReducer,
+  header: headerReducer,
   hotkeys: hotkeysReducer,
   lcdClock: lcdClockReducer,
   licenseInfo: licenseInfoReducer,

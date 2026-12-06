@@ -1,3 +1,4 @@
+import DashboardCustomize from '@mui/icons-material/DashboardCustomize';
 import Functions from '@mui/icons-material/Functions';
 import HelpOutline from '@mui/icons-material/HelpOutline';
 import VpnKey from '@mui/icons-material/VpnKey';
@@ -16,6 +17,7 @@ import { showFirmwareCheckDialog } from '~/features/firmware-check/actions';
 import { FIRMWARE_CHECK_JOB_TYPE } from '~/features/firmware-check/constants';
 import { showFirmwareUpdateDialog } from '~/features/firmware-update/actions';
 import { JOB_TYPE as FIRMWARE_UPLOAD_JOB_TYPE } from '~/features/firmware-update/constants';
+import { startHeaderEditing } from '~/features/header/actions';
 import { showLicenseInfoDialog } from '~/features/license-info/slice';
 import { showMapCachingDialog } from '~/features/map-caching/slice';
 import { getActiveUAVIdsBeingAveraged } from '~/features/measurement/selectors';
@@ -46,6 +48,7 @@ type ToolboxMenuPresentationProps = Readonly<{
   showMapCachingDialog: () => void;
   showParameterUploadDialog: () => void;
   showVersionCheckDialog: () => void;
+  startHeaderEditing: () => void;
 }> &
   MenuProps;
 
@@ -61,6 +64,7 @@ const ToolboxMenuPresentation = ({
   showMapCachingDialog,
   showParameterUploadDialog,
   showVersionCheckDialog: _showVersionCheckDialog,
+  startHeaderEditing,
   requestClose,
   ...rest
 }: ToolboxMenuPresentationProps): React.JSX.Element => {
@@ -124,6 +128,13 @@ const ToolboxMenuPresentation = ({
         jobType={PARAMETER_UPLOAD_JOB_TYPE}
       />
       <Divider />
+      <MenuItem onClick={createClickListener(startHeaderEditing)}>
+        <ListItemIcon>
+          <DashboardCustomize />
+        </ListItemIcon>
+        <ListItemText primary={t('header.editor.customize')} />
+      </MenuItem>
+      <Divider />
       <MenuItem
         disabled={!isConnected}
         onClick={createClickListener(showLicenseInfoDialog)}
@@ -170,5 +181,6 @@ export default connect(
     showMapCachingDialog,
     showParameterUploadDialog,
     showVersionCheckDialog,
+    startHeaderEditing,
   }
 )(ToolboxMenuPresentation);

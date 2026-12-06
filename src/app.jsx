@@ -12,7 +12,6 @@ import CssBaseline from '@mui/material/CssBaseline';
 
 import CornerRibbon from './components/CornerRibbon';
 import dialogs from './components/dialogs';
-import Header from './components/header';
 import ServerConnectionManager from './components/ServerConnectionManager';
 import UIScaleWatcher from './components/UIScaleWatcher';
 import CollectiveRTHDialog from './features/collective-rth/CollectiveRTHDialog';
@@ -20,6 +19,8 @@ import ConsistencyCheckSetupDialog from './features/consistency-check/Consistenc
 import DetachedPanelManager from './features/detachable-panels/DetachedPanelManager';
 import DockDetailsDialog from './features/docks/DockDetailsDialog';
 import FirmwareUpdateSetupDialog from './features/firmware-update/FirmwareUpdateSetupDialog';
+import Header from './features/header/Header';
+import HeaderEditingBackdrop from './features/header/HeaderEditingBackdrop';
 import AppHotkeys from './features/hotkeys/AppHotkeys';
 import HotkeyDialog from './features/hotkeys/HotkeyDialog';
 import PendingUAVIdOverlay from './features/hotkeys/PendingUAVIdOverlay';
@@ -83,6 +84,7 @@ const rootStyle = {
 
 const rootInnerStyle = {
   display: 'flex',
+  position: 'relative',
   alignItems: 'stretch',
   flexGrow: 1,
   contain: 'size',
@@ -120,6 +122,7 @@ const WorkbenchContainerPresentation = ({ isFixed, showSidebar }) => (
   <div className={clsx(isFixed && 'workbench-fixed')} style={rootInnerStyle}>
     {showSidebar ? <Sidebar workbench={workbench} /> : null}
     <WorkbenchView workbench={workbench} />
+    <HeaderEditingBackdrop />
   </div>
 );
 

@@ -5,7 +5,29 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [main]
+## [Unreleased]
+
+### Added
+
+- Added support for Traditional Chinese (zh-Hant) language, thanks to our translator
+  community!
+
+- The header of the application is now configurable; you can hide the widgets that you
+  do not need and rearrange the order of the widgets to your liking.
+
+### Changed
+
+- Collective RTH is not an experimental feature any more so it appears on the UI
+  even when the experimental features are turned off.
+
+### Fixed
+
+- Prevent a crash that happened in developer mode when the 3D view was maximized.
+
+- The vibration warning code is now handled properly when the server sends it,
+  instead of simply displaying "E76".
+
+## [2.16.1] - 2026-11-09
 
 ### Fixed
 
