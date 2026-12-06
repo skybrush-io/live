@@ -12,6 +12,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added support for Traditional Chinese (zh-Hant) language, thanks to our translator
   community!
 
+- The header of the application is now configurable; you can hide the widgets that you
+  do not need and rearrange the order of the widgets to your liking.
+
 ### Changed
 
 - Collective RTH is not an experimental feature any more so it appears on the UI

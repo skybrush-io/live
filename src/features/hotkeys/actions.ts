@@ -4,6 +4,8 @@ import isNil from 'lodash-es/isNil';
 import { copyDisplayedCoordinatesToClipboard } from '~/components/map/utils';
 import { hasPendingAudibleAlerts } from '~/features/alert/selectors';
 import { dismissAlerts } from '~/features/alert/slice';
+import { isEditingHeader } from '~/features/header/selectors';
+import { setHeaderEditing } from '~/features/header/slice';
 import { removeSelectedFeatures } from '~/features/map-features/actions';
 import { getSelectedFeatureIds } from '~/features/map-features/selectors';
 import { isMapLocked } from '~/features/map/tools';
@@ -329,9 +331,10 @@ export function clearPendingUAVId() {
 /**
  * Action factory that is bound to the Esc key; clears the pending UAV ID
  * overlay if it is visible; otherwise it dismisses the current audible alert
- * if there are any and the alerts are audible; otherwise it exits the mapping
- * editor if the user is currently editing the mapping; otherwise it clears the
- * selection.
+ * if there are any and the alerts are audible; otherwise it exits the header
+ * editor if the user is currently editing the header; otherwise it exits the
+ * mapping editor if the user is currently editing the mapping; otherwise it
+ * clears the selection.
  */
 export function clearSelectionOrPendingUAVId(): AppThunk<void> {
   return (dispatch, getState) => {
@@ -340,6 +343,8 @@ export function clearSelectionOrPendingUAVId(): AppThunk<void> {
       dispatch(clearPendingUAVId());
     } else if (hasPendingAudibleAlerts(state)) {
       dispatch(dismissAlerts());
+    } else if (isEditingHeader(state)) {
+      dispatch(setHeaderEditing(false));
     } else if (isMappingEditable(state)) {
       dispatch(finishMappingEditorSession());
     } else {

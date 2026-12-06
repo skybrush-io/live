@@ -37,6 +37,7 @@ module.exports = {
 
   devServer: {
     hot: true,
+    server: 'https',
   },
 
   plugins: [

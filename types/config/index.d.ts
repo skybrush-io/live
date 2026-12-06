@@ -129,8 +129,9 @@ declare module 'config' {
     >;
 
     /**
-     * Select which components should appear on the header, and in what order.
-     * The list of available widgets is in `src/components/header/Header.jsx`.
+     * Select which components should appear on the header by default, and in
+     * what order. Users may customize the layout in the header editor.
+     * The list of available widgets is in `src/features/header/widgets.tsx`.
      * Groups specified by subarrays will be separated by vertical dividers.
      */
     headerComponents: string[][];
