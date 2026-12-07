@@ -13,6 +13,12 @@ body {
   height: 100%;
 }
 
+/* Keep the scrollbar track transparent. macOS shows a gray track when the
+ * mouse hovers over the scrollbar otherwise. */
+html {
+  scrollbar-color: rgba(128, 128, 128, 0.5) transparent;
+}
+
 body {
   font-family: 'Fira Sans', Arial, sans-serif;
   padding: 0px;

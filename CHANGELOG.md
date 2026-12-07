@@ -12,6 +12,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added support for Traditional Chinese (zh-Hant) language, thanks to our translator
   community!
 
+- The header of the application is now configurable; you can hide the widgets that you
+  do not need and rearrange the order of the widgets to your liking.
+
 - Added a header widget that shows the average and maximum wind speed and the
   average wind direction estimated by the drones. Warning and error thresholds
   for the wind speed can be configured in the UAVs tab of the settings dialog.
@@ -24,6 +27,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Prevent a crash that happened in developer mode when the 3D view was maximized.
+
+- The vibration warning code is now handled properly when the server sends it,
+  instead of simply displaying "E76".
 
 ## [2.16.1] - 2026-11-09
 

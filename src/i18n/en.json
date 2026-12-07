@@ -438,7 +438,41 @@
   },
   "header": {
     "distanceSummary": "Maximum and minimum distance from home position",
+    "editor": {
+      "add": "Add widget or separator",
+      "customize": "Customize header",
+      "done": "Finish editing",
+      "remove": "Remove",
+      "reset": "Reset to default layout",
+      "separator": "Separator",
+      "visibility": {
+        "indoor": "Visible in indoor context",
+        "outdoor": "Visible in outdoor context"
+      }
+    },
     "velocitySummary": "Maximum horizontal and vertical velocity",
+    "widgets": {
+      "alertButton": "Alerts",
+      "altitudeSummary": "Altitude summary",
+      "appSettingsButton": "Preferences",
+      "authenticationButton": "Authentication",
+      "batteryStatus": "Battery status",
+      "broadcastButton": "Broadcast mode",
+      "connectionStatus": "Connection status",
+      "distanceSummary": "Distance summary",
+      "fullScreenButton": "Full screen",
+      "helpButton": "Help",
+      "rtkStatus": "RTK status",
+      "safetyButton": "Safety settings",
+      "selectionGroups": "Selection groups",
+      "serverConnectionSettings": "Server connection",
+      "sessionExpiry": "Session expiry",
+      "toolboxButton": "Toolbox",
+      "uavStatusSummary": "UAV status summary",
+      "velocitySummary": "Velocity summary",
+      "weather": "Weather",
+      "windSummary": "Wind summary"
+    },
     "windSummary": {
       "compass": {
         "E": "E",
@@ -964,6 +998,7 @@
       "enableExperimentalFeatures": "Enable experimental features (advanced)",
       "experimentalFeaturesWarning": "Experimental features are not tested to the same extent as the rest of the system yet. Use them at your own risk.",
       "flatEarthCoordinateSystem": "Flat Earth coordinate system",
+      "header": "Header",
       "hideInactiveSegmentsOnDarkLCD": "Enhance contrast on dark mode LCD clocks",
       "language": "Language",
       "mapOrigin": "Map origin",

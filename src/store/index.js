@@ -93,6 +93,9 @@ const persistConfig = {
     // The open flag of the collective RTH dialog is transient
     createBlacklistFilter('dialogs', ['collectiveRTH.open']),
 
+    // Edit mode of the header should not persist across reloads
+    createBlacklistFilter('header', ['editing']),
+
     // The pending UAV Id overlay should be temporary and reset on reload
     createBlacklistFilter('hotkeys', ['pendingUAVId']),
 
