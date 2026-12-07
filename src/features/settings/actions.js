@@ -1,5 +1,6 @@
 import isNil from 'lodash-es/isNil';
 import { UAVFilter } from '~/model/filtering';
+import { UAV_DATA_ITEMS } from '~/model/uav-columns';
 
 import {
   getUAVListHiddenColumns,
@@ -52,6 +53,27 @@ export function setUAVListSortPreference({ key, reverse } = {}) {
       );
     }
   };
+}
+
+/**
+ * Restores the default order and visibility of the columns in the list layout
+ * of the UAV list.
+ */
+export function resetUAVListColumns() {
+  return updateAppSettings('display', {
+    uavListColumnOrder: undefined,
+    uavListHiddenColumns: [],
+  });
+}
+
+/**
+ * Sets the order of the columns in the list layout of the UAV list. Pinned
+ * columns are left out from the stored order because they cannot be moved.
+ */
+export function setUAVListColumnOrder(order) {
+  return updateAppSettings('display', {
+    uavListColumnOrder: order.filter((id) => !UAV_DATA_ITEMS[id]?.pinned),
+  });
 }
 
 export function toggleUAVListColumnVisibility(column) {

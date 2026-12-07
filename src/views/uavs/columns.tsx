@@ -68,10 +68,10 @@ export type UAVListColumnSpec = {
   item: UAVDataItemSpec;
 
   /**
-   * Width of the content of the column, as a CSS length. The column takes
-   * the remaining space if it is not specified.
+   * Width of the content of the column, as a CSS length. The last visible
+   * column grows beyond this width to take the remaining space.
    */
-  contentWidth?: string;
+  contentWidth: string;
 
   /** Horizontal padding on both sides of the content, in pixels. */
   padding?: number;
@@ -329,10 +329,26 @@ export const UAV_LIST_COLUMNS: readonly UAVListColumnSpec[] = Object.freeze([
   },
   {
     item: UAV_DATA_ITEMS[UAVDataItemId.DETAILS],
+    contentWidth: '20ch',
     align: 'left',
+    truncate: true,
     Cell: DetailsCell,
   },
 ]);
+
+/**
+ * IDs of the columns of the UAV list in their default order.
+ */
+export const DEFAULT_UAV_LIST_COLUMN_ORDER: readonly UAVDataItemId[] =
+  UAV_LIST_COLUMNS.map(({ item }) => item.id);
+
+/**
+ * Column specifications of the UAV list, keyed by the IDs of their data items.
+ */
+export const UAV_LIST_COLUMNS_BY_ID: ReadonlyMap<
+  UAVDataItemId,
+  UAVListColumnSpec
+> = new Map(UAV_LIST_COLUMNS.map((column) => [column.item.id, column]));
 
 /**
  * Adjusts the width of the position column to the given coordinate format.
@@ -354,19 +370,23 @@ export const adjustColumnForCoordinateFormat = (
  * header and the rows. Both of them lay out the cells in a flex container.
  * The cells use the monospaced font of the list; `ch` units refer to the
  * width of a single character in that font.
+ *
+ * @param column  the column specification
+ * @param grow  whether the column should grow beyond its width to take the
+ *        remaining space
  */
 export const getCellStyle = (
-  column: UAVListColumnSpec
+  column: UAVListColumnSpec,
+  grow: boolean
 ): React.CSSProperties => {
   const padding = column.padding ?? DEFAULT_CELL_PADDING;
   return {
     boxSizing: 'border-box',
+    flexGrow: grow ? 1 : 0,
     flexShrink: 0,
     padding: `0 ${padding}px`,
     textAlign: column.align,
-    ...(column.contentWidth
-      ? { width: `calc(${column.contentWidth} + ${2 * padding}px)` }
-      : { flexGrow: 1 }),
+    width: `calc(${column.contentWidth} + ${2 * padding}px)`,
     ...(column.truncate
       ? { overflow: 'hidden', textOverflow: 'ellipsis' }
       : undefined),

@@ -162,6 +162,8 @@
       }
     },
     "columnsChip": "Columns",
+    "dragToReorder": "Drag to reorder",
+    "resetColumns": "Reset to default",
     "spareUAVs": "Spare UAVs"
   },
   "UAVOpButtonGrp": {

@@ -189,6 +189,12 @@ export type UAVDataItemSpec = {
    * hidden, and they are also shown for mission slots with no UAV.
    */
   essential?: boolean;
+
+  /**
+   * Whether the data item is pinned. Pinned data items always come first, in
+   * their default order, and the user cannot reorder them.
+   */
+  pinned?: boolean;
 };
 
 /**
@@ -202,6 +208,7 @@ export const UAV_DATA_ITEMS: Readonly<Record<UAVDataItemId, UAVDataItemSpec>> =
       shortLabel: tt('UAVList.columns.id.shortLabel'),
       sortKey: UAVSortKey.UAV_ID,
       essential: true,
+      pinned: true,
     },
     [UAVDataItemId.MISSION_ID]: {
       id: UAVDataItemId.MISSION_ID,
@@ -209,6 +216,7 @@ export const UAV_DATA_ITEMS: Readonly<Record<UAVDataItemId, UAVDataItemSpec>> =
       shortLabel: tt('UAVList.columns.missionId.shortLabel'),
       sortKey: UAVSortKey.MISSION_ID,
       essential: true,
+      pinned: true,
     },
     [UAVDataItemId.STATUS]: {
       id: UAVDataItemId.STATUS,
@@ -287,3 +295,48 @@ export const getUAVDataItemBySortKey = (
   sortKey: UAVSortKey
 ): UAVDataItemSpec | undefined =>
   Object.values(UAV_DATA_ITEMS).find((item) => item.sortKey === sortKey);
+
+/**
+ * Returns the order of the given data items, taking into account the order
+ * stored by the user.
+ *
+ * Pinned items come first, in their default order. The other items follow
+ * in the stored order. Unknown or duplicate IDs in the stored order are
+ * ignored. Items missing from the stored order (e.g., items added in a newer
+ * version) are inserted after their predecessor in the default order.
+ *
+ * @param defaultOrder  the IDs of the data items in their default order
+ * @param storedOrder  the order of the items that are not pinned, as stored by
+ *        the user; `undefined` if the user has not reordered the items
+ */
+export const resolveUAVDataItemOrder = (
+  defaultOrder: readonly UAVDataItemId[],
+  storedOrder?: readonly UAVDataItemId[]
+): UAVDataItemId[] => {
+  const pinned = defaultOrder.filter((id) => UAV_DATA_ITEMS[id].pinned);
+  const movable = defaultOrder.filter((id) => !UAV_DATA_ITEMS[id].pinned);
+
+  if (storedOrder === undefined) {
+    return [...pinned, ...movable];
+  }
+
+  const movableIds = new Set(movable);
+  const result: UAVDataItemId[] = [];
+  for (const id of storedOrder) {
+    if (movableIds.has(id) && !result.includes(id)) {
+      result.push(id);
+    }
+  }
+
+  // Items are visited in their default order. The predecessor of a missing
+  // item is therefore already in the result.
+  movable.forEach((id, index) => {
+    if (!result.includes(id)) {
+      const insertionIndex =
+        index > 0 ? result.indexOf(movable[index - 1]) + 1 : 0;
+      result.splice(insertionIndex, 0, id);
+    }
+  });
+
+  return [...pinned, ...result];
+};

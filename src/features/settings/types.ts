@@ -74,6 +74,12 @@ export type SettingsState = {
     /** Filters applied to the UAV list */
     uavListFilters: UAVFilter[];
 
+    /**
+     * Order of the columns in the list layout of the UAV list, excluding the
+     * pinned columns; `undefined` if the user has not reordered the columns
+     */
+    uavListColumnOrder?: UAVDataItemId[];
+
     /** Columns hidden by the user in the list layout of the UAV list */
     uavListHiddenColumns: UAVDataItemId[];
 
