@@ -1,12 +1,9 @@
 import Button, { type ButtonProps } from '@mui/material/Button';
+import clsx from 'clsx';
 import type React from 'react';
 import { useCallback, useState } from 'react';
-import { DndProvider, useDrop } from 'react-dnd';
-import { HTML5Backend, NativeTypes } from 'react-dnd-html5-backend';
 
 import { makeStyles } from '@skybrush/app-theme-mui';
-
-import { multiRef } from '~/utils/react';
 
 const useStyles = makeStyles((theme) => ({
   dragHover: { background: theme.palette.action.hover },
@@ -42,6 +39,13 @@ type MultipleFileButtonProps = FileButtonBaseProps & {
 type FileButtonProps = SingleFileButtonProps | MultipleFileButtonProps;
 
 /**
+ * Returns whether the given drag event carries files from the operating
+ * system.
+ */
+const isFileDragEvent = (event: React.DragEvent): boolean =>
+  event.dataTransfer.types.includes('Files');
+
+/**
  * Button that triggers a file upload dialog when clicked.
  * Also supports selection through drag & drop operations.
  */
@@ -49,6 +53,7 @@ const FileButton = ({
   ref = null,
   accepts: acceptsProp,
   children,
+  className,
   component: Component = Button,
   componentProps,
   filter,
@@ -64,6 +69,11 @@ const FileButton = ({
   // do this, the second selection would not succeed because no change event
   // would be fired.
   const [generation, setGeneration] = useState(0);
+
+  // Number of nested elements that the dragged files are currently over. The
+  // `dragenter` and `dragleave` events are fired for the child elements as
+  // well; the button is hovered while the counter is positive.
+  const [dragDepth, setDragDepth] = useState(0);
 
   // Normalize the union callbacks to a single internal signature. The casts
   // are safe because `multiple` determines which variant the caller supplied.
@@ -93,26 +103,44 @@ const FileButton = ({
     [accepts, multiple, onSelected, onSelectionFailed]
   );
 
-  const [collectedProps, dropRef] = useDrop<
-    { files: FileList },
-    unknown,
-    { className?: string }
-  >({
-    accept: [NativeTypes.FILE],
-    // WARN: ReactDND seems to have been unmaintained for the last two years
-    // and handles information present during drag operations inconsistently
-    // across browsers, so we avoid trying to use custom logic for `canDrop`
-    collect: (monitor) => ({
-      ...(monitor.isOver() && { className: classes.dragHover }),
-    }),
-    drop: onHandleSelection,
-  });
+  const onDragEnter = (event: React.DragEvent) => {
+    if (isFileDragEvent(event)) {
+      event.preventDefault();
+      setDragDepth((value) => value + 1);
+    }
+  };
+
+  const onDragOver = (event: React.DragEvent) => {
+    if (isFileDragEvent(event)) {
+      // Needed to allow dropping on the button
+      event.preventDefault();
+      event.dataTransfer.dropEffect = 'copy';
+    }
+  };
+
+  const onDragLeave = (event: React.DragEvent) => {
+    if (isFileDragEvent(event)) {
+      setDragDepth((value) => Math.max(0, value - 1));
+    }
+  };
+
+  const onDrop = (event: React.DragEvent) => {
+    if (isFileDragEvent(event)) {
+      event.preventDefault();
+      setDragDepth(0);
+      onHandleSelection(event.dataTransfer);
+    }
+  };
 
   return (
     <Component
-      ref={multiRef([ref, dropRef])}
+      ref={ref}
+      className={clsx(className, dragDepth > 0 && classes.dragHover)}
       component='label'
-      {...collectedProps}
+      onDragEnter={onDragEnter}
+      onDragLeave={onDragLeave}
+      onDragOver={onDragOver}
+      onDrop={onDrop}
       {...componentProps}
       {...rest}
     >
@@ -129,10 +157,4 @@ const FileButton = ({
   );
 };
 
-const FileButtonWithProvider = ({ ref, ...props }: FileButtonProps) => (
-  <DndProvider backend={HTML5Backend}>
-    <FileButton ref={ref} {...props} />
-  </DndProvider>
-);
-
-export default FileButtonWithProvider;
+export default FileButton;

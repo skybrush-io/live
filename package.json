@@ -133,8 +133,6 @@
     "react-color": "^2.19.3",
     "react-colorful": "^5.8.0",
     "react-cover-page": "^3.1.12",
-    "react-dnd": "^16.0.1",
-    "react-dnd-html5-backend": "^16.0.1",
     "react-dom": "^19.2.8",
     "react-error-boundary": "^6.1.3",
     "react-error-overlay": "^6.1.0",

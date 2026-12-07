@@ -1,14 +1,15 @@
+import { useDraggable, useDroppable } from '@dnd-kit/core';
 import type { Theme } from '@mui/material/styles';
 import clsx from 'clsx';
 import type React from 'react';
-import { useCallback } from 'react';
-import { useDrag, useDrop, type ConnectableElement } from 'react-dnd';
+import { useCallback, useId } from 'react';
 
 import { makeStyles } from '@skybrush/app-theme-mui';
 
 import Colors from '~/components/colors';
 
 import { GRID_ITEM_WIDTH } from './constants';
+import type { UAVDragData, UAVDropData } from './UAVDragDropContext';
 import { uavIdToDOMNodeId } from './utils';
 
 const useStyles = makeStyles((theme: Theme) => ({
@@ -64,9 +65,9 @@ const useStyles = makeStyles((theme: Theme) => ({
   },
 }));
 
-const hideItem = { style: { opacity: 0 } };
-const addDropIndicator = {
-  style: { backgroundColor: Colors.dropTarget },
+const hiddenStyle: React.CSSProperties = { opacity: 0 };
+const dropIndicatorStyle: React.CSSProperties = {
+  backgroundColor: Colors.dropTarget,
 };
 
 type DragDropAreaProps = React.PropsWithChildren<
@@ -79,47 +80,72 @@ type DragDropAreaProps = React.PropsWithChildren<
 
 /**
  * Component that encapsulates the logic required to handle drag-and-drop
- * gestures in a list item.
+ * gestures in a list item. Items with a UAV can be dragged, and UAVs can be
+ * dropped on items with an `onDrop` handler.
  */
 const DragDropArea = ({
   children,
+  className,
   id,
   onDrop,
   ...rest
 }: DragDropAreaProps): React.JSX.Element => {
-  const [collectedDragProps, drag] = useDrag({
-    item: { id },
-    type: 'uav',
-    collect: (monitor) => monitor.isDragging() && hideItem,
+  const fallbackId = useId();
+
+  const dragData: UAVDragData | undefined =
+    id === undefined
+      ? undefined
+      : {
+          uavId: id,
+          preview: <div className={className}>{children}</div>,
+        };
+  const {
+    isDragging,
+    listeners,
+    setNodeRef: setDraggableNodeRef,
+  } = useDraggable({
+    id: id ?? fallbackId,
+    disabled: id === undefined,
+    data: dragData,
   });
 
-  const [collectedDropProps, drop] = useDrop({
-    accept: 'uav',
-    canDrop: (item: { id: string }) => id !== item.id,
-    collect: (monitor) =>
-      monitor.isOver() && monitor.canDrop() && addDropIndicator,
-    drop: onDrop
-      ? (item: { id: string }): void => {
-          onDrop(item.id);
-        }
-      : undefined,
+  const dropData: UAVDropData | undefined = onDrop
+    ? { uavId: id, onDrop }
+    : undefined;
+  const {
+    active,
+    isOver,
+    setNodeRef: setDroppableNodeRef,
+  } = useDroppable({
+    id: fallbackId,
+    disabled: !onDrop,
+    data: dropData,
   });
+  const draggedUAVId = (active?.data.current as UAVDragData | undefined)?.uavId;
+  const canDrop = draggedUAVId !== undefined && draggedUAVId !== id;
 
   const ref = useCallback(
-    (value: ConnectableElement) => {
-      drag(value);
-      drop(value);
+    (element: HTMLDivElement | null) => {
+      setDraggableNodeRef(element);
+      setDroppableNodeRef(element);
     },
-    [drag, drop]
+    [setDraggableNodeRef, setDroppableNodeRef]
   );
 
   return (
     <div
       ref={ref}
       id={uavIdToDOMNodeId(id)}
+      className={className}
+      style={
+        isDragging
+          ? hiddenStyle
+          : isOver && canDrop
+            ? dropIndicatorStyle
+            : undefined
+      }
       {...rest}
-      {...collectedDragProps}
-      {...collectedDropProps}
+      {...listeners}
     >
       {children}
     </div>
