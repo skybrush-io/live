@@ -175,6 +175,12 @@ export const requestShowHealing =
 
     dispatch(_setShowHealingResult({ status: 'loading' }));
 
+    // TODO: cancel the calculation on the server when the dialog is closed.
+    // It keeps running on the server now and its result is ignored here. The
+    // server supports cancelling it with ASYNC-CANCEL. Live needs the receipt
+    // of the async operation for that. startAsyncOperation() of the message
+    // hub does not accept a cancel token yet, unlike command requests. Pass a
+    // cancel token through it, then cancel it when the dialog is closed.
     try {
       const response = await messageHub.execute.healShow(
         show,
