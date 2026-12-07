@@ -1,4 +1,3 @@
-import Box from '@mui/material/Box';
 import Checkbox from '@mui/material/Checkbox';
 import FormControl from '@mui/material/FormControl';
 import FormControlLabel from '@mui/material/FormControlLabel';
@@ -6,6 +5,7 @@ import FormGroup from '@mui/material/FormGroup';
 import InputLabel from '@mui/material/InputLabel';
 import MenuItem from '@mui/material/MenuItem';
 import Select, { type SelectChangeEvent } from '@mui/material/Select';
+import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import type { ChangeEvent, ChangeEventHandler } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -67,9 +67,6 @@ const useStyles = makeStyles((theme) => ({
   hidden: {
     visibility: 'hidden',
   },
-  horizontalSpacer: {
-    width: theme.spacing(2),
-  },
 }));
 
 type Props = {
@@ -128,8 +125,8 @@ const UAVsTabPresentation = ({
   const styles = useStyles();
   const { t } = useTranslation();
   return (
-    <>
-      <FormGroup sx={{ marginBottom: 2 }}>
+    <Stack spacing={1}>
+      <FormGroup>
         <FormControl className={styles.gridFormControl}>
           <FormControlLabel
             label={t('settings.uavs.warn')}
@@ -183,10 +180,10 @@ const UAVsTabPresentation = ({
         </FormControl>
       </FormGroup>
 
-      <Box sx={{ my: 2 }}>
+      <Stack spacing={1}>
         <Header>{t('settings.uavs.operationSettings')}</Header>
 
-        <Box sx={{ display: 'flex', flexDirection: 'row', mb: 1 }}>
+        <Stack direction='row' spacing={1}>
           <FormControl fullWidth variant='filled'>
             <InputLabel id='uav-operation-confirmation-style'>
               {t('settings.uavs.uavOperationConfirmations')}
@@ -207,9 +204,9 @@ const UAVsTabPresentation = ({
               ))}
             </Select>
           </FormControl>
-        </Box>
+        </Stack>
 
-        <Box sx={{ display: 'flex', flexDirection: 'row', mb: 1 }}>
+        <Stack direction='row' spacing={1}>
           <SimpleNumericField
             fullWidth
             label={t('settings.uavs.maxUploadConcurrency')}
@@ -220,13 +217,13 @@ const UAVsTabPresentation = ({
             value={maxUploadConcurrency}
             onChange={onIntegerFieldUpdated}
           />
-        </Box>
-      </Box>
+        </Stack>
+      </Stack>
 
-      <Box sx={{ my: 2 }}>
+      <Stack spacing={1}>
         <Header>{t('settings.uavs.defaultBatterySettings')}</Header>
 
-        <Box sx={{ display: 'flex', flexDirection: 'row', mb: 1 }}>
+        <Stack direction='row' spacing={1}>
           <SimpleNumericField
             fullWidth
             label={t('settings.uavs.cellCount')}
@@ -237,7 +234,6 @@ const UAVsTabPresentation = ({
             value={defaultBatteryCellCount}
             onChange={onIntegerFieldUpdated}
           />
-          <Box className={styles.horizontalSpacer} />
           <SimpleVoltageField
             fullWidth
             name='fullChargeVoltage'
@@ -249,7 +245,6 @@ const UAVsTabPresentation = ({
             value={fullChargeVoltage}
             onChange={onVoltageFieldUpdated}
           />
-          <Box className={styles.horizontalSpacer} />
           <SimpleVoltageField
             fullWidth
             name='lowVoltageThreshold'
@@ -261,7 +256,6 @@ const UAVsTabPresentation = ({
             value={lowVoltageThreshold}
             onChange={onVoltageFieldUpdated}
           />
-          <Box className={styles.horizontalSpacer} />
           <SimpleVoltageField
             fullWidth
             name='criticalVoltageThreshold'
@@ -273,9 +267,9 @@ const UAVsTabPresentation = ({
             value={criticalVoltageThreshold}
             onChange={onVoltageFieldUpdated}
           />
-        </Box>
+        </Stack>
 
-        <Box sx={{ display: 'flex', flexDirection: 'row', mb: 1 }}>
+        <Stack direction='row' spacing={1}>
           <FormControl fullWidth variant='filled'>
             <InputLabel id='uav-battery-display-style'>
               {t('settings.uavs.batteryDisplayStyle')}
@@ -293,13 +287,13 @@ const UAVsTabPresentation = ({
               ))}
             </Select>
           </FormControl>
-        </Box>
-      </Box>
+        </Stack>
+      </Stack>
 
-      <Box>
+      <Stack spacing={1}>
         <Header>{t('settings.uavs.missionSetup')}</Header>
 
-        <Box sx={{ display: 'flex', flexDirection: 'row', mb: 1 }}>
+        <Stack direction='row' spacing={1}>
           <SimpleDistanceField
             fullWidth
             name='minOutdoorTakeoffSpacing'
@@ -310,7 +304,6 @@ const UAVsTabPresentation = ({
             value={minOutdoorTakeoffSpacing}
             onChange={onDistanceFieldUpdated}
           />
-          <Box className={styles.horizontalSpacer} />
           <SimpleDistanceField
             fullWidth
             name='minIndoorTakeoffSpacing'
@@ -321,9 +314,9 @@ const UAVsTabPresentation = ({
             value={minIndoorTakeoffSpacing}
             onChange={onDistanceFieldUpdated}
           />
-        </Box>
+        </Stack>
 
-        <Box sx={{ display: 'flex', flexDirection: 'row', mb: 1 }}>
+        <Stack direction='row' spacing={1}>
           <SimpleDistanceField
             fullWidth
             name='placementAccuracy'
@@ -334,7 +327,6 @@ const UAVsTabPresentation = ({
             value={placementAccuracy}
             onChange={onDistanceFieldUpdated}
           />
-          <Box className={styles.horizontalSpacer} />
           <SimpleAngleField
             fullWidth
             name='takeoffHeadingAccuracy'
@@ -345,9 +337,9 @@ const UAVsTabPresentation = ({
             value={takeoffHeadingAccuracy}
             onChange={onIntegerFieldUpdated}
           />
-        </Box>
+        </Stack>
 
-        <Box sx={{ display: 'flex', flexDirection: 'row', mb: 1 }}>
+        <Stack direction='row' spacing={1}>
           <SimpleDistanceField
             fullWidth
             name='altitudeWarningThreshold'
@@ -358,17 +350,17 @@ const UAVsTabPresentation = ({
             value={altitudeWarningThreshold}
             onChange={onDistanceFieldUpdated}
           />
-        </Box>
+        </Stack>
 
         <Typography variant='body2' color='textSecondary'>
           {t('settings.uavs.missionSetupDescription')}
         </Typography>
-      </Box>
+      </Stack>
 
-      <Box sx={{ mt: 2 }}>
+      <Stack spacing={1}>
         <Header>{t('settings.uavs.windSummary')}</Header>
 
-        <Box sx={{ display: 'flex', flexDirection: 'row', mb: 1 }}>
+        <Stack direction='row' spacing={1}>
           <SimpleVelocityField
             fullWidth
             name='windSpeedWarningThreshold'
@@ -379,7 +371,6 @@ const UAVsTabPresentation = ({
             value={windSpeedWarningThreshold}
             onChange={onVelocityFieldUpdated}
           />
-          <Box className={styles.horizontalSpacer} />
           <SimpleVelocityField
             fullWidth
             name='windSpeedErrorThreshold'
@@ -390,9 +381,9 @@ const UAVsTabPresentation = ({
             value={windSpeedErrorThreshold}
             onChange={onVelocityFieldUpdated}
           />
-        </Box>
-      </Box>
-    </>
+        </Stack>
+      </Stack>
+    </Stack>
   );
 };
 
