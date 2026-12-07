@@ -11,12 +11,8 @@ import { isConnected } from '~/features/servers/selectors';
 import { usePeriodicSelector } from '~/hooks/usePeriodicSelector';
 import { formatDistance } from '~/utils/formatting';
 
-import {
-  buttonStyle,
-  iconContainerStyle,
-  typeIndicatorStyle,
-} from './AltitudeSummaryHeaderButton';
 import { getDistancesFromHome } from './selectors';
+import { buttonStyle, iconContainerStyle, typeIndicatorStyle } from './styles';
 
 const findDistances = (state) => {
   const distances = reject(Object.values(getDistancesFromHome(state)), isNil);
