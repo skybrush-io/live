@@ -222,7 +222,7 @@
   "batteryStatusHeaderButton": "Showing average and minimum charge levels.",
   "bearingCalculator": {
     "addAtLeastTwoItems": "Add at least two items to calculate the bearing and distance between them",
-    "bearing": ", bearing: ",
+    "bearing": ", bearing:",
     "finalBearing": ", final bearing: ",
     "initialBearing": ", initial bearing: ",
     "selectTwoItems": "Select exactly two items to calculate the bearing and distance between them"
@@ -1153,7 +1153,6 @@
     "manualPreflightChecks": "Manual preflight checks",
     "noFileLoaded": "No show file loaded",
     "onboardPreflightChecks": "Onboard preflight checks",
-    "resetPreflightChecklist": "Reset checklist",
     "outdoor": {
       "invalidAltitudeReference": "Outdoor, invalid altitude reference",
       "relativeToAMSL": "Outdoor, relative to {{altitude}}m AMSL",
@@ -1162,6 +1161,7 @@
     },
     "placementAccuracy": "Placement accuracy ≤ {{distance}}",
     "reload": "Reload show",
+    "resetPreflightChecklist": "Reset checklist",
     "resume": {
       "confirmation": {
         "message": "Are you sure you want to resume the show?",
