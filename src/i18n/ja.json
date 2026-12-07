@@ -201,7 +201,7 @@
   "batteryStatusHeaderButton": "平均バッテリー量/最小バッテリー量",
   "bearingCalculator": {
     "addAtLeastTwoItems": "姿勢と距離を計算するためには最低二つのアイテムを追加して下さい",
-    "bearing": ", 姿勢: ",
+    "bearing": ", 姿勢:",
     "finalBearing": ", 最終的な姿勢: ",
     "initialBearing": ", 初期姿勢: ",
     "selectTwoItems": "姿勢と距離を計算するためには二つのアイテムを選択してください"
