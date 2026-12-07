@@ -1362,7 +1362,7 @@
       "slotNotInShow": "The drone to replace must be part of the show"
     },
     "replacementLabel": "Replacement drone",
-    "review": "{{uavId}} replaces {{showId}} and takes off at {{startTime}} s show time. Confirm to assign it and open the upload dialog.",
+    "review": "{{uavId}} replaces {{showId}} and takes off at {{startTime}} show time. Confirm to assign it and open the upload dialog.",
     "selectDrones": "Select the drone of the show to replace and an unassigned replacement drone.",
     "singleDroneOnly": "TODO: Healing several drones at once is not supported in this dialog yet.",
     "slotLabel": "Drone to replace",

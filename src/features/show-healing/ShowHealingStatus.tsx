@@ -3,7 +3,7 @@ import LinearProgress from '@mui/material/LinearProgress';
 import Typography from '@mui/material/Typography';
 import { useTranslation } from 'react-i18next';
 
-import { formatMissionId } from '~/utils/formatting';
+import { formatDurationMS, formatMissionId } from '~/utils/formatting';
 
 import type { ShowHealingResult } from './slice';
 
@@ -63,7 +63,7 @@ const ShowHealingStatus = ({ problemKey, result }: ShowHealingStatusProps) => {
               {t('showHealingDialog.review', {
                 showId: formatMissionId(droneResult.missionIndex),
                 uavId: droneResult.uavId,
-                startTime: droneResult.startTime,
+                startTime: formatDurationMS(droneResult.startTime),
               })}
             </div>
           ))}
