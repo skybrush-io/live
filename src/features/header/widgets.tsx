@@ -157,6 +157,7 @@ export const HEADER_WIDGETS: Record<string, HeaderWidget> = {
   'wind-summary-header-button': {
     component: WindSummaryHeaderButton,
     labelKey: 'header.widgets.windSummary',
+    defaultVisibility: OUTDOOR_ONLY,
   },
 };
 
