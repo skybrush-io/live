@@ -200,7 +200,7 @@
   "batteryStatusHeaderButton": "顯示平均與最低電量。",
   "bearingCalculator": {
     "addAtLeastTwoItems": "至少新增兩個項目以計算兩者之間的方位與距離",
-    "bearing": "，方位： ",
+    "bearing": "，方位：",
     "finalBearing": "，最終方位： ",
     "initialBearing": "，初始方位： ",
     "selectTwoItems": "請剛好選取兩個項目以計算兩者之間的方位與距離"
