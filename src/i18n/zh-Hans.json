@@ -201,7 +201,7 @@
   "batteryStatusHeaderButton": "显示平均和最低电量水平。",
   "bearingCalculator": {
     "addAtLeastTwoItems": "添加至少两个项目以计算它们之间的方位角和距离",
-    "bearing": "方位角 ",
+    "bearing": ",方位角:",
     "finalBearing": "最终方位角 ",
     "initialBearing": "初始方位角 ",
     "selectTwoItems": "选择两个项目以计算它们之间的方位角和距离"
