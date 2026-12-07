@@ -90,7 +90,13 @@ export type UAVListColumnSpec = {
 };
 
 /** Horizontal padding of the cells, in pixels, unless specified otherwise. */
-const DEFAULT_CELL_PADDING = 4;
+export const DEFAULT_CELL_PADDING = 4;
+
+/**
+ * Width of the content of the ID and sID columns. The mapping slot editor
+ * overlaid on these columns depends on it.
+ */
+export const ID_COLUMN_CONTENT_WIDTH = '5ch';
 
 const useStyles = makeStyles((theme) => ({
   muted: {
@@ -243,14 +249,14 @@ const DetailsCell = ({ debugString }: UAVListRowData) => debugString ?? '';
 export const UAV_LIST_COLUMNS: readonly UAVListColumnSpec[] = Object.freeze([
   {
     item: UAV_DATA_ITEMS[UAVDataItemId.ID],
-    contentWidth: '5ch',
+    contentWidth: ID_COLUMN_CONTENT_WIDTH,
     align: 'right',
     truncate: true,
     Cell: IdCell,
   },
   {
     item: UAV_DATA_ITEMS[UAVDataItemId.MISSION_ID],
-    contentWidth: '5ch',
+    contentWidth: ID_COLUMN_CONTENT_WIDTH,
     align: 'right',
     truncate: true,
     Cell: MissionIdCell,
