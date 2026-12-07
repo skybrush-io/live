@@ -10,6 +10,7 @@ import {
   UAVOperationConfirmationStyle,
 } from '~/model/settings';
 import { UAVSortKey } from '~/model/sorting';
+import type { WindSpeedThresholds } from '~/model/wind';
 import type { RootState } from '~/store/reducers';
 import {
   UAVListLayout,
@@ -145,6 +146,16 @@ export const getMinimumIndoorTakeoffSpacing = (state: RootState): number =>
  */
 export const getMinimumOutdoorTakeoffSpacing = (state: RootState): number =>
   (state.settings.uavs.minOutdoorTakeoffSpacing ?? 400) / 1000;
+
+/**
+ * Returns the wind speed thresholds, in m/s, above which the wind summary
+ * should show a warning or an error.
+ */
+export const getWindSpeedThresholds = createSelector(
+  (state: RootState) => state.settings.uavs.windSpeedWarningThreshold,
+  (state: RootState) => state.settings.uavs.windSpeedErrorThreshold,
+  (warning = 8, error = 12): WindSpeedThresholds => ({ warning, error })
+);
 
 /**
  * Returns the currently selected preferred battery display style.

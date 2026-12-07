@@ -15,6 +15,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The header of the application is now configurable; you can hide the widgets that you
   do not need and rearrange the order of the widgets to your liking.
 
+- Added a header widget that shows the average and maximum wind speed and the
+  average wind direction estimated by the drones. Warning and error thresholds
+  for the wind speed can be configured in the UAVs tab of the settings dialog.
+
 ### Changed
 
 - Collective RTH is not an experimental feature any more so it appears on the UI

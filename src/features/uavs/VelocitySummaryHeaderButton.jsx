@@ -11,8 +11,8 @@ import { isConnected } from '~/features/servers/selectors';
 import { usePeriodicSelector } from '~/hooks/usePeriodicSelector';
 import { formatSpeed } from '~/utils/formatting';
 
-import { buttonStyle } from './AltitudeSummaryHeaderButton';
 import { getActiveAndAwakeUAVIds, getUAVById } from './selectors';
+import { buttonStyle } from './styles';
 
 const findVelocities = (state) => {
   let maxHorizontal = 0;

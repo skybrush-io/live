@@ -21,6 +21,7 @@ import AltitudeSummaryHeaderButton from '~/features/uavs/AltitudeSummaryHeaderBu
 import BatteryStatusHeaderButton from '~/features/uavs/BatteryStatusHeaderButton';
 import DistanceSummaryHeaderButton from '~/features/uavs/DistanceSummaryHeaderButton';
 import VelocitySummaryHeaderButton from '~/features/uavs/VelocitySummaryHeaderButton';
+import WindSummaryHeaderButton from '~/features/uavs/WindSummaryHeaderButton';
 import WeatherHeaderButton from '~/features/weather/WeatherHeaderButton';
 import { hasFeature, hasTimeLimitedSession } from '~/utils/configuration';
 
@@ -151,6 +152,11 @@ export const HEADER_WIDGETS: Record<string, HeaderWidget> = {
   'weather-header-button': {
     component: WeatherHeaderButton,
     labelKey: 'header.widgets.weather',
+    defaultVisibility: OUTDOOR_ONLY,
+  },
+  'wind-summary-header-button': {
+    component: WindSummaryHeaderButton,
+    labelKey: 'header.widgets.windSummary',
     defaultVisibility: OUTDOOR_ONLY,
   },
 };
