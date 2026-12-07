@@ -12,7 +12,7 @@ import {
   getKeyFunctionForUAVSortKey,
   UAVSortKey,
   type Comparable,
-} from '~/model/sorting';
+} from '~/model/uav-columns';
 import type { Nullable } from '~/utils/types';
 import type { Item, UAVGroup, UAVIdAndMissionIndexPair } from './types';
 

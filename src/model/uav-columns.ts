@@ -44,45 +44,6 @@ export const UAVSortKeys = [
 ];
 
 /**
- * Human-readable labels that should be used
- * on the UI to represent a UAV sort option.
- */
-const idLabel: PreparedI18nKey = () => 'ID';
-const sidLabel: PreparedI18nKey = () => 'sID';
-
-export const labelsForUAVSortKey: Record<UAVSortKey, PreparedI18nKey> = {
-  [UAVSortKey.UAV_ID]: idLabel,
-  [UAVSortKey.MISSION_ID]: sidLabel,
-  [UAVSortKey.STATUS]: tt('sorting.label.status'),
-  [UAVSortKey.FLIGHT_MODE]: tt('sorting.label.flightMode'),
-  [UAVSortKey.BATTERY]: tt('sorting.label.battery'),
-  [UAVSortKey.RSSI]: tt('sorting.label.rssi'),
-  [UAVSortKey.GPS_FIX]: tt('sorting.label.gpsFix'),
-  [UAVSortKey.ALTITUDE_MSL]: tt('sorting.label.amsl'),
-  [UAVSortKey.ALTITUDE_HOME]: tt('sorting.label.ahl'),
-  [UAVSortKey.ALTITUDE_GROUND]: tt('sorting.label.agl'),
-  [UAVSortKey.HEADING]: tt('sorting.label.heading'),
-};
-
-/**
- * Human-readable short labels that should be used
- * on the UI to represent a UAV filter preset.
- */
-export const shortLabelsForUAVSortKey: Record<UAVSortKey, PreparedI18nKey> = {
-  [UAVSortKey.UAV_ID]: idLabel,
-  [UAVSortKey.MISSION_ID]: sidLabel,
-  [UAVSortKey.STATUS]: tt('sorting.shortLabel.status'),
-  [UAVSortKey.FLIGHT_MODE]: tt('sorting.shortLabel.flightMode'),
-  [UAVSortKey.BATTERY]: tt('sorting.shortLabel.battery'),
-  [UAVSortKey.RSSI]: tt('sorting.shortLabel.rssi'),
-  [UAVSortKey.GPS_FIX]: tt('sorting.shortLabel.gpsFix'),
-  [UAVSortKey.ALTITUDE_MSL]: tt('sorting.shortLabel.amsl'),
-  [UAVSortKey.ALTITUDE_HOME]: tt('sorting.shortLabel.ahl'),
-  [UAVSortKey.ALTITUDE_GROUND]: tt('sorting.shortLabel.agl'),
-  [UAVSortKey.HEADING]: tt('sorting.shortLabel.heading'),
-};
-
-/**
  * Given a UAV sort key from the UAVSortKey enum, returns a function that
  * can be invoked with a single UAV object from the Redux state store and that
  * returns a key that can be used for sorting UAVs according to the criteria
@@ -179,3 +140,150 @@ export const getKeyFunctionForUAVSortKey = memoize(
     }
   }
 );
+
+/**
+ * IDs of the UAV data items that can be shown as columns in the UAV list.
+ */
+export enum UAVDataItemId {
+  ID = 'id',
+  MISSION_ID = 'missionId',
+  STATUS = 'status',
+  MODE = 'mode',
+  BATTERY = 'battery',
+  LIGHT = 'light',
+  RSSI = 'rssi',
+  GPS = 'gps',
+  POSITION = 'position',
+  ALTITUDE_MSL = 'amsl',
+  ALTITUDE_HOME = 'ahl',
+  ALTITUDE_GROUND = 'agl',
+  HEADING = 'heading',
+  DETAILS = 'details',
+}
+
+/**
+ * Specification of a single UAV data item, independently of how it is shown
+ * on the UI.
+ */
+export type UAVDataItemSpec = {
+  /** ID of the data item */
+  id: UAVDataItemId;
+
+  /** Human-readable name of the data item, used in menus. */
+  label: PreparedI18nKey;
+
+  /**
+   * Short label of the data item, used in column headers and in the sort
+   * chip. The column header is empty if it is not specified.
+   */
+  shortLabel?: PreparedI18nKey;
+
+  /**
+   * Sort key associated with the data item. The data item is not sortable if
+   * it is not specified.
+   */
+  sortKey?: UAVSortKey;
+
+  /**
+   * Whether the data item is essential. Essential data items cannot be
+   * hidden, and they are also shown for mission slots with no UAV.
+   */
+  essential?: boolean;
+};
+
+/**
+ * Specifications of all the UAV data items, keyed by their IDs.
+ */
+export const UAV_DATA_ITEMS: Readonly<Record<UAVDataItemId, UAVDataItemSpec>> =
+  Object.freeze({
+    [UAVDataItemId.ID]: {
+      id: UAVDataItemId.ID,
+      label: tt('UAVList.columns.id.label'),
+      shortLabel: tt('UAVList.columns.id.shortLabel'),
+      sortKey: UAVSortKey.UAV_ID,
+      essential: true,
+    },
+    [UAVDataItemId.MISSION_ID]: {
+      id: UAVDataItemId.MISSION_ID,
+      label: tt('UAVList.columns.missionId.label'),
+      shortLabel: tt('UAVList.columns.missionId.shortLabel'),
+      sortKey: UAVSortKey.MISSION_ID,
+      essential: true,
+    },
+    [UAVDataItemId.STATUS]: {
+      id: UAVDataItemId.STATUS,
+      label: tt('UAVList.columns.status.label'),
+      shortLabel: tt('UAVList.columns.status.shortLabel'),
+      sortKey: UAVSortKey.STATUS,
+    },
+    [UAVDataItemId.MODE]: {
+      id: UAVDataItemId.MODE,
+      label: tt('UAVList.columns.mode.label'),
+      shortLabel: tt('UAVList.columns.mode.shortLabel'),
+      sortKey: UAVSortKey.FLIGHT_MODE,
+    },
+    [UAVDataItemId.BATTERY]: {
+      id: UAVDataItemId.BATTERY,
+      label: tt('UAVList.columns.battery.label'),
+      shortLabel: tt('UAVList.columns.battery.shortLabel'),
+      sortKey: UAVSortKey.BATTERY,
+    },
+    [UAVDataItemId.LIGHT]: {
+      id: UAVDataItemId.LIGHT,
+      label: tt('UAVList.columns.light.label'),
+    },
+    [UAVDataItemId.RSSI]: {
+      id: UAVDataItemId.RSSI,
+      label: tt('UAVList.columns.rssi.label'),
+      shortLabel: tt('UAVList.columns.rssi.shortLabel'),
+      sortKey: UAVSortKey.RSSI,
+    },
+    [UAVDataItemId.GPS]: {
+      id: UAVDataItemId.GPS,
+      label: tt('UAVList.columns.gps.label'),
+      shortLabel: tt('UAVList.columns.gps.shortLabel'),
+      sortKey: UAVSortKey.GPS_FIX,
+    },
+    [UAVDataItemId.POSITION]: {
+      id: UAVDataItemId.POSITION,
+      label: tt('UAVList.columns.position.label'),
+      shortLabel: tt('UAVList.columns.position.shortLabel'),
+    },
+    [UAVDataItemId.ALTITUDE_MSL]: {
+      id: UAVDataItemId.ALTITUDE_MSL,
+      label: tt('UAVList.columns.amsl.label'),
+      shortLabel: tt('UAVList.columns.amsl.shortLabel'),
+      sortKey: UAVSortKey.ALTITUDE_MSL,
+    },
+    [UAVDataItemId.ALTITUDE_HOME]: {
+      id: UAVDataItemId.ALTITUDE_HOME,
+      label: tt('UAVList.columns.ahl.label'),
+      shortLabel: tt('UAVList.columns.ahl.shortLabel'),
+      sortKey: UAVSortKey.ALTITUDE_HOME,
+    },
+    [UAVDataItemId.ALTITUDE_GROUND]: {
+      id: UAVDataItemId.ALTITUDE_GROUND,
+      label: tt('UAVList.columns.agl.label'),
+      shortLabel: tt('UAVList.columns.agl.shortLabel'),
+      sortKey: UAVSortKey.ALTITUDE_GROUND,
+    },
+    [UAVDataItemId.HEADING]: {
+      id: UAVDataItemId.HEADING,
+      label: tt('UAVList.columns.heading.label'),
+      shortLabel: tt('UAVList.columns.heading.shortLabel'),
+      sortKey: UAVSortKey.HEADING,
+    },
+    [UAVDataItemId.DETAILS]: {
+      id: UAVDataItemId.DETAILS,
+      label: tt('UAVList.columns.details.label'),
+      shortLabel: tt('UAVList.columns.details.shortLabel'),
+    },
+  });
+
+/**
+ * Returns the data item associated with the given sort key, if any.
+ */
+export const getUAVDataItemBySortKey = (
+  sortKey: UAVSortKey
+): UAVDataItemSpec | undefined =>
+  Object.values(UAV_DATA_ITEMS).find((item) => item.sortKey === sortKey);

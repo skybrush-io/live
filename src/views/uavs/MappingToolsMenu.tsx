@@ -1,5 +1,4 @@
 import ArrowDropDown from '@mui/icons-material/ArrowDropDown';
-import Check from '@mui/icons-material/Check';
 import SwapHoriz from '@mui/icons-material/SwapHoriz';
 import Divider from '@mui/material/Divider';
 import IconButton from '@mui/material/IconButton';
@@ -10,6 +9,7 @@ import MenuItem from '@mui/material/MenuItem';
 import { useTranslation } from 'react-i18next';
 import { connect } from 'react-redux';
 
+import CheckableMenuItem from '~/components/CheckableMenuItem';
 import { TooltipWithContainerFromContext as Tooltip } from '~/containerContext';
 import {
   augmentMappingAutomaticallyFromSpareDrones,
@@ -93,17 +93,14 @@ const MappingToolsMenu = ({
           </ListItemIcon>
           <ListItemText>{t('mappingButtonGroup.swapDrones')}</ListItemText>
         </MenuItem>
-        <MenuItem
+        <CheckableMenuItem
+          checked={showEmptyMissionSlots}
           disabled={mappingEditable}
+          label={t('mappingButtonGroup.showEmptyMissionSlots')}
           onClick={closeMenuWith(() => {
             onToggleShowingEmptyMissionSlots();
           })}
-        >
-          <ListItemIcon>{showEmptyMissionSlots && <Check />}</ListItemIcon>
-          <ListItemText>
-            {t('mappingButtonGroup.showEmptyMissionSlots')}
-          </ListItemText>
-        </MenuItem>
+        />
         <Divider />
         <MenuItem
           disabled={!canAugmentMapping}

@@ -21,7 +21,7 @@ import {
   CoordinateFormat,
   UAVOperationConfirmationStyle,
 } from '~/model/settings';
-import { UAVSortKey } from '~/model/sorting';
+import { UAVSortKey } from '~/model/uav-columns';
 import { isRunningOnTouch } from '~/utils/platform';
 import { noPayload } from '~/utils/redux';
 
@@ -46,6 +46,7 @@ const initialState: SettingsSliceState = {
       /* Each item in this array is currently a string from the UAVFilter
        * enum */
     ],
+    uavListHiddenColumns: [],
     uavListLayout: UAVListLayout.GRID,
     uavListSortPreference: {
       key: UAVSortKey.UAV_ID,

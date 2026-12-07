@@ -9,7 +9,7 @@ import {
   BatteryDisplayStyle,
   UAVOperationConfirmationStyle,
 } from '~/model/settings';
-import { UAVSortKey } from '~/model/sorting';
+import { type UAVDataItemId, UAVSortKey } from '~/model/uav-columns';
 import type { WindSpeedThresholds } from '~/model/wind';
 import type { RootState } from '~/store/reducers';
 import {
@@ -210,6 +210,7 @@ export const getUAVAgingThresholds = createSelector(
   })
 );
 
+const NO_HIDDEN_COLUMNS: UAVDataItemId[] = [];
 const DEFAULT_FILTER: UAVFilter[] = [];
 const DEFAULT_SORT: UAVSortKeyAndOrder = {
   key: UAVSortKey.UAV_ID,
@@ -223,6 +224,13 @@ export const getUAVListFilters = (state: RootState): UAVFilter[] => {
   const result = state.settings.display?.uavListFilters;
   return result || DEFAULT_FILTER;
 };
+
+/**
+ * Returns the columns hidden by the user in the list layout of the UAV list.
+ */
+export const getUAVListHiddenColumns = (state: RootState): UAVDataItemId[] =>
+  // Settings persisted by older versions do not have this key
+  state.settings.display.uavListHiddenColumns ?? NO_HIDDEN_COLUMNS;
 
 /**
  * Returns the current layout of the list showing the UAVs.

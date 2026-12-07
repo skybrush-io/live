@@ -38,6 +38,39 @@
   "UAVList": {
     "allUAVs": "Wszystkie UAV's",
     "assignedUAVs": "Przyłączone UAV's",
+    "columns": {
+      "agl": {
+        "label": "Wysokość nad ziemią",
+        "shortLabel": "AGL"
+      },
+      "ahl": {
+        "label": "Wysokość nad startowiskiem",
+        "shortLabel": "AHL"
+      },
+      "amsl": {
+        "label": "Wysokość (MSL)",
+        "shortLabel": "AMSL"
+      },
+      "battery": {
+        "label": "Bateria",
+        "shortLabel": "Bateria"
+      },
+      "gps": {
+        "label": "Dokładność GPS",
+        "shortLabel": "GPS"
+      },
+      "heading": {
+        "label": "Kurs",
+        "shortLabel": "Kurs"
+      },
+      "mode": {
+        "shortLabel": "Tryb"
+      },
+      "status": {
+        "label": "Status",
+        "shortLabel": "Status"
+      }
+    },
     "spareUAVs": "Zapasowe UAV's"
   },
   "UAVOpButtonGrp": {
@@ -546,25 +579,10 @@
     "ascending": "Rosnąco",
     "descending": "Malejąco",
     "label": {
-      "agl": "Wysokość nad ziemią",
-      "ahl": "Wysokość nad startowiskiem",
-      "amsl": "Wysokość (MSL)",
-      "battery": "Bateria",
-      "default": "Domyślny",
-      "gpsFix": "Dokładność GPS",
-      "heading": "Kurs",
-      "status": "Status"
+      "default": "Domyślny"
     },
     "shortLabel": {
-      "agl": "AGL (Above Ground Level)",
-      "ahl": "AHL (Altitude Above Home Level)",
-      "amsl": "AMSL (Above Mean Sea Level)",
-      "battery": "Bateria",
-      "default": "Domyślny",
-      "flightMode": "Tryb",
-      "gpsFix": "Dokładność GPS",
-      "heading": "Kurs",
-      "status": "Status"
+      "default": "Domyślny"
     },
     "sortBy": "Sortuj według"
   },

@@ -1,7 +1,11 @@
 import isNil from 'lodash-es/isNil';
 import { UAVFilter } from '~/model/filtering';
 
-import { getUAVListSortPreference, getWindSpeedThresholds } from './selectors';
+import {
+  getUAVListHiddenColumns,
+  getUAVListSortPreference,
+  getWindSpeedThresholds,
+} from './selectors';
 import { updateAppSettings } from './slice';
 
 import { actions as dialogActions } from './dialog';
@@ -47,6 +51,19 @@ export function setUAVListSortPreference({ key, reverse } = {}) {
         })
       );
     }
+  };
+}
+
+export function toggleUAVListColumnVisibility(column) {
+  return (dispatch, getState) => {
+    const hiddenColumns = getUAVListHiddenColumns(getState());
+    dispatch(
+      updateAppSettings('display', {
+        uavListHiddenColumns: hiddenColumns.includes(column)
+          ? hiddenColumns.filter((item) => item !== column)
+          : [...hiddenColumns, column],
+      })
+    );
   };
 }
 

@@ -60,9 +60,9 @@ const DroneStatusLine = ({
   const classes = useStyles();
   return (
     <div className={clsx(classes.root, data.gone && classes.gone)}>
-      {columns.map(({ id, Cell, shownForRowsWithoutUav, style }) => (
-        <div key={id} style={style}>
-          {(!data.missing || shownForRowsWithoutUav) && (
+      {columns.map(({ item, Cell, style }) => (
+        <div key={item.id} style={style}>
+          {(!data.missing || item.essential) && (
             <Cell {...data} position={position} />
           )}
         </div>

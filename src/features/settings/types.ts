@@ -7,7 +7,7 @@ import {
   type CoordinateFormat,
   type UAVOperationConfirmationStyle,
 } from '~/model/settings';
-import { type UAVSortKey } from '~/model/sorting';
+import { type UAVDataItemId, type UAVSortKey } from '~/model/uav-columns';
 
 export enum AppSettingsDialogTab {
   API_KEYS = 'apiKeys',
@@ -73,6 +73,9 @@ export type SettingsState = {
 
     /** Filters applied to the UAV list */
     uavListFilters: UAVFilter[];
+
+    /** Columns hidden by the user in the list layout of the UAV list */
+    uavListHiddenColumns: UAVDataItemId[];
 
     /** Layout of the UAV list: grid or list */
     uavListLayout: UAVListLayout;

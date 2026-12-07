@@ -7,6 +7,7 @@ import {
 } from '~/features/mission/selectors';
 import {
   getUAVListFilters,
+  getUAVListHiddenColumns,
   getUAVListSortPreference,
   isShowingEmptyMissionSlots,
 } from '~/features/settings/selectors';
@@ -16,7 +17,7 @@ import {
   getUAVIdToStateMapping,
 } from '~/features/uavs/selectors';
 import type { StoredUAV } from '~/features/uavs/types';
-import { UAVSortKey } from '~/model/sorting';
+import { UAVSortKey } from '~/model/uav-columns';
 import { getPreferredCoordinateFormat } from '~/selectors/formatting';
 import type { AppSelector, RootState } from '~/store/reducers';
 import type { Nullable } from '~/utils/types';
@@ -176,15 +177,21 @@ export const getGlobalIdsOfDisplayedItems = createSelector(
 
 /**
  * Returns the columns to show in the list layout of the UAV list, together
- * with the inline styles of their cells.
+ * with the inline styles of their cells. Columns hidden by the user are
+ * excluded, except the essential ones.
  */
 export const getUAVListColumns: AppSelector<UAVListColumnSpec[]> =
-  createSelector(getPreferredCoordinateFormat, (coordinateFormat) =>
-    UAV_LIST_COLUMNS.map((column) => {
-      const adjustedColumn = adjustColumnForCoordinateFormat(
-        column,
-        coordinateFormat
-      );
-      return { ...adjustedColumn, style: getCellStyle(adjustedColumn) };
-    })
+  createSelector(
+    getPreferredCoordinateFormat,
+    getUAVListHiddenColumns,
+    (coordinateFormat, hiddenColumns) =>
+      UAV_LIST_COLUMNS.filter(
+        ({ item }) => item.essential || !hiddenColumns.includes(item.id)
+      ).map((column) => {
+        const adjustedColumn = adjustColumnForCoordinateFormat(
+          column,
+          coordinateFormat
+        );
+        return { ...adjustedColumn, style: getCellStyle(adjustedColumn) };
+      })
   );

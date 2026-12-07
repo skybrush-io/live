@@ -61,6 +61,60 @@
   "UAVList": {
     "allUAVs": "Összes drón",
     "assignedUAVs": "Hozzárendelt drónok",
+    "columns": {
+      "agl": {
+        "label": "Talaj feletti magasság",
+        "shortLabel": "AGL"
+      },
+      "ahl": {
+        "label": "Magasság a kiindulási szinthez képest",
+        "shortLabel": "AHL"
+      },
+      "amsl": {
+        "label": "Magasság (MSL)",
+        "shortLabel": "AMSL"
+      },
+      "battery": {
+        "label": "Akkumulátor",
+        "shortLabel": "Akku"
+      },
+      "details": {
+        "label": "Részletek",
+        "shortLabel": "Részletek"
+      },
+      "gps": {
+        "label": "GPS pontosság",
+        "shortLabel": "GPS"
+      },
+      "heading": {
+        "label": "Irány",
+        "shortLabel": "Irány"
+      },
+      "id": {
+        "label": "Drón azonosító",
+        "shortLabel": "ID"
+      },
+      "light": {
+        "label": "LED színe"
+      },
+      "missionId": {
+        "label": "Küldetés hely ID (sID)",
+        "shortLabel": "sID"
+      },
+      "mode": {
+        "label": "Repülési mód",
+        "shortLabel": "Mód"
+      },
+      "position": {
+        "label": "Helyzet",
+        "shortLabel": "Helyzet"
+      },
+      "status": {
+        "label": "Státusz",
+        "shortLabel": "Státusz"
+      }
+    },
+    "columnsChip": "Oszlopok",
     "spareUAVs": "Tartalék drónok"
   },
   "UAVOpButtonGrp": {
@@ -831,26 +885,10 @@
     "ascending": "Növekvő",
     "descending": "Csökkenő",
     "label": {
-      "agl": "Talaj feletti magasság",
-      "ahl": "Magasság a kiindulási szinthez képest",
-      "amsl": "Magasság (MSL)",
-      "battery": "Akkumulátor",
-      "default": "Alapértelmezett",
-      "flightMode": "Repülési mód",
-      "gpsFix": "GPS pontosság",
-      "heading": "Irány",
-      "status": "Státusz"
+      "default": "Alapértelmezett"
     },
     "shortLabel": {
-      "agl": "AGL",
-      "ahl": "AHL",
-      "amsl": "AMSL",
-      "battery": "Akku",
-      "default": "Alap",
-      "flightMode": "Mód",
-      "gpsFix": "GPS fix",
-      "heading": "Irány",
-      "status": "Státusz"
+      "default": "Alap"
     },
     "sortBy": "Rendezés"
   },

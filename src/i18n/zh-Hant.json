@@ -102,6 +102,44 @@
   "UAVList": {
     "allUAVs": "所有 UAV",
     "assignedUAVs": "已分配的 UAV",
+    "columns": {
+      "agl": {
+        "label": "離地高度",
+        "shortLabel": "AGL"
+      },
+      "ahl": {
+        "label": "原點以上高度",
+        "shortLabel": "AHL"
+      },
+      "amsl": {
+        "label": "高度（MSL）",
+        "shortLabel": "AMSL"
+      },
+      "battery": {
+        "label": "電池",
+        "shortLabel": "電池"
+      },
+      "gps": {
+        "label": "GPS 定位",
+        "shortLabel": "GPS 定位"
+      },
+      "heading": {
+        "label": "航向",
+        "shortLabel": "航向"
+      },
+      "mode": {
+        "label": "飛行模式",
+        "shortLabel": "模式"
+      },
+      "rssi": {
+        "label": "訊號強度（RSSI）",
+        "shortLabel": "RSSI"
+      },
+      "status": {
+        "label": "狀態",
+        "shortLabel": "狀態"
+      }
+    },
     "spareUAVs": "備用 UAV"
   },
   "UAVOpButtonGrp": {
@@ -1302,28 +1340,10 @@
     "ascending": "遞增",
     "descending": "遞減",
     "label": {
-      "agl": "離地高度",
-      "ahl": "原點以上高度",
-      "amsl": "高度（MSL）",
-      "battery": "電池",
-      "default": "預設",
-      "flightMode": "飛行模式",
-      "gpsFix": "GPS 定位",
-      "heading": "航向",
-      "rssi": "訊號強度（RSSI）",
-      "status": "狀態"
+      "default": "預設"
     },
     "shortLabel": {
-      "agl": "AGL",
-      "ahl": "AHL",
-      "amsl": "AMSL",
-      "battery": "電池",
-      "default": "預設",
-      "flightMode": "模式",
-      "gpsFix": "GPS 定位",
-      "heading": "航向",
-      "rssi": "RSSI",
-      "status": "狀態"
+      "default": "預設"
     },
     "sortBy": "排序方式"
   },

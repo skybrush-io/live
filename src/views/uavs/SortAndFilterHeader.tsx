@@ -1,14 +1,14 @@
 import SortAscending from '@mui/icons-material/ArrowDownward';
 import SortDescending from '@mui/icons-material/ArrowUpward';
-import Check from '@mui/icons-material/Check';
 import Filter from '@mui/icons-material/FilterList';
 import Chip, { type ChipProps } from '@mui/material/Chip';
 import Divider from '@mui/material/Divider';
 import Menu from '@mui/material/Menu';
-import MenuItem, { type MenuItemProps } from '@mui/material/MenuItem';
+import MenuItem from '@mui/material/MenuItem';
 import type { Theme } from '@mui/material/styles';
 import clsx from 'clsx';
 import createColor from 'color';
+import type { TFunction } from 'i18next';
 import {
   bindMenu,
   bindTrigger,
@@ -25,6 +25,7 @@ import {
   monospacedFont,
 } from '@skybrush/app-theme-mui';
 
+import CheckableMenuItem from '~/components/CheckableMenuItem';
 import Colors from '~/components/colors';
 import FadeAndSlide from '~/components/transitions/FadeAndSlide';
 import {
@@ -47,11 +48,10 @@ import {
   shortLabelsForUAVFilter,
 } from '~/model/filtering';
 import {
+  getUAVDataItemBySortKey,
   UAVSortKey,
   UAVSortKeys,
-  labelsForUAVSortKey,
-  shortLabelsForUAVSortKey,
-} from '~/model/sorting';
+} from '~/model/uav-columns';
 import type { RootState } from '~/store/reducers';
 import type { Nullable } from '~/utils/types';
 
@@ -62,6 +62,7 @@ import {
   getUAVListColumns,
   isUAVListSortPreferenceOverridden,
 } from './selectors';
+import UAVListColumnsMenu from './UAVListColumnsMenu';
 
 const createChipStyle = (
   color: string | null,
@@ -145,9 +146,12 @@ const useStyles = makeStyles((theme: Theme) => ({
     zIndex: 10,
   },
 
-  // Width, padding and alignment come from the column definitions
+  // Width, padding and alignment come from the column definitions. Labels
+  // are always truncated; translated labels may be longer than the column.
   headerLineItem: {
     lineHeight: HEADER_HEIGHT + 'px',
+    overflow: 'hidden',
+    textOverflow: 'ellipsis',
   },
 
   sortable: {
@@ -174,9 +178,6 @@ const useStyles = makeStyles((theme: Theme) => ({
   chipDisabled: createChipStyle(Colors.off, theme),
 }));
 
-const checkStyle = { fontSize: 'inherit', marginLeft: 8 };
-const check = <Check style={checkStyle} />;
-
 const getFilterChipClass = (
   filters: UAVFilter[],
   classes: ReturnType<typeof useStyles>
@@ -200,27 +201,16 @@ const getFilterChipClass = (
   }
 };
 
-type CheckableMenuItemProps = MenuItemProps & Readonly<{ label: string }>;
-
-const CheckableMenuItem = ({
-  ref,
-  label,
-  selected,
-  ...rest
-}: CheckableMenuItemProps) => (
-  <MenuItem ref={ref} dense {...rest}>
-    {label}
-  </MenuItem>
-);
-
 function bindChip({
   state,
   ref,
+  icon,
   action,
   popupTrigger = 'chip',
 }: {
   state: PopupState;
   ref: HTMLElement | null;
+  icon?: React.ReactElement | boolean;
   action?: () => void;
   popupTrigger?: 'chip' | 'icon';
 }): Partial<ChipProps> {
@@ -239,7 +229,11 @@ function bindChip({
     }
   } else {
     // Right icon triggers special action (if any), the whole chip opens the popup
-    result.onDelete = action ?? opener;
+    if (icon) {
+      /* map true (default icon) to 'undefined', which also means the default icon */
+      result.deleteIcon = icon === true ? undefined : icon;
+      result.onDelete = action ?? opener;
+    }
   }
 
   return result;
@@ -249,9 +243,10 @@ function formatHeaderCells(
   columns: readonly UAVListColumnSpec[],
   sortBy: UAVSortKeyAndOrder,
   classes: ReturnType<typeof useStyles>,
-  onClick: (key: UAVSortKey) => void
+  onClick: (key: UAVSortKey) => void,
+  t: TFunction
 ): React.ReactNode {
-  return columns.map(({ id, label, sortKey, style }) => (
+  return columns.map(({ item: { id, shortLabel, sortKey }, style }) => (
     <div
       key={id}
       className={clsx(
@@ -268,7 +263,7 @@ function formatHeaderCells(
           : undefined
       }
     >
-      {label}
+      {shortLabel?.(t)}
     </div>
   ));
 }
@@ -307,6 +302,11 @@ const SortAndFilterHeader = ({
   const filterPopupState = usePopupState({
     variant: 'popover',
     popupId: 'uav-list-filter-options',
+  });
+  const columnsChipRef = useRef<HTMLDivElement>(null);
+  const columnsPopupState = usePopupState({
+    variant: 'popover',
+    popupId: 'uav-list-column-options',
   });
 
   const setFilter = useCallback(
@@ -371,13 +371,13 @@ const SortAndFilterHeader = ({
           )}
           disabled={sortOverrideActive}
           variant='outlined'
-          label={shortLabelsForUAVSortKey[sortBy.key](t)}
+          label={getUAVDataItemBySortKey(sortBy.key)?.shortLabel?.(t) ?? ''}
           size='small'
-          deleteIcon={sortBy?.reverse ? <SortDescending /> : <SortAscending />}
           {...bindChip({
             state: sortPopupState,
             ref: sortChipRef.current,
             action: onToggleSortDirection,
+            icon: sortBy?.reverse ? <SortDescending /> : <SortAscending />,
           })}
         />
         <Menu {...bindMenu(sortPopupState)}>
@@ -387,32 +387,34 @@ const SortAndFilterHeader = ({
           {UAVSortKeys.map((sortKey) => (
             <CheckableMenuItem
               key={sortKey}
-              label={labelsForUAVSortKey[sortKey](t)}
-              selected={sortBy.key === sortKey}
+              dense
+              checked={sortBy.key === sortKey}
+              label={getUAVDataItemBySortKey(sortKey)?.label(t) ?? ''}
+              role='menuitemradio'
               onClick={() => {
                 setSortKey(sortKey);
               }}
             />
           ))}
           <Divider style={{ margin: '4px 0' }} />
-          <MenuItem
+          <CheckableMenuItem
             dense
+            checked={!sortBy?.reverse}
+            label={t('sorting.ascending')}
+            role='menuitemradio'
             onClick={() => {
               setSortReversed(false);
             }}
-          >
-            {t('sorting.ascending')}
-            {!sortBy?.reverse && check}
-          </MenuItem>
-          <MenuItem
+          />
+          <CheckableMenuItem
             dense
+            checked={Boolean(sortBy?.reverse)}
+            label={t('sorting.descending')}
+            role='menuitemradio'
             onClick={() => {
               setSortReversed(true);
             }}
-          >
-            {t('sorting.descending')}
-            {sortBy?.reverse && check}
-          </MenuItem>
+          />
         </Menu>
 
         <Chip
@@ -427,12 +429,10 @@ const SortAndFilterHeader = ({
               : t('filtering.filter')
           }
           size='small'
-          deleteIcon={
-            isFilterActive ? undefined /* default X icon */ : <Filter />
-          }
           {...bindChip({
             state: filterPopupState,
             ref: filterChipRef.current,
+            icon: isFilterActive ? true /* default X icon */ : <Filter />,
             action: isFilterActive
               ? (): void => {
                   setFilter(null);
@@ -447,17 +447,36 @@ const SortAndFilterHeader = ({
           {UAVFilters.map((filter) => (
             <CheckableMenuItem
               key={filter}
-              label={labelsForUAVFilter[filter](t)}
-              selected={
+              dense
+              checked={
                 (filters.length === 1 && filters[0] === filter) ||
                 (filter === UAVFilter.DEFAULT && filters.length === 0)
               }
+              label={labelsForUAVFilter[filter](t)}
+              role='menuitemradio'
               onClick={() => {
                 setFilter(filter);
               }}
             />
           ))}
         </Menu>
+
+        {layout === UAVListLayout.LIST && (
+          <>
+            <Chip
+              ref={columnsChipRef}
+              className={classes.chip}
+              variant='outlined'
+              label={t('UAVList.columnsChip')}
+              size='small'
+              {...bindChip({
+                state: columnsPopupState,
+                ref: columnsChipRef.current,
+              })}
+            />
+            <UAVListColumnsMenu {...bindMenu(columnsPopupState)} />
+          </>
+        )}
       </div>
       <FadeAndSlide in={layout === UAVListLayout.LIST}>
         <div className={classes.headerLine}>
@@ -465,7 +484,8 @@ const SortAndFilterHeader = ({
             columns,
             sortBy,
             classes,
-            onSetSortKeyOrToggleSortDirection
+            onSetSortKeyOrToggleSortDirection,
+            t
           )}
         </div>
       </FadeAndSlide>

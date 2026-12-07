@@ -104,6 +104,64 @@
   "UAVList": {
     "allUAVs": "All UAVs",
     "assignedUAVs": "Assigned UAVs",
+    "columns": {
+      "agl": {
+        "label": "Altitude above ground",
+        "shortLabel": "AGL"
+      },
+      "ahl": {
+        "label": "Altitude above home",
+        "shortLabel": "AHL"
+      },
+      "amsl": {
+        "label": "Altitude (MSL)",
+        "shortLabel": "AMSL"
+      },
+      "battery": {
+        "label": "Battery",
+        "shortLabel": "Battery"
+      },
+      "details": {
+        "label": "Details",
+        "shortLabel": "Details"
+      },
+      "gps": {
+        "label": "GPS fix",
+        "shortLabel": "GPS"
+      },
+      "heading": {
+        "label": "Heading",
+        "shortLabel": "Hdg"
+      },
+      "id": {
+        "label": "UAV ID",
+        "shortLabel": "ID"
+      },
+      "light": {
+        "label": "LED color"
+      },
+      "missionId": {
+        "label": "Mission slot ID (sID)",
+        "shortLabel": "sID"
+      },
+      "mode": {
+        "label": "Flight mode",
+        "shortLabel": "Mode"
+      },
+      "position": {
+        "label": "Position",
+        "shortLabel": "Position"
+      },
+      "rssi": {
+        "label": "Signal strength (RSSI)",
+        "shortLabel": "RSSI"
+      },
+      "status": {
+        "label": "Status",
+        "shortLabel": "Status"
+      }
+    },
+    "columnsChip": "Columns",
     "spareUAVs": "Spare UAVs"
   },
   "UAVOpButtonGrp": {
@@ -1373,28 +1431,10 @@
     "ascending": "Ascending",
     "descending": "Descending",
     "label": {
-      "agl": "Altitude above ground",
-      "ahl": "Altitude above home",
-      "amsl": "Altitude (MSL)",
-      "battery": "Battery",
-      "default": "Default",
-      "flightMode": "Flight mode",
-      "gpsFix": "GPS fix",
-      "heading": "Heading",
-      "rssi": "Signal strength (RSSI)",
-      "status": "Status"
+      "default": "Default"
     },
     "shortLabel": {
-      "agl": "AGL",
-      "ahl": "AHL",
-      "amsl": "AMSL",
-      "battery": "Battery",
-      "default": "Default",
-      "flightMode": "Mode",
-      "gpsFix": "GPS fix",
-      "heading": "Heading",
-      "rssi": "RSSI",
-      "status": "Status"
+      "default": "Default"
     },
     "sortBy": "Sort by"
   },

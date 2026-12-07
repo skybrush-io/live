@@ -102,6 +102,44 @@
   "UAVList": {
     "allUAVs": "全UAV",
     "assignedUAVs": "アサインされたUAV",
+    "columns": {
+      "agl": {
+        "label": "地上高度",
+        "shortLabel": "AGL"
+      },
+      "ahl": {
+        "label": "ホーム高度",
+        "shortLabel": "AHL"
+      },
+      "amsl": {
+        "label": "高度(MSL)",
+        "shortLabel": "AMSL"
+      },
+      "battery": {
+        "label": "バッテリー",
+        "shortLabel": "バッテリー"
+      },
+      "gps": {
+        "label": "GPS固定",
+        "shortLabel": "GPS"
+      },
+      "heading": {
+        "label": "機首方位",
+        "shortLabel": "方位"
+      },
+      "mode": {
+        "label": "フライトモード",
+        "shortLabel": "モード"
+      },
+      "rssi": {
+        "label": "信号強度（RSSI）",
+        "shortLabel": "RSSI"
+      },
+      "status": {
+        "label": "ステータス",
+        "shortLabel": "ステータス"
+      }
+    },
     "spareUAVs": "予備のUAV"
   },
   "UAVOpButtonGrp": {
@@ -1303,28 +1341,10 @@
     "ascending": "昇順",
     "descending": "降順",
     "label": {
-      "agl": "地上高度",
-      "ahl": "ホーム高度",
-      "amsl": "高度(MSL)",
-      "battery": "バッテリー",
-      "default": "デフォルト",
-      "flightMode": "フライトモード",
-      "gpsFix": "GPS固定",
-      "heading": "見出し",
-      "rssi": "信号強度（RSSI）",
-      "status": "ステータス"
+      "default": "デフォルト"
     },
     "shortLabel": {
-      "agl": "AGL",
-      "ahl": "AHL",
-      "amsl": "AMSL",
-      "battery": "バッテリー",
-      "default": "デフォルト",
-      "flightMode": "モード",
-      "gpsFix": "GPS固定",
-      "heading": "見出し",
-      "rssi": "RSSI",
-      "status": "ステータス"
+      "default": "デフォルト"
     },
     "sortBy": "ソート"
   },

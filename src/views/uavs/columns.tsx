@@ -21,7 +21,11 @@ import {
   CoordinateFormat,
   getCoordinateFormatMaxLength,
 } from '~/model/settings';
-import { UAVSortKey } from '~/model/sorting';
+import {
+  UAV_DATA_ITEMS,
+  type UAVDataItemSpec,
+  UAVDataItemId,
+} from '~/model/uav-columns';
 import { UAVAge } from '~/model/uav';
 import type { CoordinatePairFormatter } from '~/selectors/formatting';
 import { formatCoordinateArray } from '~/utils/formatting';
@@ -57,37 +61,11 @@ export type UAVListRowData = Partial<{
 }>;
 
 /**
- * IDs of the columns that can be shown in the UAV list view.
- */
-export enum UAVListColumnId {
-  ID = 'id',
-  MISSION_ID = 'missionId',
-  STATUS = 'status',
-  MODE = 'mode',
-  BATTERY = 'battery',
-  LIGHT = 'light',
-  RSSI = 'rssi',
-  GPS = 'gps',
-  POSITION = 'position',
-  ALTITUDE_MSL = 'amsl',
-  ALTITUDE_HOME = 'ahl',
-  ALTITUDE_GROUND = 'agl',
-  HEADING = 'heading',
-  DETAILS = 'details',
-}
-
-/**
  * Specification of a single column that can be shown in the UAV list view.
  */
 export type UAVListColumnSpec = {
-  /** ID of the column */
-  id: UAVListColumnId;
-
-  /** Label of the column in the header. */
-  label: string;
-
-  /** Sort key to use when the user clicks on the header of the column. */
-  sortKey?: UAVSortKey;
+  /** The UAV data item shown in the column. */
+  item: UAVDataItemSpec;
 
   /**
    * Width of the content of the column, as a CSS length. The column takes
@@ -103,9 +81,6 @@ export type UAVListColumnSpec = {
 
   /** Whether to truncate overflowing text with an ellipsis. */
   truncate?: boolean;
-
-  /** Whether the column is shown for mission slots with no UAV. */
-  shownForRowsWithoutUav?: boolean;
 
   /** CSS style to apply on the column, if known. */
   style?: React.CSSProperties;
@@ -267,120 +242,93 @@ const DetailsCell = ({ debugString }: UAVListRowData) => debugString ?? '';
  */
 export const UAV_LIST_COLUMNS: readonly UAVListColumnSpec[] = Object.freeze([
   {
-    id: UAVListColumnId.ID,
-    label: 'ID',
-    sortKey: UAVSortKey.UAV_ID,
+    item: UAV_DATA_ITEMS[UAVDataItemId.ID],
     contentWidth: '5ch',
     align: 'right',
     truncate: true,
-    shownForRowsWithoutUav: true,
     Cell: IdCell,
   },
   {
-    id: UAVListColumnId.MISSION_ID,
-    label: 'sID',
-    sortKey: UAVSortKey.MISSION_ID,
+    item: UAV_DATA_ITEMS[UAVDataItemId.MISSION_ID],
     contentWidth: '5ch',
     align: 'right',
     truncate: true,
-    shownForRowsWithoutUav: true,
     Cell: MissionIdCell,
   },
   {
-    id: UAVListColumnId.STATUS,
-    label: 'Status',
-    sortKey: UAVSortKey.STATUS,
+    item: UAV_DATA_ITEMS[UAVDataItemId.STATUS],
     contentWidth: '80px',
     align: 'center',
     Cell: StatusCell,
   },
   {
-    id: UAVListColumnId.MODE,
-    label: 'Mode',
-    sortKey: UAVSortKey.FLIGHT_MODE,
+    item: UAV_DATA_ITEMS[UAVDataItemId.MODE],
     contentWidth: '48px',
     align: 'center',
     Cell: ModeCell,
   },
   {
-    id: UAVListColumnId.BATTERY,
-    label: 'Battery',
-    sortKey: UAVSortKey.BATTERY,
+    item: UAV_DATA_ITEMS[UAVDataItemId.BATTERY],
     contentWidth: '56px',
     align: 'left',
     Cell: BatteryCell,
   },
   {
-    id: UAVListColumnId.LIGHT,
-    label: '',
+    item: UAV_DATA_ITEMS[UAVDataItemId.LIGHT],
     contentWidth: '13px',
     padding: 0,
     align: 'center',
     Cell: LightCell,
   },
   {
-    id: UAVListColumnId.RSSI,
-    label: 'RSSI',
-    sortKey: UAVSortKey.RSSI,
+    item: UAV_DATA_ITEMS[UAVDataItemId.RSSI],
     contentWidth: '72px',
     align: 'center',
     Cell: RSSICell,
   },
   {
-    id: UAVListColumnId.GPS,
-    label: 'GPS',
-    sortKey: UAVSortKey.GPS_FIX,
+    item: UAV_DATA_ITEMS[UAVDataItemId.GPS],
     contentWidth: '40px',
     align: 'center',
     Cell: GPSCell,
   },
   {
-    id: UAVListColumnId.POSITION,
-    label: 'Position',
+    item: UAV_DATA_ITEMS[UAVDataItemId.POSITION],
     contentWidth: `${getCoordinateFormatMaxLength(CoordinateFormat.SIGNED_DEGREES)}ch`,
     align: 'left',
     truncate: true,
     Cell: PositionCell,
   },
   {
-    id: UAVListColumnId.ALTITUDE_MSL,
-    label: 'AMSL',
-    sortKey: UAVSortKey.ALTITUDE_MSL,
+    item: UAV_DATA_ITEMS[UAVDataItemId.ALTITUDE_MSL],
     contentWidth: '6ch',
     align: 'right',
     truncate: true,
     Cell: createAltitudeCell('amsl'),
   },
   {
-    id: UAVListColumnId.ALTITUDE_HOME,
-    label: 'AHL',
-    sortKey: UAVSortKey.ALTITUDE_HOME,
+    item: UAV_DATA_ITEMS[UAVDataItemId.ALTITUDE_HOME],
     contentWidth: '6ch',
     align: 'right',
     truncate: true,
     Cell: createAltitudeCell('ahl'),
   },
   {
-    id: UAVListColumnId.ALTITUDE_GROUND,
-    label: 'AGL',
-    sortKey: UAVSortKey.ALTITUDE_GROUND,
+    item: UAV_DATA_ITEMS[UAVDataItemId.ALTITUDE_GROUND],
     contentWidth: '6ch',
     align: 'right',
     truncate: true,
     Cell: createAltitudeCell('agl'),
   },
   {
-    id: UAVListColumnId.HEADING,
-    label: 'Hdg',
-    sortKey: UAVSortKey.HEADING,
+    item: UAV_DATA_ITEMS[UAVDataItemId.HEADING],
     contentWidth: '4ch',
     align: 'right',
     truncate: true,
     Cell: HeadingCell,
   },
   {
-    id: UAVListColumnId.DETAILS,
-    label: 'Details',
+    item: UAV_DATA_ITEMS[UAVDataItemId.DETAILS],
     align: 'left',
     Cell: DetailsCell,
   },
@@ -394,7 +342,7 @@ export const adjustColumnForCoordinateFormat = (
   column: UAVListColumnSpec,
   coordinateFormat: CoordinateFormat
 ): UAVListColumnSpec =>
-  column.id === UAVListColumnId.POSITION
+  column.item.id === UAVDataItemId.POSITION
     ? {
         ...column,
         contentWidth: `${getCoordinateFormatMaxLength(coordinateFormat)}ch`,

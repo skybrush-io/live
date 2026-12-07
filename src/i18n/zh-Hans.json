@@ -102,6 +102,44 @@
   "UAVList": {
     "allUAVs": "所有无人机",
     "assignedUAVs": "已分配的无人机",
+    "columns": {
+      "agl": {
+        "label": "地面高度",
+        "shortLabel": "AGL"
+      },
+      "ahl": {
+        "label": "相对于初始位置的高度",
+        "shortLabel": "AHL"
+      },
+      "amsl": {
+        "label": "海拔高度（MSL）",
+        "shortLabel": "AMSL"
+      },
+      "battery": {
+        "label": "电池",
+        "shortLabel": "电池"
+      },
+      "gps": {
+        "label": "GPS 定位",
+        "shortLabel": "GPS 定位"
+      },
+      "heading": {
+        "label": "航向",
+        "shortLabel": "航向"
+      },
+      "mode": {
+        "label": "飞行模式",
+        "shortLabel": "模式"
+      },
+      "rssi": {
+        "label": "信号强度（RSSI）",
+        "shortLabel": "接收信号强度"
+      },
+      "status": {
+        "label": "状态",
+        "shortLabel": "状态"
+      }
+    },
     "spareUAVs": "备用无人机"
   },
   "UAVOpButtonGrp": {
@@ -1317,28 +1355,10 @@
     "ascending": "上升",
     "descending": "下降",
     "label": {
-      "agl": "地面高度",
-      "ahl": "相对于初始位置的高度",
-      "amsl": "海拔高度（MSL）",
-      "battery": "电池",
-      "default": "默认",
-      "flightMode": "飞行模式",
-      "gpsFix": "GPS 定位",
-      "heading": "航向",
-      "rssi": "信号强度（RSSI）",
-      "status": "状态"
+      "default": "默认"
     },
     "shortLabel": {
-      "agl": "地面以上（Above Ground Level）",
-      "ahl": "初始位置以上的高度（Altitude Above Home Level）",
-      "amsl": "平均海平面以上的高度（Above Mean Sea Level）",
-      "battery": "电池",
-      "default": "默认",
-      "flightMode": "模式",
-      "gpsFix": "GPS 定位",
-      "heading": "航向",
-      "rssi": "接收信号强度",
-      "status": "状态"
+      "default": "默认"
     },
     "sortBy": "按...排序"
   },

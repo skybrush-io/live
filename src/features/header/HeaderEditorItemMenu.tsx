@@ -1,4 +1,3 @@
-import Check from '@mui/icons-material/Check';
 import DeleteOutline from '@mui/icons-material/DeleteOutline';
 import Divider from '@mui/material/Divider';
 import ListItemIcon from '@mui/material/ListItemIcon';
@@ -7,6 +6,8 @@ import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import { useTranslation } from 'react-i18next';
 import { connect } from 'react-redux';
+
+import CheckableMenuItem from '~/components/CheckableMenuItem';
 
 import { removeHeaderItem, setHeaderItemVisibility } from './slice';
 import {
@@ -61,9 +62,11 @@ const HeaderEditorItemMenu = ({
     >
       {item?.type === 'widget' &&
         VISIBILITY_OPTIONS.map(({ context, labelKey }) => (
-          <MenuItem
+          <CheckableMenuItem
             key={context}
+            checked={item.visibility[context]}
             disabled={isEssential}
+            label={t(labelKey)}
             onClick={() => {
               setHeaderItemVisibility({
                 id: item.id,
@@ -74,12 +77,7 @@ const HeaderEditorItemMenu = ({
               });
               onClose();
             }}
-          >
-            <ListItemIcon>
-              {item.visibility[context] ? <Check fontSize='small' /> : null}
-            </ListItemIcon>
-            <ListItemText primary={t(labelKey)} />
-          </MenuItem>
+          />
         ))}
       {item?.type === 'widget' && !isEssential && <Divider />}
       {item && !isEssential && (
