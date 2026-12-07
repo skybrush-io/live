@@ -57,7 +57,7 @@ const uavOperationConfirmationStyleOrder = [
   UAVOperationConfirmationStyle.ALWAYS,
 ];
 
-const useStyles = makeStyles((theme) => ({
+const useStyles = makeStyles(() => ({
   gridFormControl: {
     display: 'grid',
     gridTemplateColumns: '2fr 1fr',

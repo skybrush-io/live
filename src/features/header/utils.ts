@@ -1,5 +1,5 @@
 import {
-  HeaderDisplayContext,
+  type HeaderDisplayContext,
   type HeaderItem,
   type HeaderSeparatorItem,
   type StoredHeaderItem,
