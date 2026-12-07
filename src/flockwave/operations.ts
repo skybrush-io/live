@@ -40,6 +40,9 @@ import type {
   MessageBody,
   Response_XSHOWADAPT,
   ShowAdaptTransformation,
+  ShowHealConfig,
+  ShowHealEnvironment,
+  ShowHealResult,
 } from './types';
 import {
   validateCollectiveRTHPlanResult,
@@ -178,6 +181,34 @@ export async function reloadExtension(
   });
 
   return Boolean(status);
+}
+
+/**
+ * Asks the server to calculate healing trajectories for replacement drones
+ * that take over the given drones of the given base64-encoded show.
+ */
+export async function healShow(
+  hub: MessageHub,
+  show: string,
+  config: ShowHealConfig,
+  environment: ShowHealEnvironment,
+  options: AsyncOperationOptions = {}
+): Promise<ShowHealResult> {
+  const result = await hub.startAsyncOperation<ShowHealResult>(
+    { type: 'X-SHOW-HEAL', show, config, environment },
+    {
+      // Use a long timeout for this message as the calculation might require
+      // a lot of computation.
+      timeout: 600,
+      ...options,
+    }
+  );
+
+  if (typeof result?.show !== 'string') {
+    throw new Error('Invalid show healing result.');
+  }
+
+  return result;
 }
 
 /**
@@ -743,6 +774,7 @@ const _operations = {
   configureExtension,
   createRTKPreset,
   deleteRTKPreset,
+  healShow,
   planMission,
   reloadExtension,
   resetUAV,
