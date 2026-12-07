@@ -55,9 +55,11 @@ import {
 import type { RootState } from '~/store/reducers';
 import type { Nullable } from '~/utils/types';
 
+import type { UAVListColumnSpec } from './columns';
 import { HEADER_HEIGHT } from './constants';
 import {
   getEffectiveUAVListSortOrder,
+  getUAVListColumns,
   isUAVListSortPreferenceOverridden,
 } from './selectors';
 
@@ -135,20 +137,17 @@ const useStyles = makeStyles((theme: Theme) => ({
     fontSize: 'small',
     height: HEADER_HEIGHT,
     overflow: 'hidden',
+    // Same as the left padding of the rows in DroneListItem
+    paddingLeft: theme.spacing(0.5),
     userSelect: 'none',
     whiteSpace: 'pre',
     width: '100%',
     zIndex: 10,
   },
 
+  // Width, padding and alignment come from the column definitions
   headerLineItem: {
     lineHeight: HEADER_HEIGHT + 'px',
-    padding: theme.spacing(0, 0.5),
-    flexShrink: 0, // important, otherwise the fixed width will not be respected if the view is very narrow
-
-    '&:last-child': {
-      flex: 1,
-    },
   },
 
   sortable: {
@@ -174,124 +173,6 @@ const useStyles = makeStyles((theme: Theme) => ({
   chipActive: createChipStyle(Colors.info, theme),
   chipDisabled: createChipStyle(Colors.off, theme),
 }));
-
-type HeaderPart = {
-  sortKey?: UAVSortKey;
-  label: string;
-  style: React.CSSProperties;
-};
-
-/** List header: UAV ID column left, mission slot (sID) column right. */
-const LIST_HEADER_PARTS: readonly HeaderPart[] = Object.freeze([
-  {
-    label: 'ID',
-    sortKey: UAVSortKey.UAV_ID,
-    style: {
-      textAlign: 'right',
-      width: 48,
-    },
-  },
-  {
-    label: 'sID',
-    sortKey: UAVSortKey.MISSION_ID,
-    style: {
-      textAlign: 'right',
-      width: 40,
-    },
-  },
-  {
-    label: 'Status',
-    sortKey: UAVSortKey.STATUS,
-    style: {
-      textAlign: 'center',
-      width: 78,
-    },
-  },
-  {
-    label: 'Mode',
-    sortKey: UAVSortKey.FLIGHT_MODE,
-    style: {
-      textAlign: 'center',
-      width: 62,
-    },
-  },
-  {
-    label: 'Battery',
-    sortKey: UAVSortKey.BATTERY,
-    style: {
-      textAlign: 'right',
-      width: 62,
-    },
-  },
-  {
-    label: '', // LED light
-    style: {
-      textAlign: 'center',
-      width: 12,
-    },
-  },
-  {
-    label: 'RSSI',
-    sortKey: UAVSortKey.RSSI,
-    style: {
-      textAlign: 'center',
-      width: 82,
-    },
-  },
-  {
-    label: 'GPS',
-    sortKey: UAVSortKey.GPS_FIX,
-    style: {
-      textAlign: 'center',
-      width: 44,
-    },
-  },
-  {
-    label: 'Position',
-    style: {
-      textAlign: 'left',
-      width: 200,
-    },
-  },
-  {
-    label: 'AMSL',
-    sortKey: UAVSortKey.ALTITUDE_MSL,
-    style: {
-      textAlign: 'right',
-      width: 58,
-    },
-  },
-  {
-    label: 'AHL',
-    sortKey: UAVSortKey.ALTITUDE_HOME,
-    style: {
-      textAlign: 'right',
-      width: 56,
-    },
-  },
-  {
-    label: 'AGL',
-    sortKey: UAVSortKey.ALTITUDE_GROUND,
-    style: {
-      textAlign: 'right',
-      width: 48,
-    },
-  },
-  {
-    label: 'Hdg',
-    sortKey: UAVSortKey.HEADING,
-    style: {
-      textAlign: 'center',
-      width: 40,
-    },
-  },
-  {
-    label: 'Details',
-    style: {
-      textAlign: 'left',
-    },
-  },
-]);
 
 const checkStyle = { fontSize: 'inherit', marginLeft: 8 };
 const check = <Check style={checkStyle} />;
@@ -364,46 +245,36 @@ function bindChip({
   return result;
 }
 
-function formatHeaderParts(
-  parts: string | readonly HeaderPart[] | undefined,
+function formatHeaderCells(
+  columns: readonly UAVListColumnSpec[],
   sortBy: UAVSortKeyAndOrder,
   classes: ReturnType<typeof useStyles>,
   onClick: (key: UAVSortKey) => void
 ): React.ReactNode {
-  const hasHeaderParts = (
-    value: string | readonly HeaderPart[] | undefined
-  ): value is readonly HeaderPart[] => Array.isArray(value);
-
-  if (typeof parts === 'string') {
-    // Whole header is a single item
-    return parts;
-  } else if (hasHeaderParts(parts)) {
-    return parts.map(({ label, sortKey, style }) => (
-      <div
-        key={label}
-        className={clsx(
-          classes.headerLineItem,
-          sortKey && classes.sortable,
-          sortKey !== undefined && sortBy.key === sortKey && classes.sortActive
-        )}
-        style={style}
-        onClick={
-          sortKey
-            ? (): void => {
-                onClick(sortKey);
-              }
-            : undefined
-        }
-      >
-        {label}
-      </div>
-    ));
-  } else {
-    return '';
-  }
+  return columns.map(({ id, label, sortKey, style }) => (
+    <div
+      key={id}
+      className={clsx(
+        classes.headerLineItem,
+        sortKey && classes.sortable,
+        sortKey !== undefined && sortBy.key === sortKey && classes.sortActive
+      )}
+      style={style}
+      onClick={
+        sortKey
+          ? (): void => {
+              onClick(sortKey);
+            }
+          : undefined
+      }
+    >
+      {label}
+    </div>
+  ));
 }
 
 type SortAndFilterHeaderProps = Readonly<{
+  columns: UAVListColumnSpec[];
   filters: UAVFilter[];
   floating?: boolean;
   layout: UAVListLayout;
@@ -415,6 +286,7 @@ type SortAndFilterHeaderProps = Readonly<{
 }>;
 
 const SortAndFilterHeader = ({
+  columns,
   filters,
   floating,
   layout,
@@ -589,8 +461,8 @@ const SortAndFilterHeader = ({
       </div>
       <FadeAndSlide in={layout === UAVListLayout.LIST}>
         <div className={classes.headerLine}>
-          {formatHeaderParts(
-            LIST_HEADER_PARTS,
+          {formatHeaderCells(
+            columns,
             sortBy,
             classes,
             onSetSortKeyOrToggleSortDirection
@@ -604,6 +476,7 @@ const SortAndFilterHeader = ({
 export default connect(
   // mapStateToProps
   (state: RootState) => ({
+    columns: getUAVListColumns(state),
     filters: getUAVListFilters(state),
     layout: getUAVListLayout(state),
     sortBy: getEffectiveUAVListSortOrder(state),

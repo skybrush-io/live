@@ -17,9 +17,16 @@ import {
 } from '~/features/uavs/selectors';
 import type { StoredUAV } from '~/features/uavs/types';
 import { UAVSortKey } from '~/model/sorting';
+import { getPreferredCoordinateFormat } from '~/selectors/formatting';
 import type { AppSelector, RootState } from '~/store/reducers';
 import type { Nullable } from '~/utils/types';
 
+import {
+  adjustColumnForCoordinateFormat,
+  getCellStyle,
+  UAV_LIST_COLUMNS,
+  type UAVListColumnSpec,
+} from './columns';
 import { applyFiltersAndSortDisplayedUAVIdList } from './sorting';
 import type { Item } from './types';
 import { itemToGlobalId } from './utils';
@@ -166,3 +173,18 @@ export const getGlobalIdsOfDisplayedItems = createSelector(
   getDisplayedItems,
   (items) => items.map(itemToGlobalId).filter(Boolean) as string[]
 );
+
+/**
+ * Returns the columns to show in the list layout of the UAV list, together
+ * with the inline styles of their cells.
+ */
+export const getUAVListColumns: AppSelector<UAVListColumnSpec[]> =
+  createSelector(getPreferredCoordinateFormat, (coordinateFormat) =>
+    UAV_LIST_COLUMNS.map((column) => {
+      const adjustedColumn = adjustColumnForCoordinateFormat(
+        column,
+        coordinateFormat
+      );
+      return { ...adjustedColumn, style: getCellStyle(adjustedColumn) };
+    })
+  );

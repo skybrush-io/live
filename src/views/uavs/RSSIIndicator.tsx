@@ -1,4 +1,3 @@
-import type { Theme } from '@mui/material/styles';
 import clsx from 'clsx';
 import type React from 'react';
 
@@ -13,7 +12,7 @@ export type RSSIIndicatorProps = Readonly<{
   rssi: number[];
 }>;
 
-const useStyles = makeStyles((theme: Theme) => ({
+const useStyles = makeStyles({
   group: {
     display: 'inline-flex',
     flexDirection: 'row',
@@ -23,10 +22,7 @@ const useStyles = makeStyles((theme: Theme) => ({
     verticalAlign: 'text-top',
     transform: 'translateY(-1px)',
   },
-  pillMargin: {
-    margin: theme.spacing(0, 0.5),
-  },
-}));
+});
 
 /**
  * RSSI indicator component optimized to show one or two RSSI values at most,
@@ -42,7 +38,7 @@ export const RSSIIndicator = ({
     return (
       <StatusPill
         inline
-        className={clsx(className, classes.pill, classes.pillMargin)}
+        className={clsx(className, classes.pill)}
         status={getSemanticsForRSSI(rssi[0])}
       >
         {formatRSSI(rssi[0])}
@@ -51,7 +47,7 @@ export const RSSIIndicator = ({
   } else {
     // Show two RSSI values in a split pill
     return (
-      <div className={clsx(className, classes.group, classes.pillMargin)}>
+      <div className={clsx(className, classes.group)}>
         <StatusPill
           className={classes.pill}
           position='left'

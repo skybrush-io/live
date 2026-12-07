@@ -49,22 +49,47 @@ export enum CoordinateFormat {
   SIGNED_DEGREES_MINUTES_SECONDS = '-dms',
 }
 
-const coordinateFormatDescriptions = {
-  [CoordinateFormat.DEGREES]: 'Decimal degrees',
-  [CoordinateFormat.DEGREES_MINUTES]: 'Degrees and minutes',
-  [CoordinateFormat.DEGREES_MINUTES_SECONDS]: 'Degrees, minutes and seconds',
-  [CoordinateFormat.SIGNED_DEGREES]: 'Decimal degrees (signed)',
-  [CoordinateFormat.SIGNED_DEGREES_MINUTES]: 'Degrees and minutes (signed)',
-  [CoordinateFormat.SIGNED_DEGREES_MINUTES_SECONDS]:
-    'Degrees, minutes and seconds (signed)',
+const coordinateFormatProperties = {
+  [CoordinateFormat.DEGREES]: {
+    description: 'Decimal degrees',
+    maxLength: 26,
+  },
+  [CoordinateFormat.DEGREES_MINUTES]: {
+    description: 'Degrees and minutes',
+    maxLength: 26,
+  },
+  [CoordinateFormat.DEGREES_MINUTES_SECONDS]: {
+    description: 'Degrees, minutes and seconds',
+    maxLength: 30,
+  },
+  [CoordinateFormat.SIGNED_DEGREES]: {
+    description: 'Decimal degrees (signed)',
+    maxLength: 26,
+  },
+  [CoordinateFormat.SIGNED_DEGREES_MINUTES]: {
+    description: 'Degrees and minutes (signed)',
+    maxLength: 26,
+  },
+  [CoordinateFormat.SIGNED_DEGREES_MINUTES_SECONDS]: {
+    description: 'Degrees, minutes and seconds (signed)',
+    maxLength: 30,
+  },
 };
 
 export const describeCoordinateFormat = (
   format: CoordinateFormat,
   t: TranslateFn | undefined = undefined
 ): string => {
-  const description = coordinateFormatDescriptions[format] || 'Unknown format';
+  const properties = coordinateFormatProperties[format];
+  const description = properties?.description ?? 'Unknown format';
   return t ? t(`coordinateFormat.${format}`, description) : description;
+};
+
+export const getCoordinateFormatMaxLength = (
+  format: CoordinateFormat
+): number => {
+  const properties = coordinateFormatProperties[format];
+  return properties?.maxLength ?? 30;
 };
 
 export enum BatteryDisplayStyle {
