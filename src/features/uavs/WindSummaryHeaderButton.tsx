@@ -1,5 +1,4 @@
 import Navigation from '@mui/icons-material/Navigation';
-import type { CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
 import { connect } from 'react-redux';
 
@@ -25,14 +24,9 @@ import {
 import type { WindSummary } from '~/utils/wind';
 
 import { getActiveAndAwakeUAVIds, getUAVById } from './selectors';
+import { buttonStyle } from './styles';
 
 const BADGE_OFFSET = [24, 8];
-
-const buttonStyle: CSSProperties = {
-  justifyContent: 'space-between',
-  textAlign: 'right',
-  width: 95,
-};
 
 const findWindSummary = (state: RootState): WindSummary =>
   summarizeWindEstimates(
@@ -121,7 +115,7 @@ const WindSummaryHeaderButton = ({
       >
         <Navigation
           style={{
-            opacity: hasDirection ? 1 : 0.4,
+            opacity: !isConnected || hasDirection ? 1 : 0.4,
             transform: `rotate(${iconRotation}deg)`,
           }}
         />

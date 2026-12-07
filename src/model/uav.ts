@@ -419,7 +419,7 @@ export default class UAV {
       position: this.position,
       velocity: structuredClone(this.velocity),
       rssi: structuredClone(this.rssi),
-      wind: this.wind ? { ...this.wind } : undefined,
+      wind: structuredClone(this.wind),
     };
   }
 }

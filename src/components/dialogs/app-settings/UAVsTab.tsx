@@ -366,15 +366,14 @@ const UAVsTabPresentation = ({
       </Box>
 
       <Box sx={{ mt: 2 }}>
-        <Typography variant='subtitle2' sx={{ mb: 1 }}>
-          {t('settings.uavs.windSummary')}
-        </Typography>
+        <Header>{t('settings.uavs.windSummary')}</Header>
+
         <Box sx={{ display: 'flex', flexDirection: 'row', mb: 1 }}>
           <SimpleVelocityField
             fullWidth
             name='windSpeedWarningThreshold'
             label={t('settings.uavs.windSpeedWarningThreshold')}
-            min={0.1}
+            min={0.5}
             max={50}
             step={0.5}
             value={windSpeedWarningThreshold}
@@ -385,7 +384,7 @@ const UAVsTabPresentation = ({
             fullWidth
             name='windSpeedErrorThreshold'
             label={t('settings.uavs.windSpeedErrorThreshold')}
-            min={0.1}
+            min={0.5}
             max={50}
             step={0.5}
             value={windSpeedErrorThreshold}

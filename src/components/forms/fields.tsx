@@ -546,6 +546,9 @@ const createNumericField = ({
           step,
         });
         if (parsedValue !== value && onChange) {
+          // Handlers read the new value from the event, so it must contain
+          // the clamped and rounded value instead of the raw input.
+          event.target.value = String(parsedValue);
           onChange(event);
           setDisplayedValue(formatter(parsedValue));
         } else {
