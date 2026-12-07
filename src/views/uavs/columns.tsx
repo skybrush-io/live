@@ -273,7 +273,7 @@ export const UAV_LIST_COLUMNS: readonly UAVListColumnSpec[] = Object.freeze([
     contentWidth: '5ch',
     align: 'right',
     truncate: true,
-    shownWhenMissing: true,
+    shownForRowsWithoutUav: true,
     Cell: IdCell,
   },
   {
@@ -283,7 +283,7 @@ export const UAV_LIST_COLUMNS: readonly UAVListColumnSpec[] = Object.freeze([
     contentWidth: '5ch',
     align: 'right',
     truncate: true,
-    shownWhenMissing: true,
+    shownForRowsWithoutUav: true,
     Cell: MissionIdCell,
   },
   {
