@@ -179,6 +179,14 @@ export class LPSScene {
       this.boundingBox.expandByPoint(mesh.position);
     }
 
+    // Ensure that the ground is always in the bounding box
+    if (!this.boundingBox.isEmpty()) {
+      const { min: minPoint } = this.boundingBox;
+      if (minPoint.z > 0) {
+        this.boundingBox.expandByPoint(new Vector3(minPoint.x, minPoint.y, 0));
+      }
+    }
+
     this.boundingBoxHelper.visible = !this.boundingBox.isEmpty();
     this.fitViewIfNeeded();
     this.render();
