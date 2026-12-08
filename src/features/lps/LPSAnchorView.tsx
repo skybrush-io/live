@@ -50,7 +50,12 @@ const LPSAnchorView = ({ anchors, height, lpsId }: Props) => {
   return (
     <Box
       ref={containerRef}
-      sx={{ height, overflow: 'hidden', '& canvas': { display: 'block' } }}
+      sx={{
+        height,
+        overflow: 'hidden',
+        position: 'relative',
+        '& canvas': { display: 'block' },
+      }}
     />
   );
 };

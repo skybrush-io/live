@@ -22,10 +22,7 @@ import type { Anchor, LocalPositioningSystem } from './types';
  * they were added.
  */
 export const getLocalPositioningSystems: AppSelector<LocalPositioningSystem[]> =
-  createSelector(
-    (state: RootState) => state.lps.items,
-    selectOrdered,
-  );
+  createSelector((state: RootState) => state.lps.items, selectOrdered);
 
 /**
  * Returns whether the LPS setup dialog is open.

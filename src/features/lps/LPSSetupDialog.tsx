@@ -11,8 +11,8 @@ import LPSConfigurationPanel from './LPSConfigurationPanel';
 import LPSSelector from './LPSSelector';
 import LPSSetupDialogBottomPanel from './LPSSetupDialogBottomPanel';
 import {
-    getLocalPositioningSystemShownInSetupDialog,
-    isLPSSetupDialogOpen,
+  getLocalPositioningSystemShownInSetupDialog,
+  isLPSSetupDialogOpen,
 } from './selectors';
 import { closeLPSSetupDialog } from './slice';
 import type { LocalPositioningSystem } from './types';

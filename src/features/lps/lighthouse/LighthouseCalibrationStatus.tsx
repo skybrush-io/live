@@ -82,8 +82,12 @@ const LighthouseCalibrationStatus = ({ onAbort, onContinue, task }: Props) => {
       {/* status light with control buttons, and a progress bar below it */}
       <Stack>
         {/* minHeight needed to ensure that the appearance of the buttons does not change
-          * the height of the stack */}
-        <Stack direction='row' spacing={1} sx={{ alignItems: 'center', minHeight: 40 }}>
+         * the height of the stack */}
+        <Stack
+          direction='row'
+          spacing={1}
+          sx={{ alignItems: 'center', minHeight: 40 }}
+        >
           <LabeledStatusLight
             noWrap={false}
             status={status ? taskStatusToSemantics(status) : Status.OFF}
@@ -92,12 +96,12 @@ const LighthouseCalibrationStatus = ({ onAbort, onContinue, task }: Props) => {
             {label}
           </LabeledStatusLight>
           {status === 'suspended' && (
-            <IconButton onClick={onContinue} color="success">
+            <IconButton onClick={onContinue} color='success'>
               <Check />
             </IconButton>
           )}
           {inProgress && (
-            <IconButton onClick={onAbort} color="error">
+            <IconButton onClick={onAbort} color='error'>
               <Close />
             </IconButton>
           )}
@@ -107,7 +111,9 @@ const LighthouseCalibrationStatus = ({ onAbort, onContinue, task }: Props) => {
           <LinearProgress
             value={progress?.percentage}
             variant={
-              progress?.percentage === undefined ? 'indeterminate' : 'determinate'
+              progress?.percentage === undefined
+                ? 'indeterminate'
+                : 'determinate'
             }
           />
         )}

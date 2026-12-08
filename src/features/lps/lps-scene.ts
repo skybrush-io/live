@@ -23,6 +23,10 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { LineMaterial } from 'three/examples/jsm/lines/LineMaterial.js';
 import { LineSegments2 } from 'three/examples/jsm/lines/LineSegments2.js';
 import { LineSegmentsGeometry } from 'three/examples/jsm/lines/LineSegmentsGeometry.js';
+import {
+  CSS2DObject,
+  CSS2DRenderer,
+} from 'three/examples/jsm/renderers/CSS2DRenderer.js';
 
 import { colorForStatus, Status } from '@skybrush/app-theme-mui';
 
@@ -66,6 +70,8 @@ export class LPSScene {
   private readonly camera: PerspectiveCamera;
   private readonly container: HTMLElement;
   private readonly controls: OrbitControls;
+  private readonly dark: boolean;
+  private readonly labelRenderer = new CSS2DRenderer();
   private readonly renderer: WebGLRenderer;
   private readonly resizeObserver: ResizeObserver;
   private readonly scene = new Scene();
@@ -85,10 +91,20 @@ export class LPSScene {
 
   constructor(container: HTMLElement, { dark }: LPSSceneOptions) {
     this.container = container;
+    this.dark = dark;
 
     this.renderer = new WebGLRenderer({ antialias: true });
     this.renderer.setPixelRatio(window.devicePixelRatio);
     container.append(this.renderer.domElement);
+
+    // The labels of the anchors are HTML elements in an overlay on top of the
+    // canvas. The overlay must not capture the events of the orbit controls.
+    const { style } = this.labelRenderer.domElement;
+    style.position = 'absolute';
+    style.top = '0';
+    style.left = '0';
+    style.pointerEvents = 'none';
+    container.append(this.labelRenderer.domElement);
 
     this.camera = new PerspectiveCamera(50, 1, 0.01, 1000);
     this.camera.up.set(0, 0, 1);
@@ -141,6 +157,7 @@ export class LPSScene {
     this.inactiveMaterial.dispose();
     this.renderer.dispose();
     this.renderer.domElement.remove();
+    this.labelRenderer.domElement.remove();
   }
 
   /**
@@ -160,7 +177,7 @@ export class LPSScene {
     this.anchorGroup.clear();
     this.boundingBox.makeEmpty();
 
-    for (const { active, attitude, position } of anchors) {
+    for (const { active, attitude, id, position } of anchors) {
       if (!position) {
         continue;
       }
@@ -175,7 +192,13 @@ export class LPSScene {
         mesh.quaternion.copy(new Quaternion(x, y, z, w));
       }
 
-      this.anchorGroup.add(mesh);
+      // The label is not a child of the mesh. It would rotate with the
+      // attitude of the anchor otherwise, and removing the mesh would not
+      // remove the HTML element of the label.
+      const label = this.createLabel(id);
+      label.position.copy(mesh.position);
+
+      this.anchorGroup.add(mesh, label);
       this.boundingBox.expandByPoint(mesh.position);
     }
 
@@ -190,6 +213,21 @@ export class LPSScene {
     this.boundingBoxHelper.visible = !this.boundingBox.isEmpty();
     this.fitViewIfNeeded();
     this.render();
+  }
+
+  private createLabel(text: string): CSS2DObject {
+    const element = document.createElement('div');
+    element.textContent = text;
+
+    const { style } = element;
+    style.color = this.dark ? '#ffffff' : '#000000';
+    style.fontSize = '12px';
+    style.padding = '0 0 4px 8px';
+
+    // Place the lower left corner of the label at the anchor
+    const label = new CSS2DObject(element);
+    label.center.set(0, 0);
+    return label;
   }
 
   private fitViewIfNeeded(): void {
@@ -213,6 +251,7 @@ export class LPSScene {
 
   private readonly render = (): void => {
     this.renderer.render(this.scene, this.camera);
+    this.labelRenderer.render(this.scene, this.camera);
   };
 
   private readonly updateSize = (): void => {
@@ -222,6 +261,7 @@ export class LPSScene {
     }
 
     this.renderer.setSize(clientWidth, clientHeight);
+    this.labelRenderer.setSize(clientWidth, clientHeight);
     this.axesMaterial.resolution.set(clientWidth, clientHeight);
     this.camera.aspect = clientWidth / clientHeight;
     this.camera.updateProjectionMatrix();

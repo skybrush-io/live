@@ -25,9 +25,7 @@ const LPSConfigurationPanel = ({ lps }: Props) => {
       return null;
 
     default:
-      return (
-        <BackgroundHint text={t('LPSConfigurationPanel.unsupported')} />
-      );
+      return <BackgroundHint text={t('LPSConfigurationPanel.unsupported')} />;
   }
 };
 

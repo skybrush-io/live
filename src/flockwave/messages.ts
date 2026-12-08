@@ -659,9 +659,10 @@ class MessageHubRelatedComponent {
   }
 }
 
-export type AsyncResponseHandlerOptions = TimeoutOptions & CancelTokenOptions & {
-  onProgress?: (status: ProgressStatus) => void;
-};
+export type AsyncResponseHandlerOptions = TimeoutOptions &
+  CancelTokenOptions & {
+    onProgress?: (status: ProgressStatus) => void;
+  };
 
 /**
  * Manager class that keeps track of async operations that are happening on

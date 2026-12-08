@@ -1,4 +1,4 @@
-import type { QuaternionWXYZTuple, Vector3Tuple } from "@skybrush/math";
+import type { QuaternionWXYZTuple, Vector3Tuple } from '@skybrush/math';
 
 /**
  * State of the anchor of a local positioning system, as sent by the server.

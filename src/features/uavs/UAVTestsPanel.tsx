@@ -14,7 +14,12 @@ import { StatusLight } from '@skybrush/mui-components';
 import Colors from '~/components/colors';
 import ListItemProgressBar from '~/components/progress/ListItemProgressBar';
 import type { UAVTestTaskData, UAVTestTaskState } from '~/features/tasks';
-import { getTaskState, resumeTask, startTask } from '~/features/tasks';
+import {
+  getTaskState,
+  resumeTask,
+  startTask,
+  taskStatusToSemantics,
+} from '~/features/tasks';
 import type { AppDispatch, RootState } from '~/store/reducers';
 
 import { COMPASS_CALIB_TIMEOUT } from './constants';
@@ -149,19 +154,9 @@ const UAVTestButton = (props: UAVTestButtonProps) => {
   const suspended = task?.status === 'suspended';
   const running = task?.status === 'running';
   const error = task?.status === 'error';
-  const success = task?.status === 'success';
   const progress = task?.progress;
 
-  let status = Status.OFF;
-  if (suspended) {
-    status = Status.WARNING;
-  } else if (running) {
-    status = Status.NEXT;
-  } else if (error) {
-    status = Status.ERROR;
-  } else if (success) {
-    status = Status.SUCCESS;
-  }
+  const status = task ? taskStatusToSemantics(task.status) : Status.OFF;
 
   const confirmButton = needsConfirmation ? (
     <Zoom in={Boolean(pendingConfirmationRef.current)}>

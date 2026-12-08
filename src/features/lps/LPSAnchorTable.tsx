@@ -25,7 +25,13 @@ const LPSAnchorTable = ({ anchors }: Props) => {
   const { t } = useTranslation();
 
   if (anchors.length === 0) {
-    return <BackgroundHint sx={{ p: 2 }} icon={<CellTower />} text={t('LPSAnchorTable.noAnchors')} />;
+    return (
+      <BackgroundHint
+        sx={{ p: 2 }}
+        icon={<CellTower />}
+        text={t('LPSAnchorTable.noAnchors')}
+      />
+    );
   }
 
   return (
