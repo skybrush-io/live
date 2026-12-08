@@ -63,6 +63,10 @@ const LPSSetupDialogBottomPanel = ({ anchors, lpsId }: Props) => {
           borderLeft: 1,
           borderColor: 'divider',
           height: HEIGHT,
+          // The sticky header of the table has a z-index that would place it
+          // above the inset shadow of the panel. The isolation keeps that
+          // z-index local to this box.
+          isolation: 'isolate',
           overflow: 'auto',
           width: ANCHOR_TABLE_WIDTH,
         }}
