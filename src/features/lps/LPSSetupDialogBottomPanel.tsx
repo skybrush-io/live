@@ -8,14 +8,17 @@ import {
 } from '@skybrush/app-theme-mui';
 
 import type { RootState } from '~/store/reducers';
-import { EMPTY_ARRAY } from '~/utils/redux';
 
 import LPSAnchorTable from './LPSAnchorTable';
 import LPSAnchorView from './LPSAnchorView';
-import { getLocalPositioningSystemShownInSetupDialog } from './selectors';
-import type { LocalPositioningSystem } from './types';
+import {
+  getAnchorsShownInSetupDialog,
+  getLocalPositioningSystemShownInSetupDialog,
+} from './selectors';
+import type { Anchor } from './types';
 
-const HEIGHT = 240;
+const ANCHOR_TABLE_WIDTH = 260;
+const HEIGHT = 360;
 
 const useStyles = makeStyles((theme) => ({
   root: {
@@ -39,30 +42,29 @@ const useStyles = makeStyles((theme) => ({
 }));
 
 type Props = {
-  lps: LocalPositioningSystem | undefined;
+  anchors: Anchor[];
+  lpsId: string | undefined;
 };
 
 /**
  * Secondary area at the bottom of the LPS setup dialog that shows the status
  * of the selected local positioning system.
  */
-const LPSSetupDialogBottomPanel = ({ lps }: Props) => {
+const LPSSetupDialogBottomPanel = ({ anchors, lpsId }: Props) => {
   const classes = useStyles();
-  const anchors = lps?.anchors ?? EMPTY_ARRAY;
 
   return (
     <Box className={classes.root}>
-      <Box sx={{ flex: 3, minWidth: 0 }}>
-        <LPSAnchorView anchors={anchors} height={HEIGHT} lpsId={lps?.id} />
+      <Box sx={{ flex: 1, minWidth: 0 }}>
+        <LPSAnchorView anchors={anchors} height={HEIGHT} lpsId={lpsId} />
       </Box>
       <Box
         sx={{
           borderLeft: 1,
           borderColor: 'divider',
-          flex: 2,
           height: HEIGHT,
           overflow: 'auto',
-          py: 1,
+          width: ANCHOR_TABLE_WIDTH,
         }}
       >
         <LPSAnchorTable anchors={anchors} />
@@ -74,6 +76,7 @@ const LPSSetupDialogBottomPanel = ({ lps }: Props) => {
 export default connect(
   // mapStateToProps
   (state: RootState) => ({
-    lps: getLocalPositioningSystemShownInSetupDialog(state),
+    anchors: getAnchorsShownInSetupDialog(state),
+    lpsId: getLocalPositioningSystemShownInSetupDialog(state)?.id,
   })
 )(LPSSetupDialogBottomPanel);

@@ -1,4 +1,3 @@
-import Box from '@mui/material/Box';
 import { useTranslation } from 'react-i18next';
 import { connect } from 'react-redux';
 
@@ -6,12 +5,14 @@ import { DraggableDialog } from '@skybrush/mui-components';
 
 import type { RootState } from '~/store/reducers';
 
+import Stack from '@mui/material/Stack';
+import LPSConfigurationFileButtons from './LPSConfigurationFileButtons';
 import LPSConfigurationPanel from './LPSConfigurationPanel';
 import LPSSelector from './LPSSelector';
 import LPSSetupDialogBottomPanel from './LPSSetupDialogBottomPanel';
 import {
-  getLocalPositioningSystemShownInSetupDialog,
-  isLPSSetupDialogOpen,
+    getLocalPositioningSystemShownInSetupDialog,
+    isLPSSetupDialogOpen,
 } from './selectors';
 import { closeLPSSetupDialog } from './slice';
 import type { LocalPositioningSystem } from './types';
@@ -37,10 +38,13 @@ const LPSSetupDialog = ({ lps, onClose, open }: Props) => {
       title={t('LPSSetupDialog.title')}
       onClose={onClose}
     >
-      <Box sx={{ mx: 3, mt: 3 }}>
-        <LPSSelector />
+      <Stack spacing={2} sx={{ p: 3 }}>
+        <Stack direction='row' spacing={1} sx={{ alignItems: 'center' }}>
+          <LPSSelector />
+          <LPSConfigurationFileButtons lps={lps} />
+        </Stack>
         <LPSConfigurationPanel lps={lps} />
-      </Box>
+      </Stack>
       <LPSSetupDialogBottomPanel />
     </DraggableDialog>
   );

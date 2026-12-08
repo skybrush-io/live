@@ -36,8 +36,15 @@
     "id": "ID",
     "noAnchors": "No anchors are known for this positioning system."
   },
+  "LPSConfigurationFileButtons": {
+    "invalidFile": "The file does not contain a valid configuration.",
+    "load": "Load configuration from file",
+    "loadFailed": "Failed to load the configuration: {{error}}",
+    "loadSucceeded": "Configuration loaded",
+    "save": "Save configuration to file",
+    "saveFailed": "Failed to save the configuration: {{error}}"
+  },
   "LPSConfigurationPanel": {
-    "comingSoon": "Configuration and calibration options for this positioning system will appear here.",
     "unsupported": "This positioning system cannot be configured from Skybrush Live."
   },
   "LPSSelector": {
@@ -60,6 +67,19 @@
     "neverExpires": "This license never expires",
     "noLicenseActivated": "No license activated",
     "tryAgain": "Try again"
+  },
+  "LighthouseCalibrationStatus": {
+    "failed": "Calibration failed",
+    "idle": "No calibration in progress",
+    "largestChange": "Largest change: {{distance}} m, {{angle}}°.",
+    "notConverged": "The estimation did not converge.",
+    "reviewSummary": "Residual error: {{error}}, {{samples}} samples.",
+    "running": "Calibrating…",
+    "success": "Calibration finished"
+  },
+  "LighthouseConfigurationPanel": {
+    "estimateGeometry": "Estimate geometry",
+    "importFromUAV": "Import from UAV"
   },
   "MissionInfoLayer": {
     "settings": {
