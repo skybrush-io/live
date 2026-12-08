@@ -32,6 +32,22 @@
     "navigationFailed": "Navigation failed, file might not be loaded properly",
     "selectImage": "Please select an image!"
   },
+  "LPSAnchorTable": {
+    "id": "ID",
+    "noAnchors": "No anchors are known for this positioning system."
+  },
+  "LPSConfigurationPanel": {
+    "comingSoon": "Configuration and calibration options for this positioning system will appear here.",
+    "unsupported": "This positioning system cannot be configured from Skybrush Live."
+  },
+  "LPSSelector": {
+    "label": "Local positioning system",
+    "noSystems": "No local positioning systems on the server",
+    "notConnected": "Not connected to the server"
+  },
+  "LPSSetupDialog": {
+    "title": "Local positioning system"
+  },
   "LicenseInfoDialog": {
     "title": "License information"
   },
@@ -522,6 +538,7 @@
       "distanceSummary": "Distance summary",
       "fullScreenButton": "Full screen",
       "helpButton": "Help",
+      "lpsStatus": "Local positioning status",
       "rtkStatus": "RTK status",
       "safetyButton": "Safety settings",
       "selectionGroups": "Selection groups",

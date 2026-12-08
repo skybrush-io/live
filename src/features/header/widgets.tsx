@@ -14,6 +14,7 @@ import ServerConnectionSettingsButton from '~/components/header/ServerConnection
 import SessionExpiryBox from '~/components/header/SessionExpiryBox';
 import ToolboxButton from '~/components/header/ToolboxButton';
 import UAVStatusSummary from '~/components/uavs/UAVStatusSummary';
+import LPSStatusHeaderButton from '~/features/lps/LPSStatusHeaderButton';
 import RTKStatusHeaderButton from '~/features/rtk/RTKStatusHeaderButton';
 import SelectionGroupsHeaderButton from '~/features/selection/SelectionGroupsHeaderButton';
 import { BROADCAST_MODE_TIMEOUT_LENGTH } from '~/features/settings/constants';
@@ -58,6 +59,11 @@ const ALWAYS_VISIBLE: Readonly<HeaderItemVisibility> = {
 const OUTDOOR_ONLY: Readonly<HeaderItemVisibility> = {
   [HeaderDisplayContext.OUTDOOR]: true,
   [HeaderDisplayContext.INDOOR]: false,
+};
+
+const INDOOR_ONLY: Readonly<HeaderItemVisibility> = {
+  [HeaderDisplayContext.OUTDOOR]: false,
+  [HeaderDisplayContext.INDOOR]: true,
 };
 
 /**
@@ -111,6 +117,12 @@ export const HEADER_WIDGETS: Record<string, HeaderWidget> = {
     component: HelpButton,
     available: Boolean(config.urls.help),
     labelKey: 'header.widgets.helpButton',
+  },
+  'lps-status-header-button': {
+    component: LPSStatusHeaderButton,
+    available: hasFeature('toolboxMenu'),
+    labelKey: 'header.widgets.lpsStatus',
+    defaultVisibility: INDOOR_ONLY,
   },
   'rtk-status-header-button': {
     component: RTKStatusHeaderButton,

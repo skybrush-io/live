@@ -34,6 +34,10 @@ import {
 } from './model/connections';
 import { handleDockInformationMessage } from './model/docks';
 import { handleEventNotificationMessage } from './model/events';
+import {
+  handlePositioningSystemInformationMessage,
+  type Response_XLPSINF,
+} from './model/lps';
 import { handleObjectDeletionMessage } from './model/objects';
 
 import { batchAddInboundMessages } from './features/messages/slice';
@@ -129,6 +133,8 @@ messageHub.registerNotificationHandlers({
   'X-DBG-REQ': (message: Message<{ data?: string }>) => {
     void handleDebugRequest(message.body, messageHub.execute.sendDebugMessage);
   },
+  'X-LPS-INF': (message: Message<Response_XLPSINF>) =>
+    handlePositioningSystemInformationMessage(message.body, dispatch),
 });
 
 /**
