@@ -1,47 +1,23 @@
-import type { QuaternionWXYZTuple, Vector3Tuple } from '@skybrush/math';
-
 import { setLPSStateMultiple } from '~/features/lps/slice';
+import type { Anchor, LocalPositioningSystem } from '~/features/lps/types';
 import type {
-  LocalPositioningSystem,
-  Anchor,
-  PositioningSystemFeature,
-} from '~/features/lps/types';
+  AnchorState as AnchorStateFromServer,
+  LocalPositioningSystemState as LocalPositioningSystemStateFromServer,
+  Response_XLPSINF,
+} from '~/flockwave/types/lps';
 import type { AppDispatch } from '~/store/reducers';
 import type { Identifier } from '~/utils/collections';
 
 /**
- * State of the anchor of a local positioning system, as sent by the server.
+ * Type alias for the configuration of an arbitrary local positioning system.
  */
-type AnchorStateFromServer = {
-  id: string;
-  active: boolean;
-  /** Position in millimetres */
-  position: Vector3Tuple | null;
-  /** Unit quaternion in (w, x, y, z) order */
-  attitude: QuaternionWXYZTuple | null;
-  errors: number[];
-};
+export type LocalPositioningSystemConfiguration = Record<string, unknown>;
 
 /**
- * State of a local positioning system, as sent by the server.
+ * Converts the state of an anchor, as sent by the server, to the format used
+ * in the Redux store.
  */
-type LocalPositioningSystemStateFromServer = {
-  id: string;
-  name: string;
-  type: string;
-  errors: number[];
-  anchors: AnchorStateFromServer[];
-  features: PositioningSystemFeature[];
-};
-
-/**
- * Body of an X-LPS-INF response or notification from the server.
- */
-export type Response_XLPSINF = {
-  status: Record<Identifier, LocalPositioningSystemStateFromServer>;
-};
-
-const convertAnchor = ({
+export const convertAnchorFromServer = ({
   id,
   active,
   attitude,
@@ -68,7 +44,7 @@ const convertLocalPositioningSystem = ({
   id,
   name,
   type,
-  anchors: (anchors ?? []).map(convertAnchor),
+  anchors: (anchors ?? []).map(convertAnchorFromServer),
   errors: errors ?? [],
   features: features ?? [],
 });
