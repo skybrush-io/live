@@ -1,3 +1,4 @@
+import CellTower from '@mui/icons-material/CellTower';
 import Table from '@mui/material/Table';
 import TableBody from '@mui/material/TableBody';
 import TableCell from '@mui/material/TableCell';
@@ -24,7 +25,7 @@ const LPSAnchorTable = ({ anchors }: Props) => {
   const { t } = useTranslation();
 
   if (anchors.length === 0) {
-    return <BackgroundHint sx={{ p: 2 }} text={t('LPSAnchorTable.noAnchors')} />;
+    return <BackgroundHint sx={{ p: 2 }} icon={<CellTower />} text={t('LPSAnchorTable.noAnchors')} />;
   }
 
   return (
