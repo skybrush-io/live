@@ -1,6 +1,7 @@
 import type { QuaternionWXYZTuple, Vector3Tuple } from '@skybrush/math';
 
 import type { ErrorCode } from '~/flockwave/errors';
+import type { LocalPositioningSystemFeature } from '~/flockwave/types/lps';
 import type { Identifier } from '~/utils/collections';
 
 /**
@@ -23,12 +24,7 @@ export type Anchor = {
 };
 
 /**
- * Optional features that a local positioning system may support.
- */
-export type PositioningSystemFeature = 'calibrate' | 'configure';
-
-/**
- * State of a local positioning system as known by the server.
+ * State of a local positioning system.
  */
 export type LocalPositioningSystem = {
   id: Identifier;
@@ -36,5 +32,5 @@ export type LocalPositioningSystem = {
   type: string;
   anchors: Anchor[];
   errors: ErrorCode[];
-  features: PositioningSystemFeature[];
+  features: LocalPositioningSystemFeature[];
 };

@@ -16,8 +16,10 @@ import {
 import { noPayload } from '~/utils/redux';
 
 import type { LocalPositioningSystem } from './types';
+import { updateStateOfLocalPositioningSystem } from './utils';
 
-type LPSSliceState = Collection<LocalPositioningSystem> & {
+type LPSSliceState = {
+  items: Collection<LocalPositioningSystem>;
   dialog: {
     open: boolean;
 
@@ -30,7 +32,7 @@ type LPSSliceState = Collection<LocalPositioningSystem> & {
 };
 
 const initialState: LPSSliceState = {
-  ...EMPTY_COLLECTION,
+  items: EMPTY_COLLECTION,
   dialog: {
     open: false,
     selectedId: undefined,
@@ -42,7 +44,7 @@ const { actions, reducer } = createSlice({
   initialState,
   reducers: {
     clearLocalPositioningSystemList(state) {
-      clearOrderedCollection<LocalPositioningSystem>(state);
+      clearOrderedCollection<LocalPositioningSystem>(state.items);
     },
 
     closeLPSSetupDialog: noPayload<LPSSliceState>((state) => {
@@ -59,14 +61,12 @@ const { actions, reducer } = createSlice({
      */
     setLPSStateMultiple(
       state,
-      action: PayloadAction<Record<Identifier, LocalPositioningSystem>>
+      action: PayloadAction<
+        Record<Identifier, Partial<Omit<LocalPositioningSystem, 'id'>>>
+      >
     ) {
       for (const [id, lps] of Object.entries(action.payload)) {
-        if (!state.byId[id]) {
-          state.order.push(id);
-        }
-
-        state.byId[id] = lps;
+        updateStateOfLocalPositioningSystem(state.items, id, lps);
       }
     },
 
@@ -77,7 +77,7 @@ const { actions, reducer } = createSlice({
 
   extraReducers(builder) {
     builder.addCase(notifyObjectsDeletedOnServer, (state, action) => {
-      maybeDeleteItemsByIds(state, action.payload);
+      maybeDeleteItemsByIds(state.items, action.payload);
     });
   },
 });

@@ -2,15 +2,20 @@ import { createSelector } from '@reduxjs/toolkit';
 
 import { Status } from '@skybrush/app-theme-mui';
 
+import { getTaskState, type LPSCalibrationTaskState } from '~/features/tasks';
 import {
   type ErrorCode,
   getSeverityOfMostSevereErrorCode,
   Severity,
 } from '~/flockwave/errors';
+import type { AnchorState as AnchorStateFromServer } from '~/flockwave/types/lps';
+import { convertAnchorFromServer } from '~/model/lps';
 import type { AppSelector, RootState } from '~/store/reducers';
 import { selectOrdered } from '~/utils/collections';
+import { EMPTY_ARRAY } from '~/utils/redux';
+import { isRecord } from '~/utils/types';
 
-import type { LocalPositioningSystem } from './types';
+import type { Anchor, LocalPositioningSystem } from './types';
 
 /**
  * Returns all the local positioning systems known to the server, in the order
@@ -18,8 +23,8 @@ import type { LocalPositioningSystem } from './types';
  */
 export const getLocalPositioningSystems: AppSelector<LocalPositioningSystem[]> =
   createSelector(
-    (state: RootState) => state.lps,
-    (lps) => selectOrdered(lps)
+    (state: RootState) => state.lps.items,
+    selectOrdered,
   );
 
 /**
@@ -36,10 +41,56 @@ export const isLPSSetupDialogOpen: AppSelector<boolean> = (state) =>
 export const getLocalPositioningSystemShownInSetupDialog: AppSelector<
   LocalPositioningSystem | undefined
 > = (state) => {
-  const { byId, dialog, order } = state.lps;
+  const { dialog, items } = state.lps;
+  const { byId, order } = items;
   const selected = dialog.selectedId ? byId[dialog.selectedId] : undefined;
   return selected ?? (order.length > 0 ? byId[order[0]] : undefined);
 };
+
+/**
+ * Returns the state of the calibration task of the local positioning system
+ * with the given ID.
+ */
+export const getCalibrationTaskOfLocalPositioningSystem = (
+  state: RootState,
+  lpsId: string
+): LPSCalibrationTaskState | undefined =>
+  getTaskState(state, { type: 'lps-calibration', taskId: lpsId });
+
+const getCalibrationTaskOfLocalPositioningSystemShownInSetupDialog: AppSelector<
+  LPSCalibrationTaskState | undefined
+> = (state) => {
+  const lps = getLocalPositioningSystemShownInSetupDialog(state);
+  return lps
+    ? getCalibrationTaskOfLocalPositioningSystem(state, lps.id)
+    : undefined;
+};
+
+/**
+ * Returns the anchors to show in the setup dialog. These are the anchors of
+ * the LPS shown in the dialog, except when its calibration is suspended
+ * with a list of anchors. In that case the calibration waits for the user to
+ * review the proposed anchors, and the proposed ones are shown.
+ */
+export const getAnchorsShownInSetupDialog: AppSelector<Anchor[]> =
+  createSelector(
+    getLocalPositioningSystemShownInSetupDialog,
+    getCalibrationTaskOfLocalPositioningSystemShownInSetupDialog,
+    (lps, task) => {
+      const object = task?.progress?.object;
+      if (
+        task?.status === 'suspended' &&
+        isRecord(object) &&
+        Array.isArray(object.anchors)
+      ) {
+        return (object.anchors as AnchorStateFromServer[]).map(
+          convertAnchorFromServer
+        );
+      }
+
+      return lps?.anchors ?? EMPTY_ARRAY;
+    }
+  );
 
 /**
  * Returns the number of active anchors and the total number of anchors of
