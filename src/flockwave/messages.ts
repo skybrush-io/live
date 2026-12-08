@@ -44,6 +44,7 @@ import version from './version';
 
 type TimeoutOptions = { timeout?: number };
 type IdPropOptions = { idProp?: string };
+type CancelTokenOptions = { cancelToken?: CancelToken };
 
 export type AsyncOperationOptions = TimeoutOptions & {
   onProgress?: (status: ProgressStatus) => void;
@@ -213,7 +214,7 @@ export class CancellationFailedError extends Error {
  * Cancel token that can be used to ask the server to cancel the execution of
  * a previously submitted asynchronous operation.
  */
-class CancelToken {
+export class CancelToken {
   private _hub: MessageHub;
   private _receipt: string | undefined;
 
@@ -383,6 +384,9 @@ class PendingResponse<T = unknown> {
 export type ProgressInfo = {
   percentage?: number;
   message?: string;
+
+  /** Additional, operation-specific information about the progress. */
+  object?: unknown;
 };
 
 export type ProgressStatus = {
@@ -447,7 +451,12 @@ class PendingCommandExecution<T = unknown> {
     this._receipt = receipt;
     this._deferred = pDefer();
     this._progressCallback = onProgress;
-    this._resumeCallback = onResume;
+    this._resumeCallback =
+      onResume &&
+      (async (value) => {
+        this._restartTimeoutIfNeeded();
+        await onResume(value);
+      });
 
     if (timeout > 0) {
       this._timeoutInMsec = timeout * 1000;
@@ -496,7 +505,13 @@ class PendingCommandExecution<T = unknown> {
   processStatusUpdateMessageBody = (body: Notification_ASYNCST) => {
     const { progress, suspended = false } = body;
 
-    this._restartTimeoutIfNeeded();
+    // Suspended operations wait for the user and the server does not time
+    // them out. The timeout starts again when the operation is resumed.
+    if (suspended) {
+      this._pauseTimeout();
+    } else {
+      this._restartTimeoutIfNeeded();
+    }
     if ((progress || suspended) && this._progressCallback) {
       this._progressCallback({
         progress,
@@ -557,10 +572,21 @@ class PendingCommandExecution<T = unknown> {
   };
 
   /**
+   * Stops the timer of the timeout associated to the pending response. Unlike
+   * `_clearTimeoutIfNeeded()`, it keeps the timeout callback.
+   */
+  _pauseTimeout(): void {
+    if (this._timeoutId !== undefined) {
+      clearTimeout(this._timeoutId);
+      this._timeoutId = undefined;
+    }
+  }
+
+  /**
    * Restarts the timeout associated to the pending response if needed.
    */
   _restartTimeoutIfNeeded(): void {
-    this._clearTimeoutIfNeeded();
+    this._pauseTimeout();
     if (this._timeoutInMsec !== undefined) {
       this._timeoutId = setTimeout(this._onTimeout, this._timeoutInMsec);
     }
@@ -633,8 +659,7 @@ class MessageHubRelatedComponent {
   }
 }
 
-export type AsyncResponseHandlerOptions = TimeoutOptions & {
-  cancelToken?: CancelToken;
+export type AsyncResponseHandlerOptions = TimeoutOptions & CancelTokenOptions & {
   onProgress?: (status: ProgressStatus) => void;
 };
 
@@ -1688,10 +1713,12 @@ export default class MessageHub {
   async startMultiObjectAsyncOperationForSingleId<T>(
     id: string,
     message: MessageBody & Record<string, unknown>,
-    options: MultiObjectAsyncOperationOptions & IdPropOptions = {}
+    options: MultiObjectAsyncOperationOptions &
+      IdPropOptions &
+      CancelTokenOptions = {}
   ): Promise<T> {
     const { ids, type: expectedType } = message;
-    const { idProp, onProgress } = options;
+    const { cancelToken, idProp, onProgress, timeout } = options;
 
     if (!expectedType) {
       throw new Error('Message must have a type');
@@ -1715,7 +1742,7 @@ export default class MessageHub {
     const parsedResponse = await this._processMultiObjectAsyncOperationResponse(
       response,
       expectedType,
-      { onProgress }
+      { cancelToken, onProgress, timeout }
     );
 
     if (Object.prototype.hasOwnProperty.call(parsedResponse, id)) {
@@ -1801,9 +1828,12 @@ export default class MessageHub {
     response: Message<Response_ACKNAK | MultiAsyncOperationResponseBody<T>>,
     expectedType: string,
     {
+      cancelToken,
       timeout,
       onProgress,
-    }: TimeoutOptions & MultiObjectAsyncOperationOptions = {}
+    }: TimeoutOptions &
+      MultiObjectAsyncOperationOptions &
+      CancelTokenOptions = {}
   ): Promise<Record<string, T | Error>> {
     if (!response) {
       throw new Error('Response should not be empty');
@@ -1838,6 +1868,7 @@ export default class MessageHub {
               response,
               idWithReceipt,
               {
+                cancelToken,
                 onProgress: (status) => onProgress?.(idWithReceipt, status),
                 noThrow: true,
                 timeout,
