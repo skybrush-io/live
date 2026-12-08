@@ -54,9 +54,23 @@ export type RTHPlanTaskData = {
 };
 
 /**
+ * Type representing the task of calibrating a local positioning system. The
+ * task ID is the ID of the local positioning system; at most one calibration
+ * may run for each local positioning system.
+ */
+export type LPSCalibrationTaskData = {
+  type: 'lps-calibration';
+  taskId: string;
+};
+
+/**
  * Union type for all tasks that we support.
  */
-export type TaskData = LogDownloadTaskData | UAVTestTaskData | RTHPlanTaskData;
+export type TaskData =
+  | LogDownloadTaskData
+  | UAVTestTaskData
+  | RTHPlanTaskData
+  | LPSCalibrationTaskData;
 
 /** Type of the discriminator field for tasks */
 export type TaskType = TaskData['type'];
@@ -84,6 +98,9 @@ export type UAVTestTaskParams = {
 };
 export type RTHPlanTaskParams = CollectiveRTHParameters;
 
+/** Calibration parameters; their meaning depends on the type of the LPS. */
+export type LPSCalibrationTaskParams = Record<string, unknown>;
+
 // ---- Task results ----
 
 /* Besides the common task fields, each task may have additional data that is returned
@@ -103,6 +120,7 @@ export type RTHPlanTaskResult = {
   lastTime: number;
   minRTHAltitude?: number;
 };
+export type LPSCalibrationTaskResult = undefined;
 
 // ---- Task spec (data + params, what callers pass to start) ----
 
@@ -119,8 +137,16 @@ export type LogDownloadTaskSpec = WithParams<
 >;
 export type UAVTestTaskSpec = WithParams<UAVTestTaskParams, UAVTestTaskData>;
 export type RTHPlanTaskSpec = WithParams<RTHPlanTaskParams, RTHPlanTaskData>;
+export type LPSCalibrationTaskSpec = WithParams<
+  LPSCalibrationTaskParams,
+  LPSCalibrationTaskData
+>;
 
-export type TaskSpec = LogDownloadTaskSpec | UAVTestTaskSpec | RTHPlanTaskSpec;
+export type TaskSpec =
+  | LogDownloadTaskSpec
+  | UAVTestTaskSpec
+  | RTHPlanTaskSpec
+  | LPSCalibrationTaskSpec;
 
 /** Union of the task data types that are tied to a specific UAV. */
 export type UAVTaskData = Extract<TaskData, { uavId: string }>;
@@ -149,11 +175,16 @@ export type RTHPlanTaskDataWithResult = WithResult<
   RTHPlanTaskResult,
   RTHPlanTaskData
 >;
+export type LPSCalibrationTaskDataWithResult = WithResult<
+  LPSCalibrationTaskResult,
+  LPSCalibrationTaskData
+>;
 
 type CompleteTaskResult =
   | LogDownloadTaskDataWithResult
   | UAVTestTaskDataWithResult
-  | RTHPlanTaskDataWithResult;
+  | RTHPlanTaskDataWithResult
+  | LPSCalibrationTaskDataWithResult;
 
 /** Result payload of a task, without the identity fields. */
 export type TaskResult = CompleteTaskResult['result'];
@@ -179,9 +210,14 @@ export type LogDownloadTaskState = TaskStateBase &
   LogDownloadTaskDataWithResult;
 export type UAVTestTaskState = TaskStateBase & UAVTestTaskDataWithResult;
 export type RTHPlanTaskState = TaskStateBase & RTHPlanTaskDataWithResult;
+export type LPSCalibrationTaskState = TaskStateBase &
+  LPSCalibrationTaskDataWithResult;
 
 export type TaskState =
-  LogDownloadTaskState | UAVTestTaskState | RTHPlanTaskState;
+  | LogDownloadTaskState
+  | UAVTestTaskState
+  | RTHPlanTaskState
+  | LPSCalibrationTaskState;
 
 export type AggregatedTaskState = {
   loading: boolean;
