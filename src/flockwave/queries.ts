@@ -43,9 +43,11 @@ import {
   validateFlightLogMetadata,
   validateFlockwaveFlightLog,
 } from '~/model/flight-logs';
+import type { LocalPositioningSystemConfiguration } from '~/model/lps';
 import type { ItemLike } from '~/utils/collections';
 import type { LonLat } from '~/utils/geography';
 import { toScaledJSONFromLonLat } from '~/utils/geography';
+import { isRecord } from '~/utils/types';
 
 import type MessageHub from './messages';
 import type { ProgressStatus } from './messages';
@@ -102,6 +104,20 @@ export async function getConfigurationOfExtension(
       error: `Failed to retrieve configuration for extension: ${name}`,
     }) ?? {}
   );
+}
+
+/**
+ * Returns the configuration of the local positioning system with the given ID.
+ */
+export async function getLocalPositioningSystemConfiguration(
+  hub: MessageHub,
+  lpsId: string
+): Promise<LocalPositioningSystemConfiguration> {
+  const result = await hub.startMultiObjectAsyncOperationForSingleId<unknown>(
+    lpsId,
+    { type: 'X-LPS-CFG' }
+  );
+  return isRecord(result) ? result : {};
 }
 
 /**
@@ -569,6 +585,7 @@ const _queries = {
   getFlightLog,
   getFlightLogList,
   getLicenseInformation,
+  getLocalPositioningSystemConfiguration,
   getMissionTypeSchemas,
   getMissionTypes,
   getParameter,

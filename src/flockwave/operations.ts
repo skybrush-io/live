@@ -21,6 +21,7 @@ import { toScaledJSONFromLonLat } from '~/utils/geography';
 import type { Coordinate3D } from '~/utils/math';
 import { isBoolean, isRecord } from '~/utils/types';
 
+import type { LocalPositioningSystemConfiguration } from '~/model/lps';
 import {
   createBulkParameterUploadRequest,
   createFirmwareUploadRequest,
@@ -193,6 +194,29 @@ export async function resetUAV(hub: MessageHub, uavId: string): Promise<void> {
     throw new Error(`Failed to reset UAV ${uavId}: ${errorString}`, {
       cause: error,
     });
+  }
+}
+
+/**
+ * Asks the server to set the configuration of the local positioning
+ * system with the given ID.
+ */
+export async function setLocalPositioningSystemConfiguration(
+  hub: MessageHub,
+  lpsId: string,
+  configuration: LocalPositioningSystemConfiguration
+): Promise<void> {
+  try {
+    await hub.startMultiObjectAsyncOperationForSingleId(lpsId, {
+      type: 'X-LPS-SETCFG',
+      configuration,
+    });
+  } catch (error) {
+    const errorString = errorToString(error);
+    throw new Error(
+      `Failed to configure local positioning system ${lpsId}: ${errorString}`,
+      { cause: error }
+    );
   }
 }
 
@@ -749,6 +773,7 @@ const _operations = {
   resumeShow,
   saveRTKPresets,
   sendDebugMessage,
+  setLocalPositioningSystemConfiguration,
   setParameter,
   setParameters,
   setRTKAntennaPosition,
