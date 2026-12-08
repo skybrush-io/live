@@ -25,6 +25,7 @@ import {
   type LogMessageCode,
   type Message,
 } from './flockwave/types';
+import type { Response_XLPSINF } from './flockwave/types/lps';
 
 import { handleBeaconInformationMessage } from './model/beacons';
 import { handleClockInformationMessage } from './model/clocks';
@@ -34,10 +35,7 @@ import {
 } from './model/connections';
 import { handleDockInformationMessage } from './model/docks';
 import { handleEventNotificationMessage } from './model/events';
-import {
-  handlePositioningSystemInformationMessage,
-  type Response_XLPSINF,
-} from './model/lps';
+import { handlePositioningSystemInformationMessage } from './model/lps';
 import { handleObjectDeletionMessage } from './model/objects';
 
 import { batchAddInboundMessages } from './features/messages/slice';
