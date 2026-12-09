@@ -6,11 +6,7 @@ import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { connect } from 'react-redux';
 
-import {
-  isThemeDark,
-  makeStyles,
-  monospacedFont,
-} from '@skybrush/app-theme-mui';
+import { isThemeDark, makeStyles } from '@skybrush/app-theme-mui';
 
 import FadeAndSlide from '~/components/transitions/FadeAndSlide';
 import {
