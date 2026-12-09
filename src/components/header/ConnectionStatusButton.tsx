@@ -1,4 +1,4 @@
-import SettingsEthernet from '@mui/icons-material/SettingsEthernet';
+import ConnectionIcon from '@mui/icons-material/SettingsEthernet';
 import { connect } from 'react-redux';
 
 import {
@@ -23,11 +23,13 @@ const ConnectionStatusButtonPresentation = (props: Props) => (
   >
     <GenericHeaderButton {...props}>
       <ConnectionStatusBadge />
-      <SettingsEthernet />
+      <ConnectionIcon />
       <ChannelIndicator />
     </GenericHeaderButton>
   </LazyTooltip>
 );
+
+export { ConnectionIcon };
 
 export default connect(
   // mapStateToProps

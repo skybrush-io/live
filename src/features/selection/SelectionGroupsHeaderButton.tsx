@@ -1,4 +1,4 @@
-import Workspaces from '@mui/icons-material/Workspaces';
+import SelectionGroupsIcon from '@mui/icons-material/Workspaces';
 import { useSelector } from 'react-redux';
 
 import { GenericHeaderButton, LazyTooltip } from '@skybrush/mui-components';
@@ -14,7 +14,7 @@ const buttonStyle: React.CSSProperties = {
   minWidth: 64,
 };
 
-const SelectionGroupMenuButton = () => {
+const SelectionGroupHeaderButton = () => {
   const numberOfSelectedItems = useSelector(getNumberOfSelectedItems);
 
   return (
@@ -30,10 +30,12 @@ const SelectionGroupMenuButton = () => {
         label={numberOfSelectedItems > 0 ? String(numberOfSelectedItems) : '—'}
         style={buttonStyle}
       >
-        <Workspaces />
+        <SelectionGroupsIcon />
       </GenericHeaderButton>
     </LazyTooltip>
   );
 };
 
-export default SelectionGroupMenuButton;
+export { SelectionGroupsIcon };
+
+export default SelectionGroupHeaderButton;

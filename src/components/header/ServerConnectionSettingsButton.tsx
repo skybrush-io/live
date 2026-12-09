@@ -1,4 +1,4 @@
-import ConnectionIcon from '@mui/icons-material/Power';
+import ServerConnectionIcon from '@mui/icons-material/Power';
 import { connect } from 'react-redux';
 
 import {
@@ -19,7 +19,7 @@ const ServerConnectionSettingsButton = ({ hideTooltip, ...rest }: Props) => {
   const body = (
     <GenericHeaderButton {...rest}>
       <ServerConnectionStatusBadge />
-      <ConnectionIcon />
+      <ServerConnectionIcon />
     </GenericHeaderButton>
   );
 
@@ -31,6 +31,8 @@ const ServerConnectionSettingsButton = ({ hideTooltip, ...rest }: Props) => {
     </LazyTooltip>
   );
 };
+
+export { ServerConnectionIcon };
 
 export default connect(
   // mapStateToProps

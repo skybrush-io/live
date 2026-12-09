@@ -1,7 +1,10 @@
 import Add from '@mui/icons-material/Add';
+import BorderVertical from '@mui/icons-material/BorderVertical';
 import Done from '@mui/icons-material/Done';
 import RestartAlt from '@mui/icons-material/RestartAlt';
 import Divider from '@mui/material/Divider';
+import ListItemIcon from '@mui/material/ListItemIcon';
+import ListItemText from '@mui/material/ListItemText';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import { useState } from 'react';
@@ -90,20 +93,29 @@ const HeaderEditorToolbar = ({
             closeAddMenu();
           }}
         >
-          {t('header.editor.separator')}
+          <ListItemIcon>
+            <BorderVertical />
+          </ListItemIcon>
+          <ListItemText primary={t('header.editor.separator')} />
         </MenuItem>
         {unusedWidgetIds.length > 0 && <Divider />}
-        {unusedWidgetIds.map((id) => (
-          <MenuItem
-            key={id}
-            onClick={() => {
-              addHeaderWidget(id);
-              closeAddMenu();
-            }}
-          >
-            {t(HEADER_WIDGETS[id].labelKey)}
-          </MenuItem>
-        ))}
+        {unusedWidgetIds.map((id) => {
+          const { icon: Icon, labelKey } = HEADER_WIDGETS[id];
+          return (
+            <MenuItem
+              key={id}
+              onClick={() => {
+                addHeaderWidget(id);
+                closeAddMenu();
+              }}
+            >
+              <ListItemIcon>
+                <Icon />
+              </ListItemIcon>
+              <ListItemText primary={t(labelKey)} />
+            </MenuItem>
+          );
+        })}
       </Menu>
     </>
   );
