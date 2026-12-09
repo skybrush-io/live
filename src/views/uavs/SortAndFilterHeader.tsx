@@ -70,8 +70,6 @@ const useStyles = makeStyles((theme: Theme) => ({
     cursor: 'default',
     display: 'flex',
     flexWrap: 'nowrap',
-    fontFamily: monospacedFont,
-    fontSize: 'small',
     height: HEADER_HEIGHT,
     overflow: 'hidden',
     // Same as the left padding of the rows in DroneListItem
