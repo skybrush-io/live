@@ -28,7 +28,6 @@ import {
 } from '~/model/uav-columns';
 import { UAVAge } from '~/model/uav';
 import type { CoordinatePairFormatter } from '~/selectors/formatting';
-import { formatCoordinateArray } from '~/utils/formatting';
 
 import FlightModeStatusPill from './FlightModeStatusPill';
 import GPSStatusPill from './GPSStatusPill';
@@ -212,13 +211,25 @@ const GPSCell = ({ gpsFix }: UAVListRowData) => {
   );
 };
 
+/**
+ * Formats a single local coordinate with two decimal digits, padded with
+ * leading spaces to 6 characters. The padding keeps the decimal points of the
+ * rows aligned for coordinates between -99.99 and 99.99.
+ */
+const formatLocalCoordinate = (value: number): string => {
+  const absValue = Math.abs(value).toFixed(2);
+  const sign = value < 0 && Number(absValue) !== 0 ? '-' : '';
+  return (sign + absValue).padStart(6, ' ');
+};
+
 const PositionCell = ({
   coordinateFormatter,
   localPosition,
   position,
 }: UAVListRowData) => {
   if (localPosition) {
-    return formatCoordinateArray(localPosition);
+    const [x, y, z] = localPosition.map(formatLocalCoordinate);
+    return `${x}m ${y}m ${z}m`;
   }
 
   if (position) {
