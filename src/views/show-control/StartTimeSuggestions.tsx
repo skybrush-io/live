@@ -34,7 +34,7 @@ const formatRelativeDelay = (delayInSeconds: number): string => {
   } else {
     return `${sign}${Math.floor(delayInSeconds / 60)}m`;
   }
-}
+};
 
 export const createStartTimeSuggestionsFn = ({
   relativeIntervals = [],
