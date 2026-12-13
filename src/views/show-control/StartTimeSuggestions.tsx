@@ -27,6 +27,15 @@ export type StartTimeSuggestion = { id: string } & (
     }
 );
 
+const formatRelativeDelay = (delayInSeconds: number): string => {
+  const sign = delayInSeconds < 0 ? '-' : delayInSeconds > 0 ? '+' : '';
+  if (delayInSeconds % 60 !== 0) {
+    return `${sign}${delayInSeconds}s`;
+  } else {
+    return `${sign}${Math.floor(delayInSeconds / 60)}m`;
+  }
+}
+
 export const createStartTimeSuggestionsFn = ({
   relativeIntervals = [],
   divisors = [],
@@ -76,7 +85,7 @@ export const createStartTimeSuggestionsFn = ({
 };
 
 const defaultCreateStartTimeSuggestions = createStartTimeSuggestionsFn({
-  relativeIntervals: [15, 30, 60],
+  relativeIntervals: [15, 30, 60, 120],
   divisors: [5, 15, 30, 60],
 });
 
@@ -109,7 +118,7 @@ const StartTimeSuggestions = ({
           }}
         >
           {suggestion.relative
-            ? `${suggestion.time > 0 ? '+' : ''}${suggestion.time}s`
+            ? formatRelativeDelay(suggestion.time)
             : getSeconds(suggestion.time) === 0
               ? format(suggestion.time, 'HH:mm')
               : format(suggestion.time, 'HH:mm:ss')}

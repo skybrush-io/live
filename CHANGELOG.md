@@ -19,6 +19,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   average wind direction estimated by the drones. Warning and error thresholds
   for the wind speed can be configured in the UAVs tab of the settings dialog.
 
+- Added +2 minutes to the start time suggestions in the start time dialog. +60 seconds
+  is now displayed as +1 minute.
+
 ### Changed
 
 - Collective RTH is not an experimental feature any more so it appears on the UI
