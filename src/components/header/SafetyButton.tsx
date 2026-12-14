@@ -1,4 +1,4 @@
-import Security from '@mui/icons-material/Security';
+import SafetyIcon from '@mui/icons-material/Security';
 import { Translation } from 'react-i18next';
 import { connect } from 'react-redux';
 
@@ -17,11 +17,13 @@ const SafetyButton = (props: Props) => (
     {(t) => (
       <GenericHeaderButton {...props} tooltip={t('safetyDialog.title')}>
         <GeofenceStatusBadge />
-        <Security />
+        <SafetyIcon />
       </GenericHeaderButton>
     )}
   </Translation>
 );
+
+export { SafetyIcon };
 
 export default connect(
   // mapStateToProps

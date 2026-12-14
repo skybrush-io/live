@@ -1,4 +1,4 @@
-import Sum from '@mui/icons-material/Functions';
+import TotalIcon from '@mui/icons-material/Functions';
 import Button from '@mui/material/Button';
 import clsx from 'clsx';
 
@@ -44,12 +44,14 @@ const UAVStatusSummaryTotal = ({
 
   return (
     <Button className={classes.button} onClick={onSelectAll}>
-      <Sum />
+      <TotalIcon />
       <div className={clsx(classes.counter, count <= 0 && classes.off)}>
         {count}
       </div>
     </Button>
   );
 };
+
+export { TotalIcon };
 
 export default UAVStatusSummaryTotal;

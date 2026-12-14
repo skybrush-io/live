@@ -14,7 +14,7 @@ import {
 import Colors from '~/components/colors';
 import { isBroadcast } from '~/features/session/selectors';
 import { setBroadcast } from '~/features/session/slice';
-import Campaign from '~/icons/Campaign';
+import BroadcastIcon from '~/icons/Campaign';
 
 const isValidTimeoutLength = (value) => typeof value === 'number' && value > 0;
 
@@ -74,7 +74,7 @@ const BroadcastButton = ({ isBroadcast, setBroadcast, timeoutLength }) => {
         <Underlay active={isBroadcast} timeoutLength={timeoutLength} />
         <SidebarBadge color={Colors.warning} visible={isBroadcast} />
         <div style={{ position: 'relative' }}>
-          <Campaign />
+          <BroadcastIcon />
         </div>
       </GenericHeaderButton>
     </Tooltip>
@@ -86,6 +86,8 @@ BroadcastButton.propTypes = {
   setBroadcast: PropTypes.func,
   timeoutLength: PropTypes.number,
 };
+
+export { BroadcastIcon };
 
 export default connect(
   // mapStateToProps

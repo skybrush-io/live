@@ -101,6 +101,8 @@ AlertButton.propTypes = {
   muted: PropTypes.bool,
 };
 
+export const AlertIcon = NotificationsIcon;
+
 export default connect(
   // mapStateToProps
   (state) => state.alert,

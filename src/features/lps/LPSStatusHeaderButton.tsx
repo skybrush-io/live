@@ -1,4 +1,4 @@
-import CellTower from '@mui/icons-material/CellTower';
+import LPSIcon from '@mui/icons-material/CellTower';
 import { connect } from 'react-redux';
 
 import { colorForStatus, Status } from '@skybrush/app-theme-mui';
@@ -48,7 +48,7 @@ const LPSStatusHeaderButton = ({
     style={buttonStyle}
     onClick={onClick}
   >
-    <CellTower />
+    <LPSIcon />
     <SidebarBadge
       anchor='topLeft'
       color={colorForStatus(status)}
@@ -57,6 +57,8 @@ const LPSStatusHeaderButton = ({
     />
   </GenericHeaderButton>
 );
+
+export { LPSIcon };
 
 export default connect(
   // mapStateToProps

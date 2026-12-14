@@ -1,4 +1,4 @@
-import Terrain from '@mui/icons-material/Terrain';
+import AltitudeIcon from '@mui/icons-material/Terrain';
 import isNil from 'lodash-es/isNil';
 import PropTypes from 'prop-types';
 import { useMemo } from 'react';
@@ -122,7 +122,7 @@ const AltitudeSummaryHeaderButton = ({
       }
     >
       <div style={iconContainerStyle}>
-        <Terrain />
+        <AltitudeIcon />
         <div style={typeIndicatorStyle}>{type}</div>
       </div>
     </GenericHeaderButton>
@@ -134,6 +134,8 @@ AltitudeSummaryHeaderButton.propTypes = {
   onRequestTypeChange: PropTypes.func,
   type: PropTypes.oneOf(Object.values(AltitudeSummaryType)),
 };
+
+export { AltitudeIcon };
 
 export default connect(
   // mapStateToProps

@@ -85,6 +85,8 @@ const WeatherHeaderButton = ({
   );
 };
 
+export const WeatherIcon = Sunrise;
+
 export default connect(
   // mapStateToProps
   (state: RootState) => ({
