@@ -1,5 +1,6 @@
 import Box from '@mui/material/Box';
-import React, { type Ref } from 'react';
+import type React from 'react';
+import { type Ref } from 'react';
 import { connect } from 'react-redux';
 import { Virtuoso, VirtuosoGrid, type VirtuosoHandle } from 'react-virtuoso';
 

@@ -49,7 +49,7 @@ export function convertFlightLogToBlob(flightLog: FlightLog): {
       break;
 
     default:
-      blob = new Blob([Base64.toUint8Array(body) as Uint8Array<ArrayBuffer>], {
+      blob = new Blob([Base64.toUint8Array(body)], {
         type: 'application/octet-stream',
       });
       break;

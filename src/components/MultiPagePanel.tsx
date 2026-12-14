@@ -89,7 +89,7 @@ const MultiPagePanel = ({
             // removing the children prop from transitionProps and moving it inside
             // the <Box> component below.
             //
-            // eslint-disable-next-line @eslint-react/jsx-no-children-prop-with-children, @eslint-react/jsx-no-children-prop
+             
             <FadeAndSlide {...transitionProps}>
               <Box className={effectiveClassName} {...boxProps} />
             </FadeAndSlide>

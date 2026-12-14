@@ -28,7 +28,6 @@ import {
   setFlatEarthCoordinateSystemType,
 } from '~/features/map/origin';
 import { updateAppSettings } from '~/features/settings/slice';
-import type { SettingsState } from '~/features/settings/types';
 import { enabledLanguages } from '~/i18n';
 import { CoordinateFormat, describeCoordinateFormat } from '~/model/settings';
 import { getMapOriginRotationAngle } from '~/selectors/map';
@@ -226,7 +225,7 @@ export default connect(
       dispatch(
         updateAppSettings('display', {
           [event.target.name]: event.target.checked,
-        } as Partial<SettingsState['display']>)
+        })
       );
     },
 
@@ -242,7 +241,7 @@ export default connect(
       dispatch(
         updateAppSettings('display', {
           [event.target.name]: event.target.value,
-        } as Partial<SettingsState['display']>)
+        })
       );
     },
 
