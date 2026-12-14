@@ -262,7 +262,10 @@ const useOwnState = (props: MapProps) => {
 
       const extent = geometry.getExtent();
       const features: Feature[] = [];
-      const map = event.mapBrowserEvent.map;
+      const map = event.mapBrowserEvent?.map;
+      if (!map) {
+        return;
+      }
 
       for (const layer of getVisibleSelectableLayers(map)) {
         if (!(layer instanceof VectorLayer)) {
