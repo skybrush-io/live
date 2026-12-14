@@ -7,7 +7,7 @@ import DeleteSweep from '@mui/icons-material/DeleteSweep';
 import Box from '@mui/material/Box';
 import CircularProgress from '@mui/material/CircularProgress';
 import IconButton from '@mui/material/IconButton';
-import formatDate from 'date-fns/format';
+import { format as formatDate } from 'date-fns';
 import isNil from 'lodash-es/isNil';
 import React from 'react';
 import { connect } from 'react-redux';

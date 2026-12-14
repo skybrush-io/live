@@ -1,5 +1,5 @@
 import { type Draft } from '@reduxjs/toolkit';
-import dateFnsFormatter from 'date-fns/format';
+import { format as dateFnsFormatter } from 'date-fns';
 import isFunction from 'lodash-es/isFunction';
 
 import { formatDurationHMS } from '~/utils/formatting';

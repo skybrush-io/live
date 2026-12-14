@@ -5,7 +5,7 @@
 
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 import { type ShowSpecification } from '@skybrush/show-format';
-import getUnixTime from 'date-fns/getUnixTime';
+import { getUnixTime } from 'date-fns';
 import isNil from 'lodash-es/isNil';
 import set from 'lodash-es/set';
 

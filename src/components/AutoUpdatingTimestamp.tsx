@@ -1,4 +1,4 @@
-import formatDate from 'date-fns/format';
+import { format as formatDate } from 'date-fns';
 import React, { useCallback, useState } from 'react';
 import { useHarmonicIntervalFn } from 'react-use';
 

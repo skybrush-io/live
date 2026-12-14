@@ -1,5 +1,4 @@
-import formatDate from 'date-fns/format';
-import fromUnixTime from 'date-fns/fromUnixTime';
+import { format as formatDate, fromUnixTime } from 'date-fns';
 import { Base64 } from 'js-base64';
 import isNil from 'lodash-es/isNil';
 

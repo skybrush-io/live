@@ -1,11 +1,7 @@
 import Button from '@mui/material/Button';
 import ButtonGroup from '@mui/material/ButtonGroup';
 import { styled } from '@mui/material/styles';
-import add from 'date-fns/add';
-import format from 'date-fns/format';
-import getMinutes from 'date-fns/getMinutes';
-import getSeconds from 'date-fns/getSeconds';
-import startOfMinute from 'date-fns/startOfMinute';
+import { add, format, getMinutes, getSeconds, startOfMinute } from 'date-fns';
 import type React from 'react';
 
 import useCurrentTimestamp from '~/hooks/useCurrentTimestamp';

@@ -24,18 +24,6 @@ Babel 8 needs the following changes before we can switch to it:
 
 See <https://babeljs.io/docs/v8-migration> for the full migration guide.
 
-## `date-fns`
-
-We are still on `date-fns` 2.x and plan to migrate in a separate step. Moving
-to `date-fns` 3.x or 4.x requires the following:
-
-- Subpath modules have named exports only since `date-fns` 3. Imports such as
-  `import formatDate from 'date-fns/format'` must be rewritten to
-  `import { format as formatDate } from 'date-fns'`.
-- `StartTimeDialog` uses the `AdapterDateFnsV2` adapter of
-  `@mui/x-date-pickers`. This adapter works with `date-fns` 2.x only and must
-  be replaced with `AdapterDateFns`.
-
 ## `@mui/*` and `mui-rff`
 
 We are still on MUI v7 and plan to migrate to a newer major version in a

@@ -1,6 +1,5 @@
 import { createSelector } from '@reduxjs/toolkit';
-import addDays from 'date-fns/addDays';
-import isAfter from 'date-fns/isAfter';
+import { addDays, isAfter } from 'date-fns';
 import * as SunCalc from 'suncalc-ts';
 
 import { Status } from '@skybrush/app-theme-mui';
