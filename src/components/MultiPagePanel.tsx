@@ -89,7 +89,7 @@ const MultiPagePanel = ({
             // removing the children prop from transitionProps and moving it inside
             // the <Box> component below.
             //
-             
+
             <FadeAndSlide {...transitionProps}>
               <Box className={effectiveClassName} {...boxProps} />
             </FadeAndSlide>
