@@ -24,14 +24,10 @@ Babel 8 needs the following changes before we can switch to it:
 
 See https://babeljs.io/docs/v8-migration for the full migration guide.
 
-## `@date-io/core`, `@date-io/date-fns` and `date-fns`
+## `date-fns`
 
-`@date-io/date-fns@1.3.13` has a peer dependency on `date-fns@^2.0.0`. This
-keeps `date-fns` on 2.x. Neither `@date-io` package is imported from our code,
-and no other package depends on their 1.x versions. We plan to sort this out
-in a separate step.
-
-Moving to `date-fns` 3.x or 4.x also requires the following:
+We are still on `date-fns` 2.x and plan to migrate in a separate step. Moving
+to `date-fns` 3.x or 4.x requires the following:
 
 - Subpath modules have named exports only since `date-fns` 3. Imports such as
   `import formatDate from 'date-fns/format'` must be rewritten to
