@@ -11,7 +11,7 @@ Babel 8 needs the following changes before we can switch to it:
 - `babel-preset-current-node-syntax` (pulled in by Jest via `babel-jest` and
   `jest-snapshot`) depends on `@babel/plugin-syntax-*` 7.x packages with a peer
   dependency on `@babel/core@^7`. `npm install` fails with `ERESOLVE` until
-  https://github.com/jestjs/jest/issues/15152 is resolved. A workaround is an
+  <https://github.com/jestjs/jest/issues/15152> is resolved. A workaround is an
   npm override that points `@babel/core` of `babel-preset-current-node-syntax`
   to our own version.
 - `@babel/preset-env` no longer accepts the `useBuiltIns` and `corejs` options
@@ -22,7 +22,7 @@ Babel 8 needs the following changes before we can switch to it:
   `@babel/preset-env` 7. It needs to become an explicit dev dependency.
 - Babel 8 requires Node.js `^22.18.0 || >=24.11.0`.
 
-See https://babeljs.io/docs/v8-migration for the full migration guide.
+See <https://babeljs.io/docs/v8-migration> for the full migration guide.
 
 ## `date-fns`
 
@@ -56,28 +56,12 @@ The window open handler in `@skybrush/electron-app-framework` must return
 `sandbox: false` in `overrideBrowserWindowOptions.webPreferences` before we can
 update Electron. See the "`window.open()` children of unsandboxed windows get
 their own sandboxed process" section in
-https://github.com/electron/electron/blob/main/docs/breaking-changes.md.
+<https://github.com/electron/electron/blob/main/docs/breaking-changes.md>.
 
 ## `golden-layout`
 
 We stick to `golden-layout` 1.5.9. Version 2.x is a backward-incompatible
 rewrite, and we plan to move to Dockview instead in a future version.
-
-## `p-timeout`
-
-`p-timeout==7.0.0` started throwing weird errors during the connection to the
-server via a TCP socket. Version 6.1.4 seems to be okay, and the issue
-probably has to do something with Electron _and_ the modifications in this
-commit:
-
-https://github.com/sindresorhus/p-timeout/commit/234f6428dabd228116a31a146c725eb2c1f5ab63
-
-We should stick to 6.1.4 until this is sorted out, _or_ maybe refactor our code
-to use an `AbortSignal` instead where possible.
-
-Version 7.0.1 fixed an "Illegal invocation" error caused by the commit above
-(https://github.com/sindresorhus/p-timeout/issues/45). This is likely the same
-issue, but it has not been tested with our app yet.
 
 ## `type-fest`
 
