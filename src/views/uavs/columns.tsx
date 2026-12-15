@@ -28,7 +28,6 @@ import {
 } from '~/model/uav-columns';
 import { UAVAge } from '~/model/uav';
 import type { CoordinatePairFormatter } from '~/selectors/formatting';
-import { formatCoordinateArray } from '~/utils/formatting';
 
 import FlightModeStatusPill from './FlightModeStatusPill';
 import GPSStatusPill from './GPSStatusPill';
@@ -68,10 +67,10 @@ export type UAVListColumnSpec = {
   item: UAVDataItemSpec;
 
   /**
-   * Width of the content of the column, as a CSS length. The column takes
-   * the remaining space if it is not specified.
+   * Width of the content of the column, as a CSS length. The last visible
+   * column grows beyond this width to take the remaining space.
    */
-  contentWidth?: string;
+  contentWidth: string;
 
   /** Horizontal padding on both sides of the content, in pixels. */
   padding?: number;
@@ -90,7 +89,13 @@ export type UAVListColumnSpec = {
 };
 
 /** Horizontal padding of the cells, in pixels, unless specified otherwise. */
-const DEFAULT_CELL_PADDING = 4;
+export const DEFAULT_CELL_PADDING = 4;
+
+/**
+ * Width of the content of the ID and sID columns. The mapping slot editor
+ * overlaid on these columns depends on it.
+ */
+export const ID_COLUMN_CONTENT_WIDTH = '5ch';
 
 const useStyles = makeStyles((theme) => ({
   muted: {
@@ -206,13 +211,25 @@ const GPSCell = ({ gpsFix }: UAVListRowData) => {
   );
 };
 
+/**
+ * Formats a single local coordinate with two decimal digits, padded with
+ * leading spaces to 6 characters. The padding keeps the decimal points of the
+ * rows aligned for coordinates between -99.99 and 99.99.
+ */
+const formatLocalCoordinate = (value: number): string => {
+  const absValue = Math.abs(value).toFixed(2);
+  const sign = value < 0 && Number(absValue) !== 0 ? '-' : '';
+  return (sign + absValue).padStart(6, ' ');
+};
+
 const PositionCell = ({
   coordinateFormatter,
   localPosition,
   position,
 }: UAVListRowData) => {
   if (localPosition) {
-    return formatCoordinateArray(localPosition);
+    const [x, y, z] = localPosition.map(formatLocalCoordinate);
+    return `${x}m ${y}m ${z}m`;
   }
 
   if (position) {
@@ -243,14 +260,14 @@ const DetailsCell = ({ debugString }: UAVListRowData) => debugString ?? '';
 export const UAV_LIST_COLUMNS: readonly UAVListColumnSpec[] = Object.freeze([
   {
     item: UAV_DATA_ITEMS[UAVDataItemId.ID],
-    contentWidth: '5ch',
+    contentWidth: ID_COLUMN_CONTENT_WIDTH,
     align: 'right',
     truncate: true,
     Cell: IdCell,
   },
   {
     item: UAV_DATA_ITEMS[UAVDataItemId.MISSION_ID],
-    contentWidth: '5ch',
+    contentWidth: ID_COLUMN_CONTENT_WIDTH,
     align: 'right',
     truncate: true,
     Cell: MissionIdCell,
@@ -329,10 +346,26 @@ export const UAV_LIST_COLUMNS: readonly UAVListColumnSpec[] = Object.freeze([
   },
   {
     item: UAV_DATA_ITEMS[UAVDataItemId.DETAILS],
+    contentWidth: '20ch',
     align: 'left',
+    truncate: true,
     Cell: DetailsCell,
   },
 ]);
+
+/**
+ * IDs of the columns of the UAV list in their default order.
+ */
+export const DEFAULT_UAV_LIST_COLUMN_ORDER: readonly UAVDataItemId[] =
+  UAV_LIST_COLUMNS.map(({ item }) => item.id);
+
+/**
+ * Column specifications of the UAV list, keyed by the IDs of their data items.
+ */
+export const UAV_LIST_COLUMNS_BY_ID: ReadonlyMap<
+  UAVDataItemId,
+  UAVListColumnSpec
+> = new Map(UAV_LIST_COLUMNS.map((column) => [column.item.id, column]));
 
 /**
  * Adjusts the width of the position column to the given coordinate format.
@@ -354,19 +387,23 @@ export const adjustColumnForCoordinateFormat = (
  * header and the rows. Both of them lay out the cells in a flex container.
  * The cells use the monospaced font of the list; `ch` units refer to the
  * width of a single character in that font.
+ *
+ * @param column  the column specification
+ * @param grow  whether the column should grow beyond its width to take the
+ *        remaining space
  */
 export const getCellStyle = (
-  column: UAVListColumnSpec
+  column: UAVListColumnSpec,
+  grow: boolean
 ): React.CSSProperties => {
   const padding = column.padding ?? DEFAULT_CELL_PADDING;
   return {
     boxSizing: 'border-box',
+    flexGrow: grow ? 1 : 0,
     flexShrink: 0,
     padding: `0 ${padding}px`,
     textAlign: column.align,
-    ...(column.contentWidth
-      ? { width: `calc(${column.contentWidth} + ${2 * padding}px)` }
-      : { flexGrow: 1 }),
+    width: `calc(${column.contentWidth} + ${2 * padding}px)`,
     ...(column.truncate
       ? { overflow: 'hidden', textOverflow: 'ellipsis' }
       : undefined),

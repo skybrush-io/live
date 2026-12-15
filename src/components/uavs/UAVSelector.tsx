@@ -108,19 +108,30 @@ export const UAVSelector = ({
         missionIndex: reverseMissionMapping[uavId],
       }));
 
+  // Callers clear the anchor element when the popover closes, but the popover
+  // stays visible during its exit transition. Keep using the last anchor
+  // element until then; the arrow of the popover would jump to the top left
+  // corner otherwise.
+  const [lastAnchorEl, setLastAnchorEl] = useState(anchorEl);
+  if (anchorEl && anchorEl !== lastAnchorEl) {
+    setLastAnchorEl(anchorEl);
+  }
+
+  const effectiveAnchorEl = anchorEl ?? lastAnchorEl;
+
   const { anchorCenter = 0, openAbove } =
     useMemo(() => {
-      if (!anchorEl) {
+      if (!effectiveAnchorEl) {
         return;
       }
-      const { bottom, left, right } = anchorEl.getBoundingClientRect();
+      const { bottom, left, right } = effectiveAnchorEl.getBoundingClientRect();
       return {
         // Get the horizontal center of the anchor to adjust the arrow location
         anchorCenter: (left + right) / 2,
         // Show the popup updwards if there isn't enough space below the anchor
         openAbove: window.innerHeight - bottom < 256, // Approximate `maxHeight`
       };
-    }, [anchorEl]) ?? {};
+    }, [effectiveAnchorEl]) ?? {};
 
   const classes = useStyles();
 
@@ -195,7 +206,7 @@ export const UAVSelector = ({
       disableEnforceFocus={retainFocus}
       disableRestoreFocus={retainFocus}
       open={open}
-      anchorEl={anchorEl}
+      anchorEl={effectiveAnchorEl}
       anchorOrigin={{
         vertical: openAbove ? 'top' : 'bottom',
         horizontal: 'center',

@@ -2,7 +2,7 @@
  * @file Parser functions for various data types.
  */
 
-import parseISO from 'date-fns/parseISO';
+import { parseISO } from 'date-fns';
 import has from 'lodash-es/has';
 
 /**

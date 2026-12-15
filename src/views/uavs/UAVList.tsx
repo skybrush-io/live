@@ -18,8 +18,6 @@ import {
   useRef,
   type RefCallback,
 } from 'react';
-import { DndProvider } from 'react-dnd';
-import { HTML5Backend } from 'react-dnd-html5-backend';
 import { connect, useStore } from 'react-redux';
 
 import { isThemeDark, makeStyles } from '@skybrush/app-theme-mui';
@@ -62,6 +60,7 @@ import MappingSlotEditorForGrid from './MappingSlotEditorForGrid';
 import MappingSlotEditorForList from './MappingSlotEditorForList';
 import MappingSlotEditorToolbar from './MappingSlotEditorToolbar';
 import SortAndFilterHeader from './SortAndFilterHeader';
+import UAVDragDropContext from './UAVDragDropContext';
 import UAVToolbar from './UAVToolbar';
 import VirtualizedUAVListBody from './VirtualizedUAVListBody';
 import { HEADER_HEIGHT } from './constants';
@@ -407,7 +406,7 @@ const UAVListPresentation = ({
 
   // Finally, render time!
   return (
-    <DndProvider backend={HTML5Backend}>
+    <UAVDragDropContext>
       <Box sx={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
         <AppBar color='default' position='static' className={classes.appBar}>
           <FadeAndSlide mountOnEnter unmountOnExit in={!editingMapping}>
@@ -451,7 +450,7 @@ const UAVListPresentation = ({
           </Box>
         ) : null}
       </Box>
-    </DndProvider>
+    </UAVDragDropContext>
   );
 };
 

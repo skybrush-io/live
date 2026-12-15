@@ -1,11 +1,7 @@
 import Button from '@mui/material/Button';
 import ButtonGroup from '@mui/material/ButtonGroup';
 import { styled } from '@mui/material/styles';
-import add from 'date-fns/add';
-import format from 'date-fns/format';
-import getMinutes from 'date-fns/getMinutes';
-import getSeconds from 'date-fns/getSeconds';
-import startOfMinute from 'date-fns/startOfMinute';
+import { add, format, getMinutes, getSeconds, startOfMinute } from 'date-fns';
 import type React from 'react';
 
 import useCurrentTimestamp from '~/hooks/useCurrentTimestamp';
@@ -26,6 +22,15 @@ export type StartTimeSuggestion = { id: string } & (
       relative: false;
     }
 );
+
+const formatRelativeDelay = (delayInSeconds: number): string => {
+  const sign = delayInSeconds < 0 ? '-' : delayInSeconds > 0 ? '+' : '';
+  if (delayInSeconds % 60 !== 0) {
+    return `${sign}${delayInSeconds}s`;
+  } else {
+    return `${sign}${Math.floor(delayInSeconds / 60)}m`;
+  }
+};
 
 export const createStartTimeSuggestionsFn = ({
   relativeIntervals = [],
@@ -76,7 +81,7 @@ export const createStartTimeSuggestionsFn = ({
 };
 
 const defaultCreateStartTimeSuggestions = createStartTimeSuggestionsFn({
-  relativeIntervals: [15, 30, 60],
+  relativeIntervals: [15, 30, 60, 120],
   divisors: [5, 15, 30, 60],
 });
 
@@ -109,7 +114,7 @@ const StartTimeSuggestions = ({
           }}
         >
           {suggestion.relative
-            ? `${suggestion.time > 0 ? '+' : ''}${suggestion.time}s`
+            ? formatRelativeDelay(suggestion.time)
             : getSeconds(suggestion.time) === 0
               ? format(suggestion.time, 'HH:mm')
               : format(suggestion.time, 'HH:mm:ss')}

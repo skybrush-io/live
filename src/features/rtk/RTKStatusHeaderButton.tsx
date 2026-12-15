@@ -7,7 +7,7 @@ import {
 } from '@skybrush/mui-components';
 
 import { isConnected } from '~/features/servers/selectors';
-import Satellite from '~/icons/Satellite';
+import RTKIcon from '~/icons/Satellite';
 import type { RootState } from '~/store/reducers';
 
 import PinnableTooltipContents from '~/components/header/PinnableTooltipContents';
@@ -74,7 +74,7 @@ const RTKStatusHeaderButton = ({
         style={buttonStyle}
         onClick={showRTKSetupDialog}
       >
-        <Satellite />
+        <RTKIcon />
         <SidebarBadge
           anchor='topLeft'
           color={badgeColor}
@@ -85,6 +85,8 @@ const RTKStatusHeaderButton = ({
     </LazyTooltip>
   );
 };
+
+export { RTKIcon };
 
 export default connect(
   // mapStateToProps

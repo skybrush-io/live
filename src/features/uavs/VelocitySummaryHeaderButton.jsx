@@ -1,4 +1,4 @@
-import { Speed } from '@mui/icons-material';
+import { Speed as VelocityIcon } from '@mui/icons-material';
 import isNil from 'lodash-es/isNil';
 import maxBy from 'lodash-es/maxBy';
 import PropTypes from 'prop-types';
@@ -60,7 +60,7 @@ const VelocitySummaryHeaderButton = ({ isConnected }) => {
       style={{ ...buttonStyle, width: 105 }}
       tooltip={t('header.velocitySummary')}
     >
-      <Speed />
+      <VelocityIcon />
     </GenericHeaderButton>
   );
 };
@@ -68,6 +68,8 @@ const VelocitySummaryHeaderButton = ({ isConnected }) => {
 VelocitySummaryHeaderButton.propTypes = {
   isConnected: PropTypes.bool,
 };
+
+export { VelocityIcon };
 
 export default connect(
   // mapStateToProps

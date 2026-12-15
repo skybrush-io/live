@@ -62,6 +62,7 @@ const persistConfig = {
     'firmwareUpdate',
     'localServer',
     'log',
+    'lps',
     'messages',
     'servers',
     'session',

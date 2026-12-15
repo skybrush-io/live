@@ -6,6 +6,7 @@ import {
   isMappingEditable,
 } from '~/features/mission/selectors';
 import {
+  getStoredUAVListColumnOrder,
   getUAVListFilters,
   getUAVListHiddenColumns,
   getUAVListSortPreference,
@@ -17,15 +18,20 @@ import {
   getUAVIdToStateMapping,
 } from '~/features/uavs/selectors';
 import type { StoredUAV } from '~/features/uavs/types';
-import { UAVSortKey } from '~/model/uav-columns';
+import {
+  resolveUAVDataItemOrder,
+  type UAVDataItemId,
+  UAVSortKey,
+} from '~/model/uav-columns';
 import { getPreferredCoordinateFormat } from '~/selectors/formatting';
 import type { AppSelector, RootState } from '~/store/reducers';
 import type { Nullable } from '~/utils/types';
 
 import {
   adjustColumnForCoordinateFormat,
+  DEFAULT_UAV_LIST_COLUMN_ORDER,
   getCellStyle,
-  UAV_LIST_COLUMNS,
+  UAV_LIST_COLUMNS_BY_ID,
   type UAVListColumnSpec,
 } from './columns';
 import { applyFiltersAndSortDisplayedUAVIdList } from './sorting';
@@ -176,22 +182,45 @@ export const getGlobalIdsOfDisplayedItems = createSelector(
 );
 
 /**
- * Returns the columns to show in the list layout of the UAV list, together
- * with the inline styles of their cells. Columns hidden by the user are
- * excluded, except the essential ones.
+ * Returns the IDs of all the columns of the UAV list, including the hidden
+ * ones, in the order chosen by the user.
+ */
+export const getUAVListColumnOrder: AppSelector<UAVDataItemId[]> =
+  createSelector(getStoredUAVListColumnOrder, (storedOrder) =>
+    resolveUAVDataItemOrder(DEFAULT_UAV_LIST_COLUMN_ORDER, storedOrder)
+  );
+
+/**
+ * Returns the columns to show in the list layout of the UAV list, in the
+ * order chosen by the user, together with the inline styles of their cells.
+ * Columns hidden by the user are excluded, except the essential ones. The
+ * last visible column grows to take the remaining space.
  */
 export const getUAVListColumns: AppSelector<UAVListColumnSpec[]> =
   createSelector(
     getPreferredCoordinateFormat,
+    getUAVListColumnOrder,
     getUAVListHiddenColumns,
-    (coordinateFormat, hiddenColumns) =>
-      UAV_LIST_COLUMNS.filter(
-        ({ item }) => item.essential || !hiddenColumns.includes(item.id)
-      ).map((column) => {
+    (coordinateFormat, order, hiddenColumns) => {
+      const visibleColumns = order
+        .map((id) => UAV_LIST_COLUMNS_BY_ID.get(id))
+        .filter(
+          (column): column is UAVListColumnSpec =>
+            column !== undefined &&
+            (column.item.essential === true ||
+              !hiddenColumns.includes(column.item.id))
+        );
+
+      return visibleColumns.map((column, index) => {
         const adjustedColumn = adjustColumnForCoordinateFormat(
           column,
           coordinateFormat
         );
-        return { ...adjustedColumn, style: getCellStyle(adjustedColumn) };
-      })
+        const isLast = index === visibleColumns.length - 1;
+        return {
+          ...adjustedColumn,
+          style: getCellStyle(adjustedColumn, isLast),
+        };
+      });
+    }
   );

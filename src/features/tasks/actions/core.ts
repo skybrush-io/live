@@ -4,6 +4,11 @@ import { _clearTask, _startTask } from '../slice';
 import type { StartOptions, TaskData, TaskSpec } from '../types';
 import { getTaskKey, isTaskInProgress } from '../utils';
 import { runLogDownloadTask } from './log-download';
+import {
+  cancelLPSCalibrationTask,
+  resumeLPSCalibrationTask,
+  runLPSCalibrationTask,
+} from './lps-calibration';
 import { clearRTHPlanTask, runRTHPlanTask } from './rth-plan';
 import {
   clearUAVTestTask,
@@ -42,11 +47,17 @@ export const startTask =
         return dispatch(runUAVTestTask(spec, { silent }));
       case 'rth-plan':
         return dispatch(runRTHPlanTask(spec));
+      case 'lps-calibration':
+        return dispatch(runLPSCalibrationTask(spec));
     }
   };
 
+/**
+ * Resumes the given suspended task. The value is passed on to the server if
+ * the task supports it.
+ */
 export const resumeTask =
-  (data: TaskData): AppThunk =>
+  (data: TaskData, value?: unknown): AppThunk =>
   (dispatch) => {
     switch (data.type) {
       case 'log-download':
@@ -55,6 +66,24 @@ export const resumeTask =
         void dispatch(resumeUAVTestTask(data));
         return;
       case 'rth-plan':
+        return;
+      case 'lps-calibration':
+        void dispatch(resumeLPSCalibrationTask(data, value));
+        return;
+    }
+  };
+
+/**
+ * Asks the server to cancel the given task if the task supports it.
+ */
+export const cancelTask =
+  (data: TaskData): AppThunk =>
+  (dispatch) => {
+    switch (data.type) {
+      case 'lps-calibration':
+        void dispatch(cancelLPSCalibrationTask(data));
+        return;
+      default:
         return;
     }
   };
@@ -70,6 +99,8 @@ export const clearTask =
         break;
       case 'rth-plan':
         dispatch(clearRTHPlanTask());
+        break;
+      case 'lps-calibration':
         break;
     }
 

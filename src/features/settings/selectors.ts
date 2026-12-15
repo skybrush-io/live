@@ -226,6 +226,15 @@ export const getUAVListFilters = (state: RootState): UAVFilter[] => {
 };
 
 /**
+ * Returns the order of the columns in the list layout of the UAV list, as
+ * stored by the user. Pinned columns are not included. Returns `undefined` if
+ * the user has not reordered the columns.
+ */
+export const getStoredUAVListColumnOrder = (
+  state: RootState
+): UAVDataItemId[] | undefined => state.settings.display.uavListColumnOrder;
+
+/**
  * Returns the columns hidden by the user in the list layout of the UAV list.
  */
 export const getUAVListHiddenColumns = (state: RootState): UAVDataItemId[] =>

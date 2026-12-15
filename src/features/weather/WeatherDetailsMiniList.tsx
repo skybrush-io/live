@@ -1,5 +1,4 @@
-import format from 'date-fns/format';
-import isAfter from 'date-fns/isAfter';
+import { format, isAfter } from 'date-fns';
 import isNil from 'lodash-es/isNil';
 import type { CSSProperties, ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';

@@ -1,5 +1,4 @@
-import differenceInMinutes from 'date-fns/differenceInMinutes';
-import format from 'date-fns/format';
+import { differenceInMinutes, format } from 'date-fns';
 import type { CSSProperties } from 'react';
 import { connect } from 'react-redux';
 import TimeAgo from 'react-timeago';
@@ -84,6 +83,8 @@ const WeatherHeaderButton = ({
     </LazyTooltip>
   );
 };
+
+export const WeatherIcon = Sunrise;
 
 export default connect(
   // mapStateToProps

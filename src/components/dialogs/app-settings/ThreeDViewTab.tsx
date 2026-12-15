@@ -17,7 +17,6 @@ import {
   getSceneryForThreeDView,
 } from '~/features/settings/selectors';
 import { updateAppSettings } from '~/features/settings/slice';
-import type { SettingsState } from '~/features/settings/types';
 import { tt, type PreparedI18nKey } from '~/i18n';
 import type { RootState } from '~/store/reducers';
 
@@ -215,7 +214,7 @@ export default connect(
       dispatch(
         updateAppSettings('threeD', {
           [event.target.name]: event.target.checked,
-        } as Partial<SettingsState['threeD']>)
+        })
       );
     },
 
@@ -223,7 +222,7 @@ export default connect(
       dispatch(
         updateAppSettings('threeD', {
           [event.target.name]: event.target.value,
-        } as Partial<SettingsState['threeD']>)
+        })
       );
     },
   })

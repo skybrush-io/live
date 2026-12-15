@@ -36,7 +36,6 @@ import {
   getWindSpeedThresholds,
 } from '~/features/settings/selectors';
 import { updateAppSettings } from '~/features/settings/slice';
-import type { SettingsState } from '~/features/settings/types';
 import {
   BatteryDisplayStyle,
   describeBatteryDisplayStyle,
@@ -406,7 +405,7 @@ export default connect(
       dispatch(
         updateAppSettings('uavs', {
           [event.target.name]: event.target.checked,
-        } as Partial<SettingsState['uavs']>)
+        })
       );
     },
 
@@ -418,7 +417,7 @@ export default connect(
         dispatch(
           updateAppSettings('uavs', {
             [event.target.name]: distance,
-          } as Partial<SettingsState['uavs']>)
+          })
         );
       }
     },
@@ -427,7 +426,7 @@ export default connect(
       dispatch(
         updateAppSettings('uavs', {
           [event.target.name]: event.target.value,
-        } as Partial<SettingsState['uavs']>)
+        })
       );
     },
 
@@ -438,7 +437,7 @@ export default connect(
         dispatch(
           updateAppSettings('uavs', {
             [event.target.name]: value,
-          } as Partial<SettingsState['uavs']>)
+          })
         );
       }
     },

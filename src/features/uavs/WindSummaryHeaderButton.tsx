@@ -1,4 +1,4 @@
-import Navigation from '@mui/icons-material/Navigation';
+import WindIcon from '@mui/icons-material/Navigation';
 import { useTranslation } from 'react-i18next';
 import { connect } from 'react-redux';
 
@@ -113,7 +113,7 @@ const WindSummaryHeaderButton = ({
         secondaryLabel={hasEstimate ? formatSpeed(summary.meanSpeed, 1) : '—'}
         style={buttonStyle}
       >
-        <Navigation
+        <WindIcon
           style={{
             opacity: !isConnected || hasDirection ? 1 : 0.4,
             transform: `rotate(${iconRotation}deg)`,
@@ -129,6 +129,8 @@ const WindSummaryHeaderButton = ({
     </Tooltip>
   );
 };
+
+export { WindIcon };
 
 export default connect((state: RootState) => ({
   isConnected: isConnected(state),

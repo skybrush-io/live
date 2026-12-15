@@ -1,4 +1,4 @@
-import PersonIcon from '@mui/icons-material/Person';
+import AuthenticationIcon from '@mui/icons-material/Person';
 import { useTranslation } from 'react-i18next';
 import { connect } from 'react-redux';
 
@@ -43,10 +43,12 @@ const AuthenticationButtonPresentation = ({
       }
     >
       <AuthenticationStatusBadge />
-      <PersonIcon />
+      <AuthenticationIcon />
     </GenericHeaderButton>
   );
 };
+
+export { AuthenticationIcon };
 
 export default connect(
   // mapStateToProps

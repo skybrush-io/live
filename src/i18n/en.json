@@ -32,6 +32,29 @@
     "navigationFailed": "Navigation failed, file might not be loaded properly",
     "selectImage": "Please select an image!"
   },
+  "LPSAnchorTable": {
+    "id": "ID",
+    "noAnchors": "No anchors are known for this positioning system."
+  },
+  "LPSConfigurationFileButtons": {
+    "invalidFile": "The file does not contain a valid configuration.",
+    "load": "Load configuration from file",
+    "loadFailed": "Failed to load the configuration: {{error}}",
+    "loadSucceeded": "Configuration loaded",
+    "save": "Save configuration to file",
+    "saveFailed": "Failed to save the configuration: {{error}}"
+  },
+  "LPSConfigurationPanel": {
+    "unsupported": "This positioning system cannot be configured from Skybrush Live."
+  },
+  "LPSSelector": {
+    "label": "Local positioning system",
+    "noSystems": "No local positioning systems on the server",
+    "notConnected": "Not connected to the server"
+  },
+  "LPSSetupDialog": {
+    "title": "Local positioning system"
+  },
   "LicenseInfoDialog": {
     "title": "License information"
   },
@@ -44,6 +67,19 @@
     "neverExpires": "This license never expires",
     "noLicenseActivated": "No license activated",
     "tryAgain": "Try again"
+  },
+  "LighthouseCalibrationStatus": {
+    "failed": "Calibration failed",
+    "idle": "No calibration in progress",
+    "largestChange": "Largest change: {{distance}} m, {{angle}}°.",
+    "notConverged": "The estimation did not converge.",
+    "reviewSummary": "Residual error: {{error}}, {{samples}} samples.",
+    "running": "Calibrating…",
+    "success": "Calibration finished"
+  },
+  "LighthouseConfigurationPanel": {
+    "estimateGeometry": "Estimate geometry",
+    "importFromUAV": "Import from UAV"
   },
   "MissionInfoLayer": {
     "settings": {
@@ -162,6 +198,8 @@
       }
     },
     "columnsChip": "Columns",
+    "dragToReorder": "Drag to reorder",
+    "resetColumns": "Reset to default",
     "spareUAVs": "Spare UAVs"
   },
   "UAVOpButtonGrp": {
@@ -520,6 +558,7 @@
       "distanceSummary": "Distance summary",
       "fullScreenButton": "Full screen",
       "helpButton": "Help",
+      "lpsStatus": "Local positioning status",
       "rtkStatus": "RTK status",
       "safetyButton": "Safety settings",
       "selectionGroups": "Selection groups",

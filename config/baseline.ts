@@ -46,7 +46,11 @@ const baseline: Config = {
       'velocity-summary-header-button',
       'wind-summary-header-button',
     ],
-    ['rtk-status-header-button', 'weather-header-button'],
+    [
+      'rtk-status-header-button',
+      'lps-status-header-button',
+      'weather-header-button',
+    ],
     ['connection-status-button'],
     [
       'server-connection-settings-button',

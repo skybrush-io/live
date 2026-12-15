@@ -1,4 +1,4 @@
-import Battery from '@mui/icons-material/BatteryChargingFull';
+import BatteryIcon from '@mui/icons-material/BatteryChargingFull';
 import PropTypes from 'prop-types';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -60,7 +60,7 @@ const BatteryStatusHeaderButton = ({ formatter, isConnected }) => {
         {batteryStatus ? (
           formatter.getLargeBatteryIcon(avg.percentage, batteryStatus)
         ) : (
-          <Battery />
+          <BatteryIcon />
         )}
         <SidebarBadge
           anchor='topLeft'
@@ -78,6 +78,8 @@ BatteryStatusHeaderButton.propTypes = {
   formatter: PropTypes.instanceOf(BatteryFormatter).isRequired,
   isConnected: PropTypes.bool,
 };
+
+export { BatteryIcon };
 
 export default connect(
   // mapStateToProps

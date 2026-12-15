@@ -1,5 +1,6 @@
 import { defaults as defaultOLInteractions } from 'ol/interaction/defaults';
-import React, { useMemo } from 'react';
+import type React from 'react';
+import { useMemo } from 'react';
 
 import { Map as OLMap } from '@collmot/ol-react';
 
