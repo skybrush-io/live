@@ -42,6 +42,17 @@
     "save": "設定をファイルに保存",
     "saveFailed": "設定の保存に失敗しました: \n{{error}}"
   },
+  "LPSConfigurationPanel": {
+    "unsupported": "この測位システムは Skybrush Live から設定できません。"
+  },
+  "LPSSelector": {
+    "label": "ローカル測位システム",
+    "noSystems": "サーバー上にローカル測位システムがありません",
+    "notConnected": "サーバーに接続されていません"
+  },
+  "LPSSetupDialog": {
+    "title": "ローカル測位システム"
+  },
   "LicenseInfoDialog": {
     "title": "ライセンス情報"
   },
@@ -54,6 +65,19 @@
     "neverExpires": "このライセンスには有効期限がありません",
     "noLicenseActivated": "有効なライセンスはありません",
     "tryAgain": "もう一度お試しください"
+  },
+  "LighthouseCalibrationStatus": {
+    "failed": "キャリブレーションに失敗しました",
+    "idle": "キャリブレーションは実行中ではありません",
+    "largestChange": "最大変化: \n{{distance}} m、 \n{{angle}}°。",
+    "notConverged": "推定が収束しませんでした。",
+    "reviewSummary": "残差: \n{{error}}、 \n{{samples}} サンプル。",
+    "running": "キャリブレーション中…",
+    "success": "キャリブレーションが完了しました"
+  },
+  "LighthouseConfigurationPanel": {
+    "estimateGeometry": "ジオメトリを推定",
+    "importFromUAV": "UAV からインポート"
   },
   "MissionInfoLayer": {
     "settings": {
@@ -130,6 +154,10 @@
       "battery": {
         "label": "バッテリー",
         "shortLabel": "バッテリー"
+      },
+      "details": {
+        "label": "詳細",
+        "shortLabel": "詳細"
       },
       "gps": {
         "label": "GPS固定",
