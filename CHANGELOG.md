@@ -22,6 +22,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added +2 minutes to the start time suggestions in the start time dialog. +60 seconds
   is now displayed as +1 minute.
 
+- The columns of the list layout of the UAVs panel can now be hidden and reordered
+  with the new "Columns" button in the header of the list.
+
+- The map can now be locked with a new button on the map toolbar. When the map is
+  locked, existing features cannot be moved, rotated, edited, cut or removed, and
+  waypoints cannot be added to the mission.
+
 ### Changed
 
 - Collective RTH is not an experimental feature any more so it appears on the UI
