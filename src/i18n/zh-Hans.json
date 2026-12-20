@@ -148,7 +148,7 @@
         "shortLabel": "AHL"
       },
       "amsl": {
-        "label": "海拔高度（MSL）",
+        "label": "海拔高度（AMSL）",
         "shortLabel": "AMSL"
       },
       "battery": {
@@ -231,7 +231,7 @@
     "long": {
       "agl": "离地高度",
       "ahl": "相对起飞点高度",
-      "amsl": "海拔高度",
+      "amsl": "海拔高度(AMSL)",
       "xyz": "局部坐标系高度"
     },
     "short": {
