@@ -37,10 +37,10 @@
   "LPSConfigurationFileButtons": {
     "invalidFile": "ファイルに有効な設定が含まれていません。",
     "load": "ファイルから設定を読み込む",
-    "loadFailed": "設定の読み込みに失敗しました: \n{{error}}",
+    "loadFailed": "設定の読み込みに失敗しました: {{error}}",
     "loadSucceeded": "設定を読み込みました",
     "save": "設定をファイルに保存",
-    "saveFailed": "設定の保存に失敗しました: \n{{error}}"
+    "saveFailed": "設定の保存に失敗しました: {{error}}"
   },
   "LPSConfigurationPanel": {
     "unsupported": "この測位システムは Skybrush Live から設定できません。"
@@ -69,9 +69,9 @@
   "LighthouseCalibrationStatus": {
     "failed": "キャリブレーションに失敗しました",
     "idle": "キャリブレーションは実行中ではありません",
-    "largestChange": "最大変化: \n{{distance}} m、 \n{{angle}}°。",
+    "largestChange": "最大変化: {{distance}} m、{{angle}}°。",
     "notConverged": "推定が収束しませんでした。",
-    "reviewSummary": "残差: \n{{error}}、 \n{{samples}} サンプル。",
+    "reviewSummary": "残差: {{error}}、{{samples}} サンプル。",
     "running": "キャリブレーション中…",
     "success": "キャリブレーションが完了しました"
   },
@@ -555,7 +555,41 @@
       "distanceSummary": "距離の概要",
       "fullScreenButton": "全画面表示",
       "helpButton": "ヘルプ",
-      "lpsStatus": "ローカル測位状態"
+      "lpsStatus": "ローカル測位状態",
+      "rtkStatus": "RTK 状態",
+      "safetyButton": "安全設定",
+      "selectionGroups": "選択グループ",
+      "serverConnectionSettings": "サーバー接続",
+      "sessionExpiry": "セッションの有効期限",
+      "toolboxButton": "ツールボックス",
+      "uavStatusSummary": "UAV 状態の概要",
+      "velocitySummary": "速度の概要",
+      "weather": "天気",
+      "windSummary": "風の概要"
+    },
+    "windSummary": {
+      "compass": {
+        "E": "東",
+        "ENE": "東北東",
+        "ESE": "東南東",
+        "N": "北",
+        "NE": "北東",
+        "NNE": "北北東",
+        "NNW": "北北西",
+        "NW": "北西",
+        "S": "南",
+        "SE": "南東",
+        "SSE": "南南東",
+        "SSW": "南南西",
+        "SW": "南西",
+        "W": "西",
+        "WNW": "西北西",
+        "WSW": "西南西"
+      },
+      "description": "最大風速と平均風速を表示しています",
+      "direction": "風向: {{direction}}° ({{compass}})",
+      "estimatedBy_other": "{{count}} 機のドローンによる推定",
+      "noEstimate": "風の推定値を報告しているドローンはありません"
     }
   },
   "help": "ヘルプ",
@@ -592,7 +626,10 @@
     "allOn": "全てオン"
   },
   "map": {
-    "resetRotation": "回転をリセット"
+    "lock": "マップをロック",
+    "lockedRemovalWarning": "マップはロックされています。選択したフィーチャを削除するにはロックを解除してください。",
+    "resetRotation": "回転をリセット",
+    "unlock": "マップのロックを解除"
   },
   "mapCachingDialog": {
     "offlineMaps": "オフラインマップ"
@@ -625,6 +662,9 @@
     "moreMappingTools": "その他のマッピングツール",
     "showEmptyMissionSlots": "空のミッションスロットを表示",
     "swapDrones": "ドローンを交換…"
+  },
+  "mappingEditorIndicator": {
+    "editingEnabled": "マッピング編集が有効です"
   },
   "mappingEditorToolbar": {
     "assignSpares": "予備をアサイン",
@@ -1053,6 +1093,7 @@
       "enableExperimentalFeatures": "実験的機能を有効にする（advanced）",
       "experimentalFeaturesWarning": "実験的機能は安定版機能と同程度のテストが行われていません。",
       "flatEarthCoordinateSystem": "Flat Earth座標系",
+      "header": "ヘッダー",
       "hideInactiveSegmentsOnDarkLCD": "ダークモードLCDクロックのコントラストを強調する",
       "language": "言語",
       "mapOrigin": "地図原点",
@@ -1113,7 +1154,10 @@
       "missionSetupDescription": "マルチドローンミッションの前に使用し、各ドローンが所定の離陸位置にいるか、正しい方向を向いているかを確認する。",
       "operationSettings": "運用",
       "uavOperationConfirmations": "UAV操作確認",
-      "warn": "少なくとも以下の期間、ドローンが目撃されていないと警告する"
+      "warn": "少なくとも以下の期間、ドローンが目撃されていないと警告する",
+      "windSpeedErrorThreshold": "風速エラーしきい値",
+      "windSpeedWarningThreshold": "風速警告しきい値",
+      "windSummary": "風の概要"
     }
   },
   "show": {
