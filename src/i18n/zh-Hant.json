@@ -30,6 +30,29 @@
     "navigationFailed": "導覽失敗，檔案可能未正確載入",
     "selectImage": "請選擇一張影像！"
   },
+  "LPSAnchorTable": {
+    "id": "ID",
+    "noAnchors": "此定位系統的錨點未知。"
+  },
+  "LPSConfigurationFileButtons": {
+    "invalidFile": "檔案不包含有效的設定。",
+    "load": "從檔案載入設定",
+    "loadFailed": "載入設定失敗: {{error}}",
+    "loadSucceeded": "設定已載入",
+    "save": "將設定儲存至檔案",
+    "saveFailed": "儲存設定失敗: {{error}}"
+  },
+  "LPSConfigurationPanel": {
+    "unsupported": "無法從 Skybrush Live 設定此定位系統。"
+  },
+  "LPSSelector": {
+    "label": "本地定位系統",
+    "noSystems": "伺服器上沒有本地定位系統",
+    "notConnected": "未連線至伺服器"
+  },
+  "LPSSetupDialog": {
+    "title": "本地定位系統"
+  },
   "LicenseInfoDialog": {
     "title": "授權資訊"
   },
@@ -42,6 +65,19 @@
     "neverExpires": "此授權永不過期",
     "noLicenseActivated": "未啟用授權",
     "tryAgain": "重試"
+  },
+  "LighthouseCalibrationStatus": {
+    "failed": "校正失敗",
+    "idle": "目前沒有進行中的校正",
+    "largestChange": "最大變化: {{distance}} m，{{angle}}°。",
+    "notConverged": "估計未收斂。",
+    "reviewSummary": "殘差: {{error}}，{{samples}} 個樣本。",
+    "running": "校正中…",
+    "success": "校正完成"
+  },
+  "LighthouseConfigurationPanel": {
+    "estimateGeometry": "估計幾何結構",
+    "importFromUAV": "從 UAV 匯入"
   },
   "MissionInfoLayer": {
     "settings": {
@@ -119,6 +155,10 @@
         "label": "電池",
         "shortLabel": "電池"
       },
+      "details": {
+        "label": "詳細資料",
+        "shortLabel": "詳細資料"
+      },
       "gps": {
         "label": "GPS 定位",
         "shortLabel": "GPS 定位"
@@ -127,9 +167,24 @@
         "label": "航向",
         "shortLabel": "航向"
       },
+      "id": {
+        "label": "UAV ID",
+        "shortLabel": "ID"
+      },
+      "light": {
+        "label": "LED 顏色"
+      },
+      "missionId": {
+        "label": "任務槽位 ID (sID)",
+        "shortLabel": "sID"
+      },
       "mode": {
         "label": "飛行模式",
         "shortLabel": "模式"
+      },
+      "position": {
+        "label": "位置",
+        "shortLabel": "位置"
       },
       "rssi": {
         "label": "訊號強度（RSSI）",
@@ -140,6 +195,9 @@
         "shortLabel": "狀態"
       }
     },
+    "columnsChip": "欄位",
+    "dragToReorder": "拖曳以重新排序",
+    "resetColumns": "重設為預設值",
     "spareUAVs": "備用 UAV"
   },
   "UAVOpButtonGrp": {
@@ -472,7 +530,29 @@
   },
   "header": {
     "distanceSummary": "與起點的最大和最小距離",
-    "velocitySummary": "最大水平與垂直速度"
+    "editor": {
+      "add": "新增小工具或分隔線",
+      "customize": "自訂標題列",
+      "done": "完成編輯",
+      "remove": "移除",
+      "reset": "重設為預設版面",
+      "separator": "分隔線",
+      "visibility": {
+        "indoor": "在室內環境中顯示",
+        "outdoor": "在室外環境中顯示"
+      }
+    },
+    "velocitySummary": "最大水平與垂直速度",
+    "widgets": {
+      "alertButton": "警示",
+      "altitudeSummary": "高度摘要",
+      "appSettingsButton": "偏好設定",
+      "authenticationButton": "驗證",
+      "batteryStatus": "電池狀態",
+      "broadcastButton": "廣播模式",
+      "connectionStatus": "連線狀態",
+      "distanceSummary": "距離摘要"
+    }
   },
   "help": "說明",
   "indoorEnvironmentEditor": {
