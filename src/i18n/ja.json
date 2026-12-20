@@ -167,9 +167,24 @@
         "label": "機首方位",
         "shortLabel": "方位"
       },
+      "id": {
+        "label": "UAV ID",
+        "shortLabel": "ID"
+      },
+      "light": {
+        "label": "LED の色"
+      },
+      "missionId": {
+        "label": "ミッションスロット ID (sID)",
+        "shortLabel": "sID"
+      },
       "mode": {
         "label": "フライトモード",
         "shortLabel": "モード"
+      },
+      "position": {
+        "label": "位置",
+        "shortLabel": "位置"
       },
       "rssi": {
         "label": "信号強度（RSSI）",
@@ -180,6 +195,9 @@
         "shortLabel": "ステータス"
       }
     },
+    "columnsChip": "列",
+    "dragToReorder": "ドラッグして並べ替え",
+    "resetColumns": "デフォルトに戻す",
     "spareUAVs": "予備のUAV"
   },
   "UAVOpButtonGrp": {
@@ -513,7 +531,22 @@
   },
   "header": {
     "distanceSummary": "ホーム地点からの最大最小距離",
-    "velocitySummary": "最大水平垂直速度"
+    "editor": {
+      "add": "ウィジェットまたは区切り線を追加",
+      "customize": "ヘッダーのカスタマイズ",
+      "done": "編集を終了",
+      "remove": "削除",
+      "reset": "デフォルトレイアウトに戻す",
+      "separator": "区切り線",
+      "visibility": {
+        "indoor": "屋内コンテキストで表示",
+        "outdoor": "屋外コンテキストで表示"
+      }
+    },
+    "velocitySummary": "最大水平垂直速度",
+    "widgets": {
+      "alertButton": "アラート"
+    }
   },
   "help": "ヘルプ",
   "indoorEnvironmentEditor": {
