@@ -556,7 +556,39 @@
       "helpButton": "說明",
       "lpsStatus": "本地定位狀態",
       "rtkStatus": "RTK 狀態",
-      "safetyButton": "安全設定"
+      "safetyButton": "安全設定",
+      "selectionGroups": "選取群組",
+      "serverConnectionSettings": "伺服器連線",
+      "sessionExpiry": "工作階段到期",
+      "toolboxButton": "工具箱",
+      "uavStatusSummary": "UAV 狀態摘要",
+      "velocitySummary": "速度摘要",
+      "weather": "天氣",
+      "windSummary": "風況摘要"
+    },
+    "windSummary": {
+      "compass": {
+        "E": "東",
+        "ENE": "東北東",
+        "ESE": "東南東",
+        "N": "北",
+        "NE": "東北",
+        "NNE": "北北東",
+        "NNW": "北北西",
+        "NW": "西北",
+        "S": "南",
+        "SE": "東南",
+        "SSE": "南南東",
+        "SSW": "南南西",
+        "SW": "西南",
+        "W": "西",
+        "WNW": "西北西",
+        "WSW": "西南西"
+      },
+      "description": "顯示最大與平均風速",
+      "direction": "風向: {{direction}}° ({{compass}})",
+      "estimatedBy_other": "由 {{count}} 架無人機估計",
+      "noEstimate": "沒有無人機回報風速估計值"
     }
   },
   "help": "說明",
@@ -593,7 +625,10 @@
     "allOn": "全部開啟"
   },
   "map": {
-    "resetRotation": "重設旋轉"
+    "lock": "鎖定地圖",
+    "lockedRemovalWarning": "地圖已鎖定；請解除鎖定後再刪除選取的圖徵。",
+    "resetRotation": "重設旋轉",
+    "unlock": "解除地圖鎖定"
   },
   "mapCachingDialog": {
     "offlineMaps": "離線地圖"
@@ -626,6 +661,9 @@
     "moreMappingTools": "更多地圖工具",
     "showEmptyMissionSlots": "顯示空白任務槽位",
     "swapDrones": "交換無人機…"
+  },
+  "mappingEditorIndicator": {
+    "editingEnabled": "對應編輯已啟用"
   },
   "mappingEditorToolbar": {
     "assignSpares": "指派備用機",
@@ -1054,6 +1092,7 @@
       "enableExperimentalFeatures": "啟用實驗性功能（進階）",
       "experimentalFeaturesWarning": "實驗性功能的測試程度不如一般功能完整。",
       "flatEarthCoordinateSystem": "平面地球座標系統",
+      "header": "標題列",
       "hideInactiveSegmentsOnDarkLCD": "在深色模式 LCD 時鐘上增強對比度",
       "language": "語言",
       "mapOrigin": "地圖原點",
@@ -1114,7 +1153,10 @@
       "missionSetupDescription": "在多無人機任務前使用，以檢查每台無人機是否已準備就緒。",
       "operationSettings": "操作",
       "uavOperationConfirmations": "UAV 操作確認",
-      "warn": "對未見無人機至少多久發出警示"
+      "warn": "對未見無人機至少多久發出警示",
+      "windSpeedErrorThreshold": "風速錯誤閾值",
+      "windSpeedWarningThreshold": "風速警告閾值",
+      "windSummary": "風況摘要"
     }
   },
   "show": {
