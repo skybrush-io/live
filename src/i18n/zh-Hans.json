@@ -119,17 +119,36 @@
         "label": "电池",
         "shortLabel": "电池"
       },
+      "details": {
+        "label": "详情",
+        "shortLabel": "详情"
+      },
       "gps": {
-        "label": "GPS 定位",
-        "shortLabel": "GPS 定位"
+        "label": "GPS",
+        "shortLabel": "GPS"
       },
       "heading": {
         "label": "航向",
         "shortLabel": "航向"
       },
+      "id": {
+        "label": "无人机 ID",
+        "shortLabel": "ID"
+      },
+      "light": {
+        "label": "LED 颜色"
+      },
+      "missionId": {
+        "label": "任务槽位 ID（sID）",
+        "shortLabel": "舞步ID"
+      },
       "mode": {
         "label": "飞行模式",
         "shortLabel": "模式"
+      },
+      "position": {
+        "label": "位置",
+        "shortLabel": "位置"
       },
       "rssi": {
         "label": "信号强度（RSSI）",
@@ -140,6 +159,7 @@
         "shortLabel": "状态"
       }
     },
+    "columnsChip": "列",
     "spareUAVs": "备用无人机"
   },
   "UAVOpButtonGrp": {
@@ -473,7 +493,65 @@
   },
   "header": {
     "distanceSummary": "距初始位置的最大和最小距离",
-    "velocitySummary": "最大水平和垂直速度"
+    "editor": {
+      "add": "添加控件或分隔符",
+      "customize": "自定义标题栏",
+      "done": "完成编辑",
+      "remove": "移除",
+      "reset": "重置为默认布局",
+      "separator": "分隔符",
+      "visibility": {
+        "indoor": "室内环境下可见",
+        "outdoor": "室外环境下可见"
+      }
+    },
+    "velocitySummary": "最大水平和垂直速度",
+    "widgets": {
+      "alertButton": "警报",
+      "altitudeSummary": "高度摘要",
+      "appSettingsButton": "偏好设置",
+      "authenticationButton": "身份验证",
+      "batteryStatus": "电池状态",
+      "broadcastButton": "广播模式",
+      "connectionStatus": "连接状态",
+      "distanceSummary": "距离摘要",
+      "fullScreenButton": "全屏",
+      "helpButton": "帮助",
+      "rtkStatus": "RTK 状态",
+      "safetyButton": "安全设置",
+      "selectionGroups": "选择组",
+      "serverConnectionSettings": "服务器连接",
+      "sessionExpiry": "会话过期",
+      "toolboxButton": "工具箱",
+      "uavStatusSummary": "无人机状态摘要",
+      "velocitySummary": "速度摘要",
+      "weather": "天气",
+      "windSummary": "风况摘要"
+    },
+    "windSummary": {
+      "compass": {
+        "E": "东",
+        "ENE": "东东北",
+        "ESE": "东东南",
+        "N": "北",
+        "NE": "东北",
+        "NNE": "北东北",
+        "NNW": "北西北",
+        "NW": "西北",
+        "S": "南",
+        "SE": "东南",
+        "SSE": "南东南",
+        "SSW": "南西南",
+        "SW": "西南",
+        "W": "西",
+        "WNW": "西西北",
+        "WSW": "西西南"
+      },
+      "description": "显示最大和平均风速",
+      "direction": "风向：{{direction}}°（{{compass}}）",
+      "estimatedBy_other": "由 {{count}} 架无人机估算",
+      "noEstimate": "没有无人机报告风速估算"
+    }
   },
   "help": "帮助",
   "indoorEnvironmentEditor": {
@@ -509,7 +587,10 @@
     "allOn": "全部开启"
   },
   "map": {
-    "resetRotation": "重置旋转"
+    "lock": "锁定地图",
+    "lockedRemovalWarning": "地图已锁定；请解锁后再删除所选要素。",
+    "resetRotation": "重置旋转",
+    "unlock": "解锁地图"
   },
   "mapCachingDialog": {
     "offlineMaps": "离线地图"
@@ -542,6 +623,9 @@
     "moreMappingTools": "更多地图工具",
     "showEmptyMissionSlots": "显示空的任务槽位",
     "swapDrones": "交换无人机…"
+  },
+  "mappingEditorIndicator": {
+    "editingEnabled": "映射编辑已启用"
   },
   "mappingEditorToolbar": {
     "assignSpares": "分配备用无人机",
@@ -970,6 +1054,7 @@
       "enableExperimentalFeatures": "启用实验性功能（高级）",
       "experimentalFeaturesWarning": "实验性功能尚未经过与系统其他功能同等程度的测试。使用风险由您自行承担。",
       "flatEarthCoordinateSystem": "地平坐标系",
+      "header": "标题栏",
       "hideInactiveSegmentsOnDarkLCD": "增强暗模式LCD时钟的对比度",
       "language": "语言",
       "mapOrigin": "地图原点",
@@ -1030,7 +1115,10 @@
       "missionSetupDescription": "在多机任务之前使用，用来检查每架无人机是否处于预定的起飞位置并且朝向正确的方向。",
       "operationSettings": "操作",
       "uavOperationConfirmations": "无人机操作确认项",
-      "warn": "警告一段时间（至少）内未出现的无人机"
+      "warn": "警告一段时间（至少）内未出现的无人机",
+      "windSpeedErrorThreshold": "风速错误阈值",
+      "windSpeedWarningThreshold": "风速警告阈值",
+      "windSummary": "风况摘要"
     }
   },
   "show": {
