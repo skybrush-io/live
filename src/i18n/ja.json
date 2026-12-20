@@ -545,7 +545,17 @@
     },
     "velocitySummary": "最大水平垂直速度",
     "widgets": {
-      "alertButton": "アラート"
+      "alertButton": "アラート",
+      "altitudeSummary": "高度の概要",
+      "appSettingsButton": "環境設定",
+      "authenticationButton": "認証",
+      "batteryStatus": "バッテリー状態",
+      "broadcastButton": "ブロードキャストモード",
+      "connectionStatus": "接続状態",
+      "distanceSummary": "距離の概要",
+      "fullScreenButton": "全画面表示",
+      "helpButton": "ヘルプ",
+      "lpsStatus": "ローカル測位状態"
     }
   },
   "help": "ヘルプ",
