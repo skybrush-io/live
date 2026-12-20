@@ -551,7 +551,12 @@
       "batteryStatus": "電池狀態",
       "broadcastButton": "廣播模式",
       "connectionStatus": "連線狀態",
-      "distanceSummary": "距離摘要"
+      "distanceSummary": "距離摘要",
+      "fullScreenButton": "全螢幕",
+      "helpButton": "說明",
+      "lpsStatus": "本地定位狀態",
+      "rtkStatus": "RTK 狀態",
+      "safetyButton": "安全設定"
     }
   },
   "help": "說明",
