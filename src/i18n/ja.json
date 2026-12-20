@@ -30,6 +30,18 @@
     "navigationFailed": "ナビゲーションに失敗しました。ファイルが正しく読み込まれていない可能性があります",
     "selectImage": "画像を選択してください！"
   },
+  "LPSAnchorTable": {
+    "id": "ID",
+    "noAnchors": "この測位システムのアンカーは不明です。"
+  },
+  "LPSConfigurationFileButtons": {
+    "invalidFile": "ファイルに有効な設定が含まれていません。",
+    "load": "ファイルから設定を読み込む",
+    "loadFailed": "設定の読み込みに失敗しました: \n{{error}}",
+    "loadSucceeded": "設定を読み込みました",
+    "save": "設定をファイルに保存",
+    "saveFailed": "設定の保存に失敗しました: \n{{error}}"
+  },
   "LicenseInfoDialog": {
     "title": "ライセンス情報"
   },
