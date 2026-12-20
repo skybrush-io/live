@@ -30,6 +30,29 @@
     "navigationFailed": "导航失败，文件可能未能正确加载",
     "selectImage": "请选择一张图片！"
   },
+  "LPSAnchorTable": {
+    "id": "ID",
+    "noAnchors": "该定位系统的锚点未知。"
+  },
+  "LPSConfigurationFileButtons": {
+    "invalidFile": "文件不包含有效的配置。",
+    "load": "从文件加载配置",
+    "loadFailed": "配置加载失败: {{error}}",
+    "loadSucceeded": "配置已加载",
+    "save": "将配置保存到文件",
+    "saveFailed": "配置保存失败: {{error}}"
+  },
+  "LPSConfigurationPanel": {
+    "unsupported": "无法通过 Skybrush Live 配置该定位系统。"
+  },
+  "LPSSelector": {
+    "label": "本地定位系统",
+    "noSystems": "服务器上没有本地定位系统",
+    "notConnected": "未连接到服务器"
+  },
+  "LPSSetupDialog": {
+    "title": "本地定位系统"
+  },
   "LicenseInfoDialog": {
     "title": "许可证信息"
   },
@@ -42,6 +65,19 @@
     "neverExpires": "此许可证永不失效",
     "noLicenseActivated": "未激活许可证",
     "tryAgain": "再试一次"
+  },
+  "LighthouseCalibrationStatus": {
+    "failed": "标定失败",
+    "idle": "没有正在进行的标定",
+    "largestChange": "最大变化: {{distance}} m，{{angle}}°。",
+    "notConverged": "估计未收敛。",
+    "reviewSummary": "残差: {{error}}，{{samples}} 个样本。",
+    "running": "标定中…",
+    "success": "标定完成"
+  },
+  "LighthouseConfigurationPanel": {
+    "estimateGeometry": "估计几何结构",
+    "importFromUAV": "从 UAV 导入"
   },
   "MissionInfoLayer": {
     "settings": {
@@ -160,6 +196,8 @@
       }
     },
     "columnsChip": "列",
+    "dragToReorder": "拖动以重新排序",
+    "resetColumns": "重置为默认",
     "spareUAVs": "备用无人机"
   },
   "UAVOpButtonGrp": {
@@ -517,6 +555,7 @@
       "distanceSummary": "距离摘要",
       "fullScreenButton": "全屏",
       "helpButton": "帮助",
+      "lpsStatus": "本地定位状态",
       "rtkStatus": "RTK 状态",
       "safetyButton": "安全设置",
       "selectionGroups": "选择组",
