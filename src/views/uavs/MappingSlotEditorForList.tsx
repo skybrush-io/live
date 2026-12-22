@@ -14,22 +14,29 @@ import type { MissionMappingEditorContinuation } from '~/features/mission/utils'
 import { shouldOptimizeUIForTouch } from '~/features/settings/selectors';
 import type { RootState } from '~/store/reducers';
 
-const INPUT_WIDTH = 40;
-const WIDTH = INPUT_WIDTH * 2 + 4;
+import { DEFAULT_CELL_PADDING, ID_COLUMN_CONTENT_WIDTH } from './columns';
+
+/** Width of the border of the editor, in pixels */
+const BORDER_WIDTH = 1;
 
 const useStyles = makeStyles((theme) => ({
+  // The editor covers the ID and sID cells of the row. The font is the same
+  // as in the row to make `ch` units match the width of the cells.
   root: {
     position: 'absolute',
 
     boxSizing: 'border-box',
-    width: WIDTH,
-    left: 5,
+    fontFamily: monospacedFont,
+    fontSize: 'small',
+    // Same as the left padding of the rows in DroneListItem
+    left: theme.spacing(0.5),
+    width: `calc(2 * (${ID_COLUMN_CONTENT_WIDTH} + ${2 * DEFAULT_CELL_PADDING}px))`,
     top: -5,
     bottom: -6,
     zIndex: 1000,
 
     backgroundColor: 'rgba(0, 0, 0, 0.16)',
-    border: '1px solid rgba(0, 0, 0, 0.5)',
+    border: `${BORDER_WIDTH}px solid rgba(0, 0, 0, 0.5)`,
     borderRadius: theme.spacing(0.5),
     boxShadow: `0 0 4px 2px rgba(0, 0, 0, 0.3)`,
 
@@ -43,8 +50,10 @@ const useStyles = makeStyles((theme) => ({
     padding: 0,
     position: 'absolute',
     top: '50%',
-    left: -3,
-    width: INPUT_WIDTH,
+    // Aligns the input with the content of the ID cell. The offset is
+    // relative to the inner edge of the border.
+    left: DEFAULT_CELL_PADDING - BORDER_WIDTH,
+    width: ID_COLUMN_CONTENT_WIDTH,
     transform: 'translateY(-50%)',
 
     '& input': {

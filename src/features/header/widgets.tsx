@@ -2,26 +2,63 @@ import config from 'config';
 
 import type React from 'react';
 
-import AlertButton from '~/components/header/AlertButton';
-import AppSettingsButton from '~/components/header/AppSettingsButton';
-import AuthenticationButton from '~/components/header/AuthenticationButton';
-import BroadcastButton from '~/components/header/BroadcastButton';
-import ConnectionStatusButton from '~/components/header/ConnectionStatusButton';
-import FullScreenButton from '~/components/header/FullScreenButton';
-import HelpButton from '~/components/header/HelpButton';
-import SafetyButton from '~/components/header/SafetyButton';
-import ServerConnectionSettingsButton from '~/components/header/ServerConnectionSettingsButton';
+import Timer from '@mui/icons-material/Timer';
+import type { SvgIconProps } from '@mui/material/SvgIcon';
+
+import AlertButton, { AlertIcon } from '~/components/header/AlertButton';
+import AppSettingsButton, {
+  SettingsIcon,
+} from '~/components/header/AppSettingsButton';
+import AuthenticationButton, {
+  AuthenticationIcon,
+} from '~/components/header/AuthenticationButton';
+import BroadcastButton, {
+  BroadcastIcon,
+} from '~/components/header/BroadcastButton';
+import ConnectionStatusButton, {
+  ConnectionIcon,
+} from '~/components/header/ConnectionStatusButton';
+import FullScreenButton, {
+  FullscreenIcon,
+} from '~/components/header/FullScreenButton';
+import HelpButton, { HelpIcon } from '~/components/header/HelpButton';
+import SafetyButton, { SafetyIcon } from '~/components/header/SafetyButton';
+import ServerConnectionSettingsButton, {
+  ServerConnectionIcon,
+} from '~/components/header/ServerConnectionSettingsButton';
 import SessionExpiryBox from '~/components/header/SessionExpiryBox';
-import ToolboxButton from '~/components/header/ToolboxButton';
-import UAVStatusSummary from '~/components/uavs/UAVStatusSummary';
-import RTKStatusHeaderButton from '~/features/rtk/RTKStatusHeaderButton';
-import SelectionGroupsHeaderButton from '~/features/selection/SelectionGroupsHeaderButton';
+import ToolboxButton, { ToolboxIcon } from '~/components/header/ToolboxButton';
+import UAVStatusSummary, {
+  TotalIcon,
+} from '~/components/uavs/UAVStatusSummary';
+import LPSStatusHeaderButton, {
+  LPSIcon,
+} from '~/features/lps/LPSStatusHeaderButton';
+import RTKStatusHeaderButton, {
+  RTKIcon,
+} from '~/features/rtk/RTKStatusHeaderButton';
+import SelectionGroupsHeaderButton, {
+  SelectionGroupsIcon,
+} from '~/features/selection/SelectionGroupsHeaderButton';
 import { BROADCAST_MODE_TIMEOUT_LENGTH } from '~/features/settings/constants';
-import AltitudeSummaryHeaderButton from '~/features/uavs/AltitudeSummaryHeaderButton';
-import BatteryStatusHeaderButton from '~/features/uavs/BatteryStatusHeaderButton';
-import DistanceSummaryHeaderButton from '~/features/uavs/DistanceSummaryHeaderButton';
-import VelocitySummaryHeaderButton from '~/features/uavs/VelocitySummaryHeaderButton';
-import WeatherHeaderButton from '~/features/weather/WeatherHeaderButton';
+import AltitudeSummaryHeaderButton, {
+  AltitudeIcon,
+} from '~/features/uavs/AltitudeSummaryHeaderButton';
+import BatteryStatusHeaderButton, {
+  BatteryIcon,
+} from '~/features/uavs/BatteryStatusHeaderButton';
+import DistanceSummaryHeaderButton, {
+  DistanceIcon,
+} from '~/features/uavs/DistanceSummaryHeaderButton';
+import VelocitySummaryHeaderButton, {
+  VelocityIcon,
+} from '~/features/uavs/VelocitySummaryHeaderButton';
+import WindSummaryHeaderButton, {
+  WindIcon,
+} from '~/features/uavs/WindSummaryHeaderButton';
+import WeatherHeaderButton, {
+  WeatherIcon,
+} from '~/features/weather/WeatherHeaderButton';
 import { hasFeature, hasTimeLimitedSession } from '~/utils/configuration';
 
 import { HeaderDisplayContext, type HeaderItemVisibility } from './types';
@@ -45,6 +82,9 @@ export type HeaderWidget = {
    */
   essential?: boolean;
 
+  /** Icon to be shown in the widget selection list during customization. */
+  icon: React.ComponentType<SvgIconProps>;
+
   /** Translation key of the human-readable name of the widget. */
   labelKey: string;
 };
@@ -59,66 +99,91 @@ const OUTDOOR_ONLY: Readonly<HeaderItemVisibility> = {
   [HeaderDisplayContext.INDOOR]: false,
 };
 
+const INDOOR_ONLY: Readonly<HeaderItemVisibility> = {
+  [HeaderDisplayContext.OUTDOOR]: false,
+  [HeaderDisplayContext.INDOOR]: true,
+};
+
 /**
  * Registry of all the widgets that may appear in the header, keyed by their IDs.
  */
 export const HEADER_WIDGETS: Record<string, HeaderWidget> = {
   'alert-button': {
     component: AlertButton,
+    icon: AlertIcon,
     labelKey: 'header.widgets.alertButton',
   },
   'altitude-summary-header-button': {
     component: AltitudeSummaryHeaderButton,
+    icon: AltitudeIcon,
     labelKey: 'header.widgets.altitudeSummary',
   },
   'app-settings-button': {
     component: AppSettingsButton,
+    icon: SettingsIcon,
     labelKey: 'header.widgets.appSettingsButton',
     essential: true,
   },
   'authentication-button': {
     component: AuthenticationButton,
+    icon: AuthenticationIcon,
     labelKey: 'header.widgets.authenticationButton',
   },
   'battery-status-header-button': {
     component: BatteryStatusHeaderButton,
+    icon: BatteryIcon,
     labelKey: 'header.widgets.batteryStatus',
   },
   'broadcast-button': {
     component: () => (
       <BroadcastButton timeoutLength={BROADCAST_MODE_TIMEOUT_LENGTH} />
     ),
+    icon: BroadcastIcon,
     labelKey: 'header.widgets.broadcastButton',
   },
   'connection-status-button': {
     component: ConnectionStatusButton,
+    icon: ConnectionIcon,
     labelKey: 'header.widgets.connectionStatus',
   },
   'distance-summary-header-button': {
     component: DistanceSummaryHeaderButton,
+    icon: DistanceIcon,
     labelKey: 'header.widgets.distanceSummary',
   },
   'full-screen-button': {
     component: FullScreenButton,
+    icon: FullscreenIcon,
     labelKey: 'header.widgets.fullScreenButton',
   },
   'groups-button': {
     component: SelectionGroupsHeaderButton,
+    icon: SelectionGroupsIcon,
     labelKey: 'header.widgets.selectionGroups',
   },
   'help-button': {
     component: HelpButton,
     available: Boolean(config.urls.help),
+    icon: HelpIcon,
     labelKey: 'header.widgets.helpButton',
+  },
+  'lps-status-header-button': {
+    component: LPSStatusHeaderButton,
+    available: hasFeature('toolboxMenu'),
+    icon: LPSIcon,
+    labelKey: 'header.widgets.lpsStatus',
+    defaultVisibility: INDOOR_ONLY,
   },
   'rtk-status-header-button': {
     component: RTKStatusHeaderButton,
     available: hasFeature('toolboxMenu'),
+    icon: RTKIcon,
     labelKey: 'header.widgets.rtkStatus',
     defaultVisibility: OUTDOOR_ONLY,
   },
   'safety-button': {
     component: SafetyButton,
+    icon: SafetyIcon,
     labelKey: 'header.widgets.safetyButton',
   },
   'server-connection-settings-button': {
@@ -127,30 +192,42 @@ export const HEADER_WIDGETS: Record<string, HeaderWidget> = {
         hideTooltip={Boolean(config.optimizeUIForTouch.default)}
       />
     ),
+    icon: ServerConnectionIcon,
     labelKey: 'header.widgets.serverConnectionSettings',
   },
   'session-expiry-box': {
     available: hasTimeLimitedSession,
     component: SessionExpiryBox,
+    icon: Timer,
     labelKey: 'header.widgets.sessionExpiry',
   },
   'toolbox-button': {
     component: ToolboxButton,
     available: hasFeature('toolboxMenu'),
+    icon: ToolboxIcon,
     labelKey: 'header.widgets.toolboxButton',
     essential: true,
   },
   'uav-status-summary': {
     component: UAVStatusSummary,
+    icon: TotalIcon,
     labelKey: 'header.widgets.uavStatusSummary',
   },
   'velocity-summary-header-button': {
     component: VelocitySummaryHeaderButton,
+    icon: VelocityIcon,
     labelKey: 'header.widgets.velocitySummary',
   },
   'weather-header-button': {
     component: WeatherHeaderButton,
+    icon: WeatherIcon,
     labelKey: 'header.widgets.weather',
+    defaultVisibility: OUTDOOR_ONLY,
+  },
+  'wind-summary-header-button': {
+    component: WindSummaryHeaderButton,
+    icon: WindIcon,
+    labelKey: 'header.widgets.windSummary',
     defaultVisibility: OUTDOOR_ONLY,
   },
 };

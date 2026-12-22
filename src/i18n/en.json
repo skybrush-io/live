@@ -32,6 +32,29 @@
     "navigationFailed": "Navigation failed, file might not be loaded properly",
     "selectImage": "Please select an image!"
   },
+  "LPSAnchorTable": {
+    "id": "ID",
+    "noAnchors": "No anchors are known for this positioning system."
+  },
+  "LPSConfigurationFileButtons": {
+    "invalidFile": "The file does not contain a valid configuration.",
+    "load": "Load configuration from file",
+    "loadFailed": "Failed to load the configuration: {{error}}",
+    "loadSucceeded": "Configuration loaded",
+    "save": "Save configuration to file",
+    "saveFailed": "Failed to save the configuration: {{error}}"
+  },
+  "LPSConfigurationPanel": {
+    "unsupported": "This positioning system cannot be configured from Skybrush Live."
+  },
+  "LPSSelector": {
+    "label": "Local positioning system",
+    "noSystems": "No local positioning systems on the server",
+    "notConnected": "Not connected to the server"
+  },
+  "LPSSetupDialog": {
+    "title": "Local positioning system"
+  },
   "LicenseInfoDialog": {
     "title": "License information"
   },
@@ -44,6 +67,19 @@
     "neverExpires": "This license never expires",
     "noLicenseActivated": "No license activated",
     "tryAgain": "Try again"
+  },
+  "LighthouseCalibrationStatus": {
+    "failed": "Calibration failed",
+    "idle": "No calibration in progress",
+    "largestChange": "Largest change: {{distance}} m, {{angle}}°.",
+    "notConverged": "The estimation did not converge.",
+    "reviewSummary": "Residual error: {{error}}, {{samples}} samples.",
+    "running": "Calibrating…",
+    "success": "Calibration finished"
+  },
+  "LighthouseConfigurationPanel": {
+    "estimateGeometry": "Estimate geometry",
+    "importFromUAV": "Import from UAV"
   },
   "MissionInfoLayer": {
     "settings": {
@@ -104,6 +140,66 @@
   "UAVList": {
     "allUAVs": "All UAVs",
     "assignedUAVs": "Assigned UAVs",
+    "columns": {
+      "agl": {
+        "label": "Altitude above ground",
+        "shortLabel": "AGL"
+      },
+      "ahl": {
+        "label": "Altitude above home",
+        "shortLabel": "AHL"
+      },
+      "amsl": {
+        "label": "Altitude (MSL)",
+        "shortLabel": "AMSL"
+      },
+      "battery": {
+        "label": "Battery",
+        "shortLabel": "Battery"
+      },
+      "details": {
+        "label": "Details",
+        "shortLabel": "Details"
+      },
+      "gps": {
+        "label": "GPS fix",
+        "shortLabel": "GPS"
+      },
+      "heading": {
+        "label": "Heading",
+        "shortLabel": "Hdg"
+      },
+      "id": {
+        "label": "UAV ID",
+        "shortLabel": "ID"
+      },
+      "light": {
+        "label": "LED color"
+      },
+      "missionId": {
+        "label": "Mission slot ID (sID)",
+        "shortLabel": "sID"
+      },
+      "mode": {
+        "label": "Flight mode",
+        "shortLabel": "Mode"
+      },
+      "position": {
+        "label": "Position",
+        "shortLabel": "Position"
+      },
+      "rssi": {
+        "label": "Signal strength (RSSI)",
+        "shortLabel": "RSSI"
+      },
+      "status": {
+        "label": "Status",
+        "shortLabel": "Status"
+      }
+    },
+    "columnsChip": "Columns",
+    "dragToReorder": "Drag to reorder",
+    "resetColumns": "Reset to default",
     "spareUAVs": "Spare UAVs"
   },
   "UAVOpButtonGrp": {
@@ -164,7 +260,7 @@
   "batteryStatusHeaderButton": "Showing average and minimum charge levels.",
   "bearingCalculator": {
     "addAtLeastTwoItems": "Add at least two items to calculate the bearing and distance between them",
-    "bearing": ", bearing: ",
+    "bearing": ", bearing:",
     "finalBearing": ", final bearing: ",
     "initialBearing": ", initial bearing: ",
     "selectTwoItems": "Select exactly two items to calculate the bearing and distance between them"
@@ -462,6 +558,7 @@
       "distanceSummary": "Distance summary",
       "fullScreenButton": "Full screen",
       "helpButton": "Help",
+      "lpsStatus": "Local positioning status",
       "rtkStatus": "RTK status",
       "safetyButton": "Safety settings",
       "selectionGroups": "Selection groups",
@@ -470,7 +567,33 @@
       "toolboxButton": "Toolbox",
       "uavStatusSummary": "UAV status summary",
       "velocitySummary": "Velocity summary",
-      "weather": "Weather"
+      "weather": "Weather",
+      "windSummary": "Wind summary"
+    },
+    "windSummary": {
+      "compass": {
+        "E": "E",
+        "ENE": "ENE",
+        "ESE": "ESE",
+        "N": "N",
+        "NE": "NE",
+        "NNE": "NNE",
+        "NNW": "NNW",
+        "NW": "NW",
+        "S": "S",
+        "SE": "SE",
+        "SSE": "SSE",
+        "SSW": "SSW",
+        "SW": "SW",
+        "W": "W",
+        "WNW": "WNW",
+        "WSW": "WSW"
+      },
+      "description": "Showing maximum and average wind speed",
+      "direction": "Wind direction: {{direction}}° ({{compass}})",
+      "estimatedBy_one": "Estimated by {{count}} drone",
+      "estimatedBy_other": "Estimated by {{count}} drones",
+      "noEstimate": "No drone reports a wind estimate"
     }
   },
   "help": "Help",
@@ -1042,7 +1165,10 @@
       "missionSetupDescription": "Used before multi-drone missions to check whether each drone is at its prescribed takeoff position and is facing the right direction.",
       "operationSettings": "Operations",
       "uavOperationConfirmations": "UAV operation confirmations",
-      "warn": "Warn about drones not seen for at least"
+      "warn": "Warn about drones not seen for at least",
+      "windSpeedErrorThreshold": "Wind speed error threshold",
+      "windSpeedWarningThreshold": "Wind speed warning threshold",
+      "windSummary": "Wind summary"
     }
   },
   "show": {
@@ -1075,7 +1201,6 @@
     "manualPreflightChecks": "Manual preflight checks",
     "noFileLoaded": "No show file loaded",
     "onboardPreflightChecks": "Onboard preflight checks",
-    "resetPreflightChecklist": "Reset checklist",
     "outdoor": {
       "invalidAltitudeReference": "Outdoor, invalid altitude reference",
       "relativeToAMSL": "Outdoor, relative to {{altitude}}m AMSL",
@@ -1084,6 +1209,7 @@
     },
     "placementAccuracy": "Placement accuracy ≤ {{distance}}",
     "reload": "Reload show",
+    "resetPreflightChecklist": "Reset checklist",
     "resume": {
       "confirmation": {
         "message": "Are you sure you want to resume the show?",
@@ -1376,28 +1502,10 @@
     "ascending": "Ascending",
     "descending": "Descending",
     "label": {
-      "agl": "Altitude above ground",
-      "ahl": "Altitude above home",
-      "amsl": "Altitude (MSL)",
-      "battery": "Battery",
-      "default": "Default",
-      "flightMode": "Flight mode",
-      "gpsFix": "GPS fix",
-      "heading": "Heading",
-      "rssi": "Signal strength (RSSI)",
-      "status": "Status"
+      "default": "Default"
     },
     "shortLabel": {
-      "agl": "AGL",
-      "ahl": "AHL",
-      "amsl": "AMSL",
-      "battery": "Battery",
-      "default": "Default",
-      "flightMode": "Mode",
-      "gpsFix": "GPS fix",
-      "heading": "Heading",
-      "rssi": "RSSI",
-      "status": "Status"
+      "default": "Default"
     },
     "sortBy": "Sort by"
   },

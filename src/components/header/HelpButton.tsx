@@ -1,4 +1,4 @@
-import Help from '@mui/icons-material/HelpOutline';
+import HelpIcon from '@mui/icons-material/HelpOutline';
 import { GenericHeaderButton } from '@skybrush/mui-components';
 import { Translation } from 'react-i18next';
 
@@ -12,10 +12,12 @@ const HelpButton = () => (
         onClick={showHelp}
         disabled={!isHelpAvailable}
       >
-        <Help />
+        <HelpIcon />
       </GenericHeaderButton>
     )}
   </Translation>
 );
+
+export { HelpIcon };
 
 export default HelpButton;

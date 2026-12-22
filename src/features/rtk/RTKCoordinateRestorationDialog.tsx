@@ -1,4 +1,4 @@
-import formatDate from 'date-fns/format';
+import { format as formatDate } from 'date-fns';
 import { useTranslation } from 'react-i18next';
 import { connect } from 'react-redux';
 

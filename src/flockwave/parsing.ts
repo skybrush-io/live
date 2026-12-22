@@ -54,6 +54,8 @@ const MULTI_OBJECT_ASYNC_OPERATIONS: Record<string, boolean> = {
   'UAV-TEST': true,
   'UAV-VER': true,
   'UAV-WAKEUP': true,
+  'X-LPS-CALIB': true,
+  'X-LPS-CFG': true,
 };
 
 const SINGLE_OBJECT_ASYNC_OPERATIONS: Record<string, boolean> = {

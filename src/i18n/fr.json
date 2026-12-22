@@ -106,6 +106,44 @@
   "UAVList": {
     "allUAVs": "Tous les UAV",
     "assignedUAVs": "UAVs assignés",
+    "columns": {
+      "agl": {
+        "label": "Altitude/Sol",
+        "shortLabel": "AGL"
+      },
+      "ahl": {
+        "label": "Altitude au dessus du point d'origine",
+        "shortLabel": "AHL"
+      },
+      "amsl": {
+        "label": "Altitude/Mer",
+        "shortLabel": "AMSL"
+      },
+      "battery": {
+        "label": "Batterie",
+        "shortLabel": "Batt"
+      },
+      "gps": {
+        "label": "GPS Fixe",
+        "shortLabel": "GPS"
+      },
+      "heading": {
+        "label": "Cap",
+        "shortLabel": "Cap"
+      },
+      "mode": {
+        "label": "Mode de vol",
+        "shortLabel": "Mode"
+      },
+      "rssi": {
+        "label": "Force du signal (RSSI)",
+        "shortLabel": "RSSI"
+      },
+      "status": {
+        "label": "Statuts",
+        "shortLabel": "Statuts"
+      }
+    },
     "spareUAVs": "UAVs de réserve"
   },
   "UAVOpButtonGrp": {
@@ -1309,28 +1347,10 @@
     "ascending": "Montant",
     "descending": "Descendant",
     "label": {
-      "agl": "Altitude/Sol",
-      "ahl": "Altitude au dessus du point d'origine",
-      "amsl": "Altitude/Mer",
-      "battery": "Batterie",
-      "default": "Défaut",
-      "flightMode": "Mode de vol",
-      "gpsFix": "GPS Fixe",
-      "heading": "Cap",
-      "rssi": "Force du signal (RSSI)",
-      "status": "Statuts"
+      "default": "Défaut"
     },
     "shortLabel": {
-      "agl": "AGL",
-      "ahl": "AHL",
-      "amsl": "AMSL",
-      "battery": "Batterie",
-      "default": "Défaut",
-      "flightMode": "Mode",
-      "gpsFix": "GPS Fixe",
-      "heading": "Cap",
-      "rssi": "RSSI",
-      "status": "Statuts"
+      "default": "Défaut"
     },
     "sortBy": "Trier par"
   },

@@ -1,4 +1,6 @@
-import type { TaskData, TaskKey, TaskState } from './types';
+import { Status } from '@skybrush/app-theme-mui';
+
+import type { TaskData, TaskKey, TaskState, TaskStatus } from './types';
 
 /**
  * Returns a string that uniquely identifies a task based on its type and the
@@ -18,3 +20,17 @@ export const getTaskKey = (data: TaskData): TaskKey =>
  */
 export const isTaskInProgress = (task?: TaskState): boolean =>
   task?.status === 'running' || task?.status === 'suspended';
+
+const semanticsForTaskStatuses: Record<TaskStatus, Status> = {
+  running: Status.NEXT,
+  suspended: Status.WARNING,
+  success: Status.SUCCESS,
+  error: Status.ERROR,
+};
+
+/**
+ * Returns the semantics of the given task status, for status lights and
+ * similar indicators.
+ */
+export const taskStatusToSemantics = (status: TaskStatus): Status =>
+  semanticsForTaskStatuses[status];

@@ -7,7 +7,7 @@ import {
   type CoordinateFormat,
   type UAVOperationConfirmationStyle,
 } from '~/model/settings';
-import { type UAVSortKey } from '~/model/sorting';
+import { type UAVDataItemId, type UAVSortKey } from '~/model/uav-columns';
 
 export enum AppSettingsDialogTab {
   API_KEYS = 'apiKeys',
@@ -73,6 +73,15 @@ export type SettingsState = {
 
     /** Filters applied to the UAV list */
     uavListFilters: UAVFilter[];
+
+    /**
+     * Order of the columns in the list layout of the UAV list, excluding the
+     * pinned columns; `undefined` if the user has not reordered the columns
+     */
+    uavListColumnOrder?: UAVDataItemId[];
+
+    /** Columns hidden by the user in the list layout of the UAV list */
+    uavListHiddenColumns: UAVDataItemId[];
 
     /** Layout of the UAV list: grid or list */
     uavListLayout: UAVListLayout;
@@ -225,6 +234,18 @@ export type SettingsState = {
      * Minimum distance allowed between two UAVs for outdoor shows, in meters.
      */
     minOutdoorTakeoffSpacing?: number;
+
+    /**
+     * Wind speed above which the wind summary in the header is shown with a
+     * warning, in m/s.
+     */
+    windSpeedWarningThreshold?: number;
+
+    /**
+     * Wind speed above which the wind summary in the header is shown with an
+     * error, in m/s.
+     */
+    windSpeedErrorThreshold?: number;
   };
 
   apiKeys: Record<string, string>;

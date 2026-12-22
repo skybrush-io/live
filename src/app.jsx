@@ -25,6 +25,7 @@ import AppHotkeys from './features/hotkeys/AppHotkeys';
 import HotkeyDialog from './features/hotkeys/HotkeyDialog';
 import PendingUAVIdOverlay from './features/hotkeys/PendingUAVIdOverlay';
 import LicenseInfoDialog from './features/license-info/LicenseInfoDialog';
+import LPSSetupDialog from './features/lps/LPSSetupDialog';
 import MapCachingDialog from './features/map-caching/MapCachingDialog';
 import CoordinateAveragingDialog from './features/measurement/CoordinateAveragingDialog';
 import MissionPlannerDialog from './features/mission/MissionPlannerDialog';
@@ -188,6 +189,7 @@ const App = ({ onFirstRender }) => (
       <FirmwareUpdateSetupDialog />
       <HotkeyDialog />
       <LicenseInfoDialog />
+      <LPSSetupDialog />
       <MapCachingDialog />
       <MissionPlannerDialog />
       <ParameterUploadSetupDialog />

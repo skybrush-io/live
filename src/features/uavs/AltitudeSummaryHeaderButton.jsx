@@ -1,4 +1,4 @@
-import Terrain from '@mui/icons-material/Terrain';
+import AltitudeIcon from '@mui/icons-material/Terrain';
 import isNil from 'lodash-es/isNil';
 import PropTypes from 'prop-types';
 import { useMemo } from 'react';
@@ -17,32 +17,7 @@ import {
 } from '~/model/settings';
 
 import { getActiveAndAwakeUAVIds, getUAVById } from './selectors';
-
-// `makeStyles` from @material-ui cannot be used, as `GenericHeaderButton`
-// doesn't merge its own classes with the provided `className` from outside.
-export const buttonStyle = {
-  justifyContent: 'space-between',
-  textAlign: 'right',
-  width: 95,
-};
-
-export const iconContainerStyle = {
-  width: 24,
-  marginTop: -10,
-
-  display: 'flex',
-  flexDirection: 'column',
-  alignItems: 'center',
-  gap: 4,
-};
-
-export const typeIndicatorStyle = {
-  fontSize: 11,
-  fontWeight: 'bold',
-  textTransform: 'uppercase',
-  textAlign: 'center',
-  userSelect: 'none',
-};
+import { buttonStyle, iconContainerStyle, typeIndicatorStyle } from './styles';
 
 /**
  * Mapping from altitude summary types to functions that take a UAV object and
@@ -147,7 +122,7 @@ const AltitudeSummaryHeaderButton = ({
       }
     >
       <div style={iconContainerStyle}>
-        <Terrain />
+        <AltitudeIcon />
         <div style={typeIndicatorStyle}>{type}</div>
       </div>
     </GenericHeaderButton>
@@ -159,6 +134,8 @@ AltitudeSummaryHeaderButton.propTypes = {
   onRequestTypeChange: PropTypes.func,
   type: PropTypes.oneOf(Object.values(AltitudeSummaryType)),
 };
+
+export { AltitudeIcon };
 
 export default connect(
   // mapStateToProps

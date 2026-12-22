@@ -1,5 +1,5 @@
-import NavigationFullscreen from '@mui/icons-material/Fullscreen';
-import NavigationFullscreenExit from '@mui/icons-material/FullscreenExit';
+import FullscreenIcon from '@mui/icons-material/Fullscreen';
+import FullscreenExitIcon from '@mui/icons-material/FullscreenExit';
 import { Translation } from 'react-i18next';
 import { useEvent, useUpdate } from 'react-use';
 import ScreenFull from 'screenfull';
@@ -22,7 +22,7 @@ const FullScreenButtonPresentation = ({ isFullscreen, ...rest }: Props) => (
         {...rest}
         tooltip={isFullscreen ? t('fullScreen.exit') : t('fullScreen.on')}
       >
-        {isFullscreen ? <NavigationFullscreenExit /> : <NavigationFullscreen />}
+        {isFullscreen ? <FullscreenExitIcon /> : <FullscreenIcon />}
       </GenericHeaderButton>
     )}
   </Translation>
@@ -42,5 +42,7 @@ const FullScreenButton = () => {
     />
   );
 };
+
+export { FullscreenIcon };
 
 export default FullScreenButton;

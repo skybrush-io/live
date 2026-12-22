@@ -1,6 +1,7 @@
 {
   "compilerOptions": {
     "baseUrl": "./src",
+    "ignoreDeprecations": "6.0",
     "jsx": "react",
     "module": "es6",
     "moduleResolution": "node",

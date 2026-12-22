@@ -25,6 +25,7 @@ import type { AppThunk, RootState } from '~/store/reducers';
 import { eventHasPlatformModifierKey, eventHasShiftKey } from '~/utils/events';
 
 import UAVStatusMiniListEntry from './UAVStatusMiniListEntry';
+import Box from '@mui/material/Box';
 
 type UAVStatusMiniListItem = {
   gone?: boolean;
@@ -132,7 +133,9 @@ const UAVStatusMiniList = listOf<UAVStatusMiniListItem, UAVStatusMiniListProps>(
     backgroundHint: (
       <Translation>
         {(t) => (
-          <BackgroundHint sx={{ p: 1 }} text={t('UAVStatus.noConnected')} />
+          <Box sx={{ px: 2, py: 1 }}>
+            <BackgroundHint text={t('UAVStatus.noConnected')} />
+          </Box>
         )}
       </Translation>
     ),

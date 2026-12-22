@@ -1,5 +1,4 @@
-import formatISO9075 from 'date-fns/formatISO9075';
-import fromUnixTime from 'date-fns/fromUnixTime';
+import { formatISO9075, fromUnixTime } from 'date-fns';
 import type { TFunction } from 'i18next';
 import isNil from 'lodash-es/isNil';
 import type { ReactNode } from 'react';

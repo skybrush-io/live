@@ -21,7 +21,9 @@ const AppSettingsButton = (props: Props) => {
   );
 };
 
-const ConnectedAppSettingsButton = connect(
+export { SettingsIcon };
+
+export default connect(
   // mapStateToProps
   null,
   // mapDispatchToProps
@@ -29,5 +31,3 @@ const ConnectedAppSettingsButton = connect(
     onClick: toggleAppSettingsDialog,
   }
 )(AppSettingsButton);
-
-export default ConnectedAppSettingsButton;

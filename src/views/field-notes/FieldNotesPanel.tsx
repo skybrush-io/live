@@ -4,7 +4,7 @@
 
 import Save from '@mui/icons-material/Save';
 import IconButton from '@mui/material/IconButton';
-import formatDate from 'date-fns/format';
+import { format as formatDate } from 'date-fns';
 import 'easymde/dist/easymde.min.css';
 import debounce from 'lodash-es/debounce';
 import { useCallback } from 'react';

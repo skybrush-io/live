@@ -1,4 +1,4 @@
-import Straighten from '@mui/icons-material/Straighten';
+import DistanceIcon from '@mui/icons-material/Straighten';
 import isNil from 'lodash-es/isNil';
 import reject from 'lodash-es/reject';
 import PropTypes from 'prop-types';
@@ -11,12 +11,8 @@ import { isConnected } from '~/features/servers/selectors';
 import { usePeriodicSelector } from '~/hooks/usePeriodicSelector';
 import { formatDistance } from '~/utils/formatting';
 
-import {
-  buttonStyle,
-  iconContainerStyle,
-  typeIndicatorStyle,
-} from './AltitudeSummaryHeaderButton';
 import { getDistancesFromHome } from './selectors';
+import { buttonStyle, iconContainerStyle, typeIndicatorStyle } from './styles';
 
 const findDistances = (state) => {
   const distances = reject(Object.values(getDistancesFromHome(state)), isNil);
@@ -42,7 +38,7 @@ const DistanceSummaryHeaderButton = ({ isConnected }) => {
       tooltip={t('header.distanceSummary')}
     >
       <div style={iconContainerStyle}>
-        <Straighten />
+        <DistanceIcon />
         <div style={typeIndicatorStyle}>home</div>
       </div>
     </GenericHeaderButton>
@@ -52,6 +48,8 @@ const DistanceSummaryHeaderButton = ({ isConnected }) => {
 DistanceSummaryHeaderButton.propTypes = {
   isConnected: PropTypes.bool,
 };
+
+export { DistanceIcon };
 
 export default connect(
   // mapStateToProps

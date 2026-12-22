@@ -1,5 +1,5 @@
 import { createSelector } from '@reduxjs/toolkit';
-import formatDate from 'date-fns/format';
+import { format as formatDate } from 'date-fns';
 import isNil from 'lodash-es/isNil';
 import max from 'lodash-es/max';
 

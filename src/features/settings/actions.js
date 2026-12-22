@@ -1,7 +1,12 @@
 import isNil from 'lodash-es/isNil';
 import { UAVFilter } from '~/model/filtering';
+import { UAV_DATA_ITEMS } from '~/model/uav-columns';
 
-import { getUAVListSortPreference } from './selectors';
+import {
+  getUAVListHiddenColumns,
+  getUAVListSortPreference,
+  getWindSpeedThresholds,
+} from './selectors';
 import { updateAppSettings } from './slice';
 
 import { actions as dialogActions } from './dialog';
@@ -47,6 +52,40 @@ export function setUAVListSortPreference({ key, reverse } = {}) {
         })
       );
     }
+  };
+}
+
+/**
+ * Restores the default order and visibility of the columns in the list layout
+ * of the UAV list.
+ */
+export function resetUAVListColumns() {
+  return updateAppSettings('display', {
+    uavListColumnOrder: undefined,
+    uavListHiddenColumns: [],
+  });
+}
+
+/**
+ * Sets the order of the columns in the list layout of the UAV list. Pinned
+ * columns are left out from the stored order because they cannot be moved.
+ */
+export function setUAVListColumnOrder(order) {
+  return updateAppSettings('display', {
+    uavListColumnOrder: order.filter((id) => !UAV_DATA_ITEMS[id]?.pinned),
+  });
+}
+
+export function toggleUAVListColumnVisibility(column) {
+  return (dispatch, getState) => {
+    const hiddenColumns = getUAVListHiddenColumns(getState());
+    dispatch(
+      updateAppSettings('display', {
+        uavListHiddenColumns: hiddenColumns.includes(column)
+          ? hiddenColumns.filter((item) => item !== column)
+          : [...hiddenColumns, column],
+      })
+    );
   };
 }
 
@@ -111,6 +150,36 @@ export function updateUAVVoltageThreshold(name, value) {
         fullChargeVoltage,
         lowVoltageThreshold,
         criticalVoltageThreshold,
+      })
+    );
+  };
+}
+
+export function updateWindSpeedThreshold(name, value) {
+  return (dispatch, getState) => {
+    let { warning, error } = getWindSpeedThresholds(getState());
+
+    switch (name) {
+      case 'windSpeedWarningThreshold': {
+        warning = value;
+        error = Math.max(warning, error);
+
+        break;
+      }
+
+      case 'windSpeedErrorThreshold': {
+        error = value;
+        warning = Math.min(warning, error);
+
+        break;
+      }
+      // No default
+    }
+
+    dispatch(
+      updateAppSettings('uavs', {
+        windSpeedWarningThreshold: warning,
+        windSpeedErrorThreshold: error,
       })
     );
   };

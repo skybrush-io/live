@@ -1,5 +1,4 @@
-import formatDate from 'date-fns/format';
-import fromUnixTime from 'date-fns/fromUnixTime';
+import { format as formatDate, fromUnixTime } from 'date-fns';
 import { Base64 } from 'js-base64';
 import isNil from 'lodash-es/isNil';
 
@@ -49,7 +48,7 @@ export function convertFlightLogToBlob(flightLog: FlightLog): {
       break;
 
     default:
-      blob = new Blob([Base64.toUint8Array(body) as Uint8Array<ArrayBuffer>], {
+      blob = new Blob([Base64.toUint8Array(body)], {
         type: 'application/octet-stream',
       });
       break;

@@ -1,4 +1,4 @@
-import BusinessCenter from '@mui/icons-material/BusinessCenter';
+import ToolboxIcon from '@mui/icons-material/BusinessCenter';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { connect } from 'react-redux';
@@ -38,7 +38,7 @@ const ToolboxButtonPresentation = ({ numberOfAveragingInProgress }: Props) => {
         onClick={handleClick}
       >
         <SidebarBadge color={Colors.warning} visible={needsBadge} />
-        <BusinessCenter />
+        <ToolboxIcon />
       </GenericHeaderButton>
       <ToolboxMenu
         id='toolbox-menu'
@@ -50,6 +50,8 @@ const ToolboxButtonPresentation = ({ numberOfAveragingInProgress }: Props) => {
     </>
   );
 };
+
+export { ToolboxIcon };
 
 export default connect(
   // mapStateToProps

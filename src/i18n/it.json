@@ -39,6 +39,12 @@
   "UAVList": {
     "allUAVs": "Tutti UAVs",
     "assignedUAVs": "UAVs assegnati",
+    "columns": {
+      "battery": {
+        "label": "Batteria",
+        "shortLabel": "Batt"
+      }
+    },
     "spareUAVs": "UAVs di ricambio"
   },
   "UAVOpButtonGrp": {
@@ -463,14 +469,6 @@
     "uploadShowData": "Carica dati show",
     "uploadShowDataLoading": "Prego aspetta, caricando…",
     "uploadShowDataStart": "Clicca qui per iniziare il processo di upload"
-  },
-  "sorting": {
-    "label": {
-      "battery": "Batteria"
-    },
-    "shortLabel": {
-      "battery": "Batteria"
-    }
   },
   "toolbox": {
     "averagingInProgress": "{{number}} in progressione",

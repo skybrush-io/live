@@ -1,4 +1,4 @@
-import { Speed } from '@mui/icons-material';
+import { Speed as VelocityIcon } from '@mui/icons-material';
 import isNil from 'lodash-es/isNil';
 import maxBy from 'lodash-es/maxBy';
 import PropTypes from 'prop-types';
@@ -11,8 +11,8 @@ import { isConnected } from '~/features/servers/selectors';
 import { usePeriodicSelector } from '~/hooks/usePeriodicSelector';
 import { formatSpeed } from '~/utils/formatting';
 
-import { buttonStyle } from './AltitudeSummaryHeaderButton';
 import { getActiveAndAwakeUAVIds, getUAVById } from './selectors';
+import { buttonStyle } from './styles';
 
 const findVelocities = (state) => {
   let maxHorizontal = 0;
@@ -60,7 +60,7 @@ const VelocitySummaryHeaderButton = ({ isConnected }) => {
       style={{ ...buttonStyle, width: 105 }}
       tooltip={t('header.velocitySummary')}
     >
-      <Speed />
+      <VelocityIcon />
     </GenericHeaderButton>
   );
 };
@@ -68,6 +68,8 @@ const VelocitySummaryHeaderButton = ({ isConnected }) => {
 VelocitySummaryHeaderButton.propTypes = {
   isConnected: PropTypes.bool,
 };
+
+export { VelocityIcon };
 
 export default connect(
   // mapStateToProps

@@ -1,7 +1,8 @@
 import Box, { type BoxProps } from '@mui/material/Box';
 import type { Theme } from '@mui/material/styles';
 import clsx from 'clsx';
-import React, { useCallback, useState } from 'react';
+import type React from 'react';
+import { useCallback, useState } from 'react';
 import { Resizable, type Props as ResizableProps } from 'react-resizable';
 
 import { makeStyles } from '@skybrush/app-theme-mui';

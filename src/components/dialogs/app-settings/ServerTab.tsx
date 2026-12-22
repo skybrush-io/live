@@ -16,7 +16,6 @@ import { connect } from 'react-redux';
 
 import { getLocalServerSearchPath } from '~/features/local-server/selectors';
 import { updateAppSettings } from '~/features/settings/slice';
-import type { SettingsState } from '~/features/settings/types';
 import type { AppThunk, RootState } from '~/store/reducers';
 
 import PathScanner from './PathScanner';
@@ -143,6 +142,6 @@ export default connect(
     onTextFieldChanged: (event: ChangeEvent<HTMLInputElement>) =>
       updateAppSettings('localServer', {
         [event.target.id]: event.target.value,
-      } as Partial<SettingsState['localServer']>),
+      }),
   }
 )(ServerTabPresentation);

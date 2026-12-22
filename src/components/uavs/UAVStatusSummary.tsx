@@ -22,7 +22,7 @@ import { WorkbenchContext } from '~/workbench';
 import PinnableTooltipContents from '../header/PinnableTooltipContents';
 import UAVStatusMiniList from './UAVStatusMiniList';
 import UAVStatusSummaryLight from './UAVStatusSummaryLight';
-import UAVStatusSummaryTotal from './UAVStatusSummaryTotal';
+import UAVStatusSummaryTotal, { TotalIcon } from './UAVStatusSummaryTotal';
 
 /* ************************************************************************ */
 
@@ -167,7 +167,9 @@ const UAVStatusSummary = ({
   );
 };
 
-const ConnectedUAVStatusSummary = connect(
+export { TotalIcon };
+
+export default connect(
   // mapStateToProps
   (state: RootState) => ({
     counts: getStatusSummary(state),
@@ -177,5 +179,3 @@ const ConnectedUAVStatusSummary = connect(
     selectAllUAVs: () => dispatch(selectAllUAVs()),
   })
 )(UAVStatusSummary);
-
-export default ConnectedUAVStatusSummary;

@@ -1,6 +1,6 @@
 /* global VERSION */
 
-import formatDate from 'date-fns/format';
+import { format as formatDate } from 'date-fns';
 import { produce } from 'immer';
 import isNil from 'lodash-es/isNil';
 import pickBy from 'lodash-es/pickBy';

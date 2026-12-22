@@ -8,7 +8,7 @@ import {
   type DroneSpecification,
   type ShowSpecification,
 } from '@skybrush/show-format';
-import getUnixTime from 'date-fns/getUnixTime';
+import { getUnixTime } from 'date-fns';
 import isNil from 'lodash-es/isNil';
 import set from 'lodash-es/set';
 
