@@ -23,8 +23,6 @@ export type ShowHealConfig = {
    * and each other.
    */
   drones: ShowHealDroneConfig[];
-  /** Proposed common start time of the healing drones, in seconds of show time */
-  start_time: number;
 };
 
 /**

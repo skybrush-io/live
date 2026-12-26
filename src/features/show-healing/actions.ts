@@ -4,7 +4,6 @@ import type { ShowSpecification } from '@skybrush/show-format';
 
 import { errorToString } from '~/error-handling';
 import { getClockById } from '~/features/clocks/selectors';
-import { getCurrentTickCountOnClock } from '~/features/clocks/utils';
 import { updateMapping } from '~/features/mission/actions';
 import { getMissionMapping } from '~/features/mission/selectors';
 import { SHOW_UPLOAD_JOB } from '~/features/show/constants';
@@ -33,7 +32,6 @@ import type { AppThunk, RootState } from '~/store/reducers';
 import { toScaledJSONFromLonLat } from '~/utils/geography';
 import workers from '~/workers';
 
-import { SHOW_HEALING_START_TIME_OFFSET } from './constants';
 import {
   canRequestShowHealing,
   getShowHealingDronePairs,
@@ -48,26 +46,20 @@ import {
 } from './slice';
 
 /**
- * Returns the current show time in seconds, or `null` if it is not known.
+ * Returns whether the show has a start time and the clock of the start time is
+ * available.
  *
- * TODO: temporary solution; the server will calculate the start time of the
- * healing drone later, without having to know the current show time here.
+ * @param state - The state of the application.
+ * @returns Whether the current show time can be determined.
  */
-const getCurrentShowTime = (state: RootState): number | null => {
-  const startTime = getShowStartTime(state);
-  if (startTime === null) {
-    return null;
+const isShowTimeKnown = (state: RootState): boolean => {
+  if (getShowStartTime(state) === null) {
+    return false;
   }
 
+  // A missing clock reference means that the start time is in UTC
   const clockId = getShowClockReference(state);
-  if (clockId === null) {
-    return Date.now() / 1000 - startTime;
-  }
-
-  const clock = getClockById(state, clockId);
-  return clock
-    ? getCurrentTickCountOnClock(clock) / clock.ticksPerSecond - startTime
-    : null;
+  return clockId === null || getClockById(state, clockId) !== undefined;
 };
 
 const isCalculationPending = (state: RootState): boolean =>
@@ -137,7 +129,6 @@ export const requestShowHealing =
     const startPositions = dronePairs.map(({ uavId }) =>
       getCurrentGPSPositionByUavId(state, uavId)
     );
-    const showTime = getCurrentShowTime(state);
 
     if (
       dronePairs.length === 0 ||
@@ -145,7 +136,7 @@ export const requestShowHealing =
       origin === undefined ||
       amslReference === null ||
       !startPositions.every(hasAMSLAltitude) ||
-      showTime === null
+      !isShowTimeKnown(state)
     ) {
       dispatch(
         _setShowHealingResult({
@@ -155,10 +146,6 @@ export const requestShowHealing =
       );
       return;
     }
-
-    const requestedStartTime = Math.round(
-      showTime + SHOW_HEALING_START_TIME_OFFSET
-    );
 
     const droneConfigs: ShowHealDroneConfig[] = dronePairs.map(
       ({ missionIndex }, pairIndex) => {
@@ -184,10 +171,7 @@ export const requestShowHealing =
     try {
       const response = await messageHub.execute.healShow(
         show,
-        {
-          drones: droneConfigs,
-          start_time: requestedStartTime,
-        },
+        { drones: droneConfigs },
         {
           location: {
             origin: [
