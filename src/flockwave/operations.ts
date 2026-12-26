@@ -205,7 +205,10 @@ export async function healShow(
     }
   );
 
-  if (typeof result?.show !== 'string') {
+  if (
+    typeof result?.show !== 'string' ||
+    typeof result.startTime !== 'number'
+  ) {
     throw new Error('Invalid show healing result.');
   }
 

@@ -45,4 +45,6 @@ export type ShowHealEnvironment = {
 export type ShowHealResult = {
   /** Base64-encoded show file containing only the healing drones */
   show: string;
+  /** Takeoff time of the healing drones, in seconds of show time */
+  startTime: number;
 };

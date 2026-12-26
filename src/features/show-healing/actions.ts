@@ -210,16 +210,12 @@ export const requestShowHealing =
       }
 
       const droneResults: ShowHealingDroneResult[] = dronePairs.map(
-        ({ missionIndex, uavId }, pairIndex) => {
-          const healedDroneSpec = healedDroneSpecs[pairIndex];
-          const { trajectory } = healedDroneSpec.settings;
-          return {
-            missionIndex,
-            uavId,
-            startTime: trajectory.takeoffTime ?? trajectory.points[0][0],
-            spec: healedDroneSpec,
-          };
-        }
+        ({ missionIndex, uavId }, pairIndex) => ({
+          missionIndex,
+          uavId,
+          startTime: response.startTime,
+          spec: healedDroneSpecs[pairIndex],
+        })
       );
 
       // The result is obsolete if the dialog was closed or the drones were
