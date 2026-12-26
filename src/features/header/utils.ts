@@ -1,8 +1,8 @@
-import {
-  type HeaderDisplayContext,
-  type HeaderItem,
-  type HeaderSeparatorItem,
-  type StoredHeaderItem,
+import type {
+  HeaderDisplayContext,
+  HeaderItem,
+  HeaderSeparatorItem,
+  StoredHeaderItem,
 } from './types';
 
 /**
